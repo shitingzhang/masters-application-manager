@@ -2,6 +2,24 @@
 
 面向各学科、各专业硕士申请者的中文助手技能。它帮助申请人核对项目要求、整理经历、追踪材料和准备终审。论坛自报有选择偏差，不能用来预测个人录取概率。
 
+## 一键安装
+
+需要先安装 Git。
+
+macOS/Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shitingzhang/masters-application-manager/main/install.sh | bash
+```
+
+Windows PowerShell
+
+```powershell
+irm https://raw.githubusercontent.com/shitingzhang/masters-application-manager/main/install.ps1 | iex
+```
+
+脚本会安装到当前用户的 `~/.agents/skills/masters-application-manager`、`~/.claude/skills/masters-application-manager` 和 `~/.qwen/skills/masters-application-manager`。重复运行会以快进方式更新已有的本仓库检出。目标位置有其他内容时，脚本会先将其备份到带时间戳的 `.bak` 路径。安装后会逐个检查 `SKILL.md` 顶部的 frontmatter，确认 `name` 精确等于 `masters-application-manager`。
+
 ## 核心流程
 
 - **关键决策确认**　查询、整理和草稿直接做。只有选方向、删校等关键决定缺必要信息时才逐题确认。模拟招生官需明确开启。用 `/grill-me 暂停`、`/grill-me 继续` 或 `/grill-me 状态` 管理追问。
