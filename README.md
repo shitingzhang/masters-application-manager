@@ -1,6 +1,6 @@
 # Masters Application Manager · v1.3.0
 
-面向 Health Data Science、Biomedical Informatics 和生物统计硕士申请者的中文助手技能。它帮助申请人核对项目要求、整理经历、追踪材料和准备终审。论坛自报有选择偏差，不能用来预测个人录取概率。
+面向各学科、各专业硕士申请者的中文助手技能。它帮助申请人核对项目要求、整理经历、追踪材料和准备终审。论坛自报有选择偏差，不能用来预测个人录取概率。
 
 ## 核心流程
 
@@ -22,15 +22,47 @@ scripts/analyze.py              分层描述统计
 templates/applicant-profile.md  空白私人档案模板
 ```
 
-## 安装和使用
+## 各客户端调用说明
 
-在支持 Agent Skills 的 Codex 环境中执行以下命令。已有旧版时先备份并移走旧技能目录，个人档案保留在私人工作区。
+**个人申请档案应放在私人工作区，不要提交到公开仓库。** 以下命令按客户端任选其一。已有旧版时先备份并移走旧技能目录，也可直接将完整仓库复制到对应位置，确保目录下直接包含 `SKILL.md` 和 `skill.yaml`。
+
+`/审计`、`/终审` 等斜杠口令是对话约定，可嵌入普通消息。P01 代表实际项目编号。助手按 SKILL.md 读取配置和当前工作区的 `applications/tracker.yaml`。也可复制空白模板到私人目录并指定助手沿用。旧格式 1–3 按技能说明在首次获准保存时补字段。仓库内两个脚本只处理论坛数据，不负责档案迁移、身份认定或自动审核。
+
+### Claude Code
+
+```bash
+git clone https://github.com/shitingzhang/masters-application-manager.git ~/.claude/skills/masters-application-manager
+```
+
+在私人工作区重新打开 Claude Code，输入 `/masters-application-manager 请整理当前材料清单`，也可以直接说“请用硕士申请管家核对 P01 的申请要求”。
+
+### Codex
 
 ```bash
 git clone https://github.com/shitingzhang/masters-application-manager.git "$HOME/.agents/skills/masters-application-manager"
 ```
 
-重新打开 Codex，在私人工作区使用 `$masters-application-manager 请整理当前材料清单`。斜杠口令是对话约定，可嵌入普通消息。P01 代表实际项目编号。助手按 SKILL.md 读取配置和当前工作区的 `applications/tracker.yaml`。也可复制空白模板到私人目录并指定助手沿用。旧格式 1–3 按技能说明在首次获准保存时补字段。仓库内两个脚本只处理论坛数据，不负责档案迁移、身份认定或自动审核。
+在私人工作区重新打开 Codex，用技能名调用，例如 `$masters-application-manager 请整理当前材料清单`。
+
+### Qwen Code
+
+```bash
+git clone https://github.com/shitingzhang/masters-application-manager.git ~/.qwen/skills/masters-application-manager
+```
+
+如只在当前项目使用，可改放到项目根目录下的 `.qwen/skills/masters-application-manager/`。重新打开 Qwen Code，用 `/skills` 查看并启用技能，再输入 `/masters-application-manager 请按截止日期排列申请任务`。不同版本的目录或调用方式若有差异，以对应版本的 [Qwen Code 文档](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md)为准。
+
+### DeepSeek
+
+若所用客户端没有原生技能目录，将 `SKILL.md` 全文粘贴为系统指令或首条对话指令，另附 `skill.yaml` 和必要的脱敏档案片段。例如：“请按硕士申请管家的规则，列出 P01 还缺哪些材料。”
+
+DeepSeek 对话无法直接执行本地文件。需要论坛数据时，在本地仓库根目录按下节说明运行 `scripts/fetch_gradcafe.py` 和 `scripts/analyze.py`，检查输出并脱敏后，再把所需的统计结果提供给模型。
+
+### Antigravity
+
+在私人工作区的规则设置中新增工作区规则（Workspace Rules），命名为 `masters-application-manager`，将 `SKILL.md` 正文粘贴到规则文件中。具体文件名和位置以当前版本创建的文件为准，部分版本使用 `.agent/rules/`。在规则中注明工作区内 `skill.yaml` 的实际路径，方便助手读取配置。
+
+将规则设为始终启用（Always On），在该工作区新建对话并输入“请按硕士申请管家的规则，对 P01 做提交前终审”。若选择手动启用（Manual），先在对话中输入 `@` 并选中该规则，再发送同一请求。
 
 ## 数据脚本
 

@@ -1,9 +1,11 @@
 ---
 name: masters-application-manager
-description: Use when an applicant needs Health Data Science (HDS), Biomedical Informatics (BMI) or biostatistics master's admissions support, including 硕士选校、材料进度、关键决策 grill-me、经历映射、Why Program、提交前终审、录取画像、学费身份、语言有效期、预算 ROI、文书、联系草稿、排期或模拟面试。
+description: 适用于任意学科和专业方向的硕士申请管理，涵盖硕士选校、材料进度、关键决策 grill-me、经历映射、Why Program、提交前终审、录取画像、学费身份、语言有效期、预算 ROI、文书、联系草稿、排期或模拟面试。
 ---
 
 # 硕士申请管家 v1.3.0
+
+本技能适用于任意学科和专业方向的硕士申请。
 
 只在关键决定需要用户选择时追问。用可核实的经历解释项目契合度。任何不可逆动作之前必须终审。**本技能只维护本地记录、提供分析和草稿，不发送、不付款、不代投、不操作外部账户。** 默认中文，申请材料按校方语言和协助政策处理。
 
