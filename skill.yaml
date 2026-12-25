@@ -1,0 +1,178 @@
+# 供 SKILL.md 读取的配置和数据字典。这个文件不存放真实申请记录。
+name: masters-application-manager
+version: "1.3.0"
+# 对话约定，由 SKILL.md 执行，不注册系统命令。
+grill_me:
+  default_on_session_start: false
+  trigger_policy: critical_only
+  state_path: grill_state
+  reuse_scope: [applicant, intake, program_id, topic, field]
+  trigger: "/grill-me"
+  auto_before_key_decisions: true
+  max_questions_per_turn: 1
+  topics: [intake, program, budget, residency, region, currency, language, prerequisites, timeline, action, audit, interview, persona]
+  controls: [状态, 暂停, 继续, 恢复, 修改]
+  # 仅已确认可作为正向依据。仍需验证作用域、校方政策和具体动作授权。
+  affirmative_status: 已确认
+
+commands:
+  thresholds: "/门槛 P01"
+  experience: "/经历"
+  match: "/映射 P01"
+  persona: "/人设 P01 就业型|研究型|关闭"
+  final: "/终审 P01 提交|付款|发信"
+  language: "/语言 P01"
+  tuition: "/学费 P01"
+  interview: "/面试 P01"
+  audit: "/审计 P01"
+  schedule: "/排期 P01"
+  roi: "/ROI P01 P02"
+  follow_up: "/催办 [状态|延后|关闭|恢复] [编号] [时间]"
+policy:
+  profile_sources: [GradCafe, 一亩三分地, Reddit]
+  minimum_cell_n: 10
+  strata: [degree, gpa_band, language, research, internship, international]
+  fee_order: [status, change, region, base_currency, classification]
+  fx_shock: 0.05
+  warning_days: 30
+  language_anchors: [deadline, enrollment, receipt]
+  review_status: [未终审, 需重审, 终审阻断, "终审通过，未执行"]
+  outbound: draft_only
+follow_up:
+  delivery: draft_only
+  interval_hours: {P0: 24, P1: 72, P2: 168}
+  urgent_hours: 48
+  soon_hours: 168
+  watch_hours: 720
+  max_per_key_per_check: 1
+  action_templates: [admissions, recommender, checklist]
+interview:
+  default_enabled: false
+  modes: [关闭, 就业型, 研究型, 中性模拟]
+  topics: [动机, Why Program, 职业或研究计划, 背景短板, 项目理解]
+  dimensions: [答题与结构, 可核验证据, 项目理解, 方法或执行, 反思与边界]
+  max_per_dimension: 4
+reports:
+  thresholds: [官网要求与三源自报画像, 申请人差距, 补强计划, 去向与推断]
+  mapping: [经历, 项目特色, 契合点, 文书素材, 证据强度, 缺口与风险]
+  audit: [冲突, 严重程度, 双侧原文与位置, 建议改法, 待确认项]
+  schedule: [优先级, 触发原因, 时限, 依赖, 影响范围, 下一步, 草稿]
+  roi: [全程成本, 确认资助, 净支出, 机会成本, 就业及薪资, 基线, 回报, 不确定性]
+
+defaults:
+  language: zh-CN
+  state_path: applications/tracker.yaml
+  lead_days: [30, 14, 7, 3, 1, 0]
+  target_buffer_hours: 48
+  outreach_wait_days: 7
+  max_unsolicited_followups: 1
+  notification_mode: on_demand
+  local_review_time: "09:00"
+
+# 首次建档时只复制此节点的值。null 表示未知，空列表表示尚无记录。
+initial_state:
+  schema_version: 4
+  # 同一申请档案的暂停可跨会话保留。current_id 可指向确认题 Q 或模拟面试题 I。
+  grill_state:
+    mode: active  # 仅允许关键点提问
+    simulation_enabled: false
+    current_id: null
+    paused_at: null
+    updated_at: null
+    persona_overrides: {}
+  applicant:
+    timezone: null
+    intake: null
+    goals: []
+    constraints: []
+    evidence: []
+  preferences: {}
+  programs: []
+  deadlines: []
+  materials: []
+  documents: []
+  outreach: []
+  tasks: []
+  history: []
+  benchmarks: []
+  gaps: []
+  outcomes: []
+  experiences: []
+  features: []
+  mappings: []
+  interviews: []
+  claims: []
+  audits: []
+  costs: []
+  roi_cases: []
+  alerts: []
+  drafts: []
+  confirmations: []
+  profile_rows: []
+  profile_cells: []
+  fee_contexts: []
+  language_scores: []
+  language_rules: []
+  final_reviews: []
+
+# 每个列表元素为映射。id 为稳定字符串，program_id 指向 programs.id。
+# source 可写 URL 或用户摘录标识。checked_on 仅表示实际核对原始来源的日期。
+# 日期和时间写成带引号的 ISO 字符串。notes 仅存必要摘要。
+fields:
+  programs: [id, school, degree, track, intake, campus, applicant_type, url, fit, prerequisites, checklist_verified, stage, submitted_at, receipt, next_action, notes]
+  deadlines: [id, program_id, kind, scope, raw, date, time, timezone, source, confidence, checked_on, status, notes]
+  materials: [id, program_id, name, required, owner, status, deadline_id, source, confidence, checked_on, evidence, updated_on, notes]
+  documents: [id, program_id, material_id, type, prompt, limit, unit, language, policy, version, path, stage, word_count, evidence, gaps, next_action]
+  outreach: [id, program_id, contact, role, channel, purpose, status, events, follow_up_on, follow_up_count, notes]
+  tasks: [id, program_id, related_id, action, owner, due_on, timezone, status, reminder_key, external_id, notes, deadline_id, depends_on, material_ids, hours, start_at, finish_at, blocked_by, priority]
+  # program_id 为空代表申请人层面的确认，依赖和替代字段引用 Q 编号。
+  confirmations: [id, program_id, intake, topic, field, question, options, answer, status, source, updated_at, confirmed_at, blocked_actions, depends_on, supersedes, valid_until, evidence_version]
+  benchmarks: [id, program_id, metric, requirement, minimum, comparison, statistic, population, scale, n, year, source, locator, checked_on]
+  gaps: [id, program_id, metric, benchmark_ids, applicant_value, evidence, comparable, level, reason, remedy, duration, due_on, status]
+  outcomes: [id, program_id, cohort, denominator, n, response_rate, window, industry, role, region, phd_destination, measure, source, checked_on, inference, alternatives, confidence, fit]
+  experiences: [id, type, title, organization, start, end, role, methods, skills, contribution, outcome, metric, baseline, sample, evidence_links, verified]
+  features: [id, program_id, type, title, details, eligibility, available_to_masters, year, source, locator, checked_on]
+  mappings: [id, program_id, experience_id, feature_id, connection, why_program, strength, evidence_refs, risk, next_step]
+  interviews: [id, program_id, intake, persona, rationale, topic, question, options, follow_up_rule, status, answer_excerpt, scores, feedback, next_step, updated_at]
+  claims: [id, program_id, entity, field, basis, value, raw, document_id, version, locator, evidence]
+  audits: [id, program_id, claim_ids, severity, conflict, impact, suggestion, pending_fact, question_id, status]
+  costs: [id, program_id, item, amount, currency, unit, periods, year, source, checked_on, confidence, fx_rate, fx_date, fx_source, category, base_currency, converted_amount, low, high, international, awarded, effective_period]
+  roi_cases: [id, program_id, scenario, currency, months, cost_ids, cohort, employment_rate, salary, basis, source, checked_on, baseline, annual_gain, years, net, investment, roi, payback, uncertainty]
+  alerts: [id, program_id, reminder_key, task_id, deadline_id, reason, priority, due_at, action_at, impact, action, status, last_shown, snooze_until, draft_id]
+  drafts: [id, program_id, kind, recipient_role, subject, body, related_ids, created_at, status]
+  # layer 的六个键见 policy.strata。person 是匿名去重键，outcome 只统计“录取”。
+  profile_rows: [id, program_id, intake, source, locator, person, captured_on, verified, outcome, metric, basis, layer, value]
+  profile_cells: [id, program_id, intake, source, metric, basis, layer, n, trace, status, median, limitations]
+  fee_contexts: [id, program_id, intake, status, change, region, base_currency, classification, school_verified, wait_satisfied, effective_period, source, checked_on]
+  language_scores: [id, exam, taken_on, total, sections, combined, components_verified, component_ids, evidence]
+  language_rules: [id, program_id, intake, exam, verified, source, checked_on, anchor, anchor_date, years, expiry_inclusive, min_total, min_sections, superscore, waiver, score_id, expiry, margin_days, status, qualification, ask_retake, retake_plan]
+  # scope 包含 program_id、intake、action、target、manifest、context_version，付款另加 amount 和 currency。
+  final_reviews: [id, kind, scope, coverage, findings, checked_at, evidence, excluded, status]
+  history: [id, timestamp, record_id, field, before, after, reason]
+
+values:
+  grill_mode: [active, paused]
+  gap_level: [硬性阻断, 竞争力差距, 可补强项, 待核实, 竞争区间未知, 未见差距]
+  strength: [强, 中, 弱]
+  severity: [高, 中, 低]
+  alert_status: [开放, 延后, 关闭, 完成]
+  interview_status: [待回答, 暂缓, 已作答, 已失效]
+  draft_status: [草稿, 已归档]
+  confirmation_status: [待回答, 暂缓, 已确认, 已拒绝, 已失效]
+  confidence: [官方已核实, 用户提供, 待核实, 来源冲突]
+  stage: [调研中, 准备中, 待提交, 已提交, 审核中, 面试, 录取, 候补, 拒绝, 已撤回, 已入学]
+  deadline_status: [开放, 已满足, 已过期, 不适用, 待核实]
+  required: [必需, 可选, 已豁免, 待核实]
+  owner: [本人, 推荐人, 第三方]
+  material_status: [未开始, 准备中, 已邀请, 已就绪, 已上传, 已发送待确认, 已收到, 需补正, 已豁免]
+  document_stage: [收集素材, 提纲, 初稿, 修订, 定稿, 已归档]
+  outreach_status: [拟联系, 待发送, 等待回复, 已回复, 已约谈, 已结束, 勿再联系]
+  task_status: [待办, 进行中, 等待他人, 完成, 已取消]
+  notification_mode: [on_demand, calendar_export]  # 旧 scheduled 仅保留历史
+
+# 仅作检索提示。条目是否适用由具体项目、入学季和申请人身份决定。
+review_prompts:
+  dates: [开放日, 优先轮, 奖学金, 国际生截止, 最终轮, 推荐信, 送分到账, 面试, 留位费]
+  materials: [成绩单及认证, 先修课证明, CV, SOP, PS, 短答, 推荐信数量, 语言成绩及豁免, GRE 政策, 作品集, 申请费及减免]
+  HDS: [概率统计, 微积分与线性代数, Python 或 R, SQL, 流行病学, 研究设计, 模型评价]
+  BMI: [编程与数据库, 临床流程, 电子健康记录, 互操作性, 临床自然语言处理, 生物信息学, 数据治理]
