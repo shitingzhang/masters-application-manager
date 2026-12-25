@@ -10,6 +10,7 @@ SOURCES = ("GradCafe", "一亩三分地", "Reddit")
 STRATA = ("degree", "gpa_band", "language", "research", "internship", "international")
 FIELDS = ("school", "program", "intake", "metric", "basis")
 MIN_N = 10
+LADDER = ("合并周期", "降分层", "多源合并去重")
 
 
 def known(value):
@@ -18,7 +19,17 @@ def known(value):
     }
 
 
-def analyze(rows):
+def ladder_hint(level, insufficient):
+    hint = {"level": level, "methods": list(LADDER[:level])}
+    if insufficient:
+        hint["next"] = LADDER[level] if level < len(LADDER) else "停止降级，仅定性描述"
+    return hint
+
+
+def analyze(rows, *, ladder_level=0):
+    """Label caller-confirmed preprocessing without changing the grouping keys."""
+    if ladder_level not in range(len(LADDER) + 1):
+        raise ValueError("invalid ladder level")
     if not isinstance(rows, list):
         raise ValueError("expected a JSON array")
     people, posts = {}, {}
@@ -74,8 +85,11 @@ def analyze(rows):
                             mean=statistics.mean(values), median=statistics.median(values),
                             minimum=min(values), maximum=max(values),
                             trace=[dict(locator=k, captured_on=d) for _, k, d in entries]))
+        if ladder_level:
+            results[-1]["ladder"] = ladder_hint(ladder_level, False)
     if suppressed:
-        results.append({"status": "样本不足，未生成统计。未核实记录请先复核。" if pending else "样本不足"})
+        status = "样本不足，未生成统计。未核实记录请先复核。" if pending else "样本不足"
+        results.append({"status": status, "ladder": ladder_hint(ladder_level, True)})
     elif pending:
         results.append({"status": "存在待核实记录，已排除"})
     return results
@@ -84,9 +98,12 @@ def analyze(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="private UTF-8 JSON array, see README for review fields")
+    parser.add_argument("--ladder-level", type=int, choices=range(len(LADDER) + 1), default=0,
+                        help="标注整批输入已完成的累计阶梯级别（默认 0，脚本不自动合并）")
     args = parser.parse_args()
     try:
-        result = analyze(json.loads(args.input.read_text(encoding="utf-8")))
+        result = analyze(json.loads(args.input.read_text(encoding="utf-8")),
+                         ladder_level=args.ladder_level)
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:
         parser.exit(1, f"analysis failed: {exc}\n")
