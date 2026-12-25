@@ -36,6 +36,9 @@ skill.yaml                      配置与档案字段（格式 4）
 LICENSE                         MIT
 .gitignore                      本地资料排除规则
 scripts/fetch_gradcafe.py       GradCafe 公开结果提取
+scripts/fetch_compass.py        指南者留学公开案例原始记录
+scripts/fetch_1point3acres.py   一亩三分地公开页面与抓取台账
+scripts/public_case_fetch.py   两个抓取入口共用的实现
 scripts/analyze.py              分层描述统计
 templates/applicant-profile.md  空白私人档案模板
 ```
@@ -44,7 +47,7 @@ templates/applicant-profile.md  空白私人档案模板
 
 **个人申请档案应放在私人工作区，不要提交到公开仓库。** 以下命令按客户端任选其一。已有旧版时先备份并移走旧技能目录，也可直接将完整仓库复制到对应位置，确保目录下直接包含 `SKILL.md` 和 `skill.yaml`。
 
-`/审计`、`/终审` 等斜杠口令是对话约定，可嵌入普通消息。P01 代表实际项目编号。助手按 SKILL.md 读取配置和当前工作区的 `applications/tracker.yaml`。也可复制空白模板到私人目录并指定助手沿用。旧格式 1–3 按技能说明在首次获准保存时补字段。仓库内两个脚本只处理论坛数据，不负责档案迁移、身份认定或自动审核。
+`/审计`、`/终审` 等斜杠口令是对话约定，可嵌入普通消息。P01 代表实际项目编号。助手按 SKILL.md 读取配置和当前工作区的 `applications/tracker.yaml`。也可复制空白模板到私人目录并指定助手沿用。旧格式 1–3 按技能说明在首次获准保存时补字段。仓库内数据脚本只处理获准使用的公开数据，不负责档案迁移、身份认定或自动审核。
 
 ### Claude Code
 
@@ -114,6 +117,24 @@ python3 scripts/analyze.py data/reviewed.json > data/report.json
 ```
 
 同人同季同项目同指标只计一次，优先人工保留原帖；等值副本按上表来源顺序取一，冲突报错。按来源、学校、方向、申请季、指标、口径和六维背景分格。去重后每格 **n < 10** 只提示样本不足，连样本数也不输出。合格格输出来源、口径、样本量、均值、中位数、最小值、最大值及溯源索引。禁止跨层凑数。样本不足或无可核实记录时应接受未知，学校准入以当季官网为准。
+
+### 指南者留学与一亩三分地
+
+```bash
+python3 scripts/fetch_compass.py --help
+python3 scripts/fetch_1point3acres.py --help
+python3 scripts/fetch_compass.py --permitted \
+  --url '<公开案例详情页 URL>' --select 'raw=<已核对的正文选择器>' -o data/compass-raw.json
+python3 scripts/fetch_1point3acres.py --permitted \
+  --url '<公开帖子详情页 URL>' --select 'title=<已核对的标题选择器>' \
+  --select 'board=<已核对的板块选择器>' --group-by board -o data/1point3acres-raw.json
+```
+
+尖括号内均为占位符。先检查当前站点条款和 robots.txt，确认获准后再提供详情页 URL，每个 URL 对应一条记录，每次最多五条 URL。支持标签、`#id`、`.class`、`tag#id` 和 `tag.class`，每个选择器应只匹配一个静态 HTML 元素。无法确认页面结构时先停下核对。可用 `--query` 记录检索词。请求默认间隔 8 秒、最短 5 秒，默认超时 20 秒，可显式设置标识脚本的 User-Agent。遇到访问限制、无法确认 robots 规则或重定向时停止。请避开含身份信息的文本，抓取结果仅保存在私人目录。
+
+JSON 默认写到 stdout，也可通过 `--output` 写入新文件。记录保留页面链接、带时区的时间戳和所选标题或文本，按 URL 去重并报告去重数。缺失字段为 `null` 并列入 `missing`，所有记录均标为未核实。网络或解析失败写入 `metadata.errors`，进程返回非零。受限后未尝试的链接单独记录。
+
+一亩三分地的计数只用于本次抓取台账，每个计数附页面 URL，缺字段和小于 10 的组单独标注。未抓到页面表示没有可用记录，不能解释为零录取。指南者仅供原始资料留档。两种输出均须按 [SKILL.md §4](SKILL.md#4-隐性门槛与去向--门槛-p01) 核验适用来源、原帖、口径、去重与分层后，再为受支持的来源手工整理分析输入。不要直接用于录取画像或概率、趋势判断。
 
 ## 隐私与限制
 
