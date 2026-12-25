@@ -1,6 +1,10 @@
 # Masters Application Manager · v1.3.0
 
-面向各学科、各专业硕士申请者的中文助手技能。它帮助申请人核对项目要求、整理经历、追踪材料和准备终审。论坛自报有选择偏差，不能用来预测个人录取概率。
+面向各专业硕士申请者的中文 AI 助手技能。从核对项目要求、梳理个人经历，到比较学费、跟踪截止日期和提交前检查，围绕同一份私人申请档案开展工作。
+
+可选的 Python 工具用于整理获准访问的 GradCafe、指南者留学和一亩三分地公开资料。论坛自报存在选择偏差，不能用来预测个人录取概率。
+
+[一键安装](#一键安装) · [核心流程](#核心流程) · [各客户端调用说明](#各客户端调用说明) · [数据脚本](#数据脚本) · [预抓缓存](data/README.md)
 
 ## 一键安装
 
@@ -36,10 +40,12 @@ skill.yaml                      配置与档案字段（格式 4）
 LICENSE                         MIT
 .gitignore                      本地资料排除规则
 scripts/fetch_gradcafe.py       GradCafe 公开结果提取
-scripts/fetch_compass.py        指南者留学公开案例原始记录
-scripts/fetch_1point3acres.py   一亩三分地公开页面与抓取台账
-scripts/public_case_fetch.py   两个抓取入口共用的实现
+scripts/fetch_compass.py        指南者留学案例与 PASS/FAIL 配对
+scripts/fetch_1point3acres.py   一亩三分地成绩提取与抓取台账
+scripts/public_case_fetch.py    两个抓取入口共用的实现
 scripts/analyze.py              分层描述统计
+data/README.md                  手动保存、刷新与复用快照
+tests/test_layouts.py           离线页面布局回归测试
 templates/applicant-profile.md  空白私人档案模板
 ```
 
@@ -127,14 +133,34 @@ python3 scripts/fetch_compass.py --permitted \
   --url '<公开案例详情页 URL>' --select 'raw=<已核对的正文选择器>' -o data/compass-raw.json
 python3 scripts/fetch_1point3acres.py --permitted \
   --url '<公开帖子详情页 URL>' --select 'title=<已核对的标题选择器>' \
+  --select 'raw=<已核对的正文选择器>' \
   --select 'board=<已核对的板块选择器>' --group-by board -o data/1point3acres-raw.json
 ```
+
+选择 `raw` 正文后，脚本会保留原文并尝试提取下列字段。显式指定的字段选择器优先。
+
+| 来源 | 正文示例 | 解析结果 |
+| --- | --- | --- |
+| 指南者留学 | `学校：A 项目：CS PASS 学校：B 项目：DS FAIL` | 同一页面的 `cases` 中，A 对应 PASS，B 对应 FAIL。也支持每组以结果开头的布局。 |
+| 一亩三分地 | `3.7 GPA 105 TOEFL 325 GRE` 或 `GPA: 3.7 TOEFL: 105 GRE: 325` | `gpa="3.7"`、`toefl="105"`、`gre="325"` |
+
+请选择布局一致的正文区域。若同一页混用多种顺序，请对照原文逐条核验。只选择标题和板块时不会解析正文成绩。
 
 尖括号内均为占位符。先检查当前站点条款和 robots.txt，确认获准后再提供详情页 URL，每个 URL 对应一条记录，每次最多五条 URL。支持标签、`#id`、`.class`、`tag#id` 和 `tag.class`，每个选择器应只匹配一个静态 HTML 元素。无法确认页面结构时先停下核对。可用 `--query` 记录检索词。请求默认间隔 8 秒、最短 5 秒，默认超时 20 秒，可显式设置标识脚本的 User-Agent。遇到访问限制、无法确认 robots 规则或重定向时停止。请避开含身份信息的文本，抓取结果仅保存在私人目录。
 
 JSON 默认写到 stdout，也可通过 `--output` 写入新文件。记录保留页面链接、带时区的时间戳和所选标题或文本，按 URL 去重并报告去重数。缺失字段为 `null` 并列入 `missing`，所有记录均标为未核实。网络或解析失败写入 `metadata.errors`，进程返回非零。受限后未尝试的链接单独记录。
 
 一亩三分地的计数只用于本次抓取台账，每个计数附页面 URL，缺字段和小于 10 的组单独标注。未抓到页面表示没有可用记录，不能解释为零录取。指南者仅供原始资料留档。两种输出均须按 [SKILL.md §4](SKILL.md#4-隐性门槛与去向--门槛-p01) 核验适用来源、原帖、口径、去重与分层后，再为受支持的来源手工整理分析输入。不要直接用于录取画像或概率、趋势判断。
+
+### 复用快照与离线测试
+
+抓取失败时，可按[预抓缓存说明](data/README.md)手动查找同一来源、申请季和查询范围的旧快照，注明原抓取时间和待核实状态。脚本不会自动刷新或回退。
+
+在仓库根目录运行以下命令，使用模拟 HTML 检查两种字段顺序和选择器优先级。测试不会访问真实网站。
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## 隐私与限制
 
