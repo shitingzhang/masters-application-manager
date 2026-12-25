@@ -122,7 +122,7 @@ class PageText(HTMLParser):
                     chunks.append(data)
 
 
-def parse_record(html, selectors, source_url, fetched_at):
+def parse_record(html, selectors, source_url, fetched_at, parse_raw=None):
     parser = PageText({**selectors, "_page_title": ("title", None, None)})
     parser.feed(html)
     parser.close()
@@ -131,18 +131,21 @@ def parse_record(html, selectors, source_url, fetched_at):
         raise AccessRestricted("login, challenge, or restricted page detected")
 
     record = dict(source_url=source_url, fetched_at=fetched_at, verified=False)
-    missing = []
     for field in FIELDS:
         matches = parser.text[field]
         if len(matches) > 1:
             raise ValueError(f"selector for {field} matches multiple elements")
         value = " ".join("".join(matches[0]).split()) if matches else ""
         record[field] = value or None
-        if not value:
-            missing.append(field)
     if not (record["title"] or record["raw"]):
         raise ValueError("selected title/raw missing or empty; check the public page and its structure")
-    record["missing"] = missing
+    if parse_raw and record["raw"]:
+        # Preserve raw evidence while separating adjacent inline HTML elements.
+        text = " ".join(" ".join(parser.text["raw"][0]).split())
+        for key, value in parse_raw(text).items():
+            if key not in selectors:
+                record[key] = value
+    record["missing"] = [key for key, value in record.items() if value is None]
     return record
 
 
@@ -260,7 +263,7 @@ def summarize(records, group_fields):
     }
 
 
-def run(args, source, group_fields=None):
+def run(args, source, group_fields=None, *, parse_raw=None):
     urls = list(dict.fromkeys(args.url))
     metadata = {
         "source": source,
@@ -280,7 +283,7 @@ def run(args, source, group_fields=None):
         try:
             html = client.fetch(url)
             stage = "parse"
-            records.append(parse_record(html, args.selectors, url, now()))
+            records.append(parse_record(html, args.selectors, url, now(), parse_raw))
         except (OSError, ValueError, LookupError) as error:
             restricted = isinstance(error, AccessRestricted)
             metadata["errors"].append({
@@ -299,7 +302,7 @@ def run(args, source, group_fields=None):
     return result
 
 
-def main(source, description, *, summary=False):
+def main(source, description, *, summary=False, parse_raw=None):
     parser = argparse.ArgumentParser(
         description=description,
         epilog="Placeholders: --url '<PUBLIC_DETAIL_URL>' --select 'title=<VERIFIED_SELECTOR>' "
@@ -337,7 +340,7 @@ def main(source, description, *, summary=False):
         group_fields = list(dict.fromkeys(args.group_by or ()))
         if any(field not in args.selectors for field in group_fields):
             parser.error("each --group-by field must have a corresponding --select")
-    result = run(args, source, group_fields)
+    result = run(args, source, group_fields, parse_raw=parse_raw)
     try:
         payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
         if args.output:
