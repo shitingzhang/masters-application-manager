@@ -37,3 +37,4 @@ id_ed25519*
 *.sqlite*
 *.db*
 application-sync*.md
+!templates/outcomes.csv

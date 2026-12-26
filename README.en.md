@@ -1,6 +1,6 @@
 # Master's Application Manager
 
-[简体中文](README.md) · **English**　|　v1.6.2 · [Install](#install) · [Get started](#get-started) · [Shortcuts](#shortcuts) · [Switch assistants](#switch-assistants) · [Optional tools](#optional-tools)
+[简体中文](README.md) · **English**　|　v1.7.0 · [Install](#install) · [Get started](#get-started) · [Shortcuts](#shortcuts) · [Switch assistants](#switch-assistants) · [Optional tools](#optional-tools)
 
 Compare your transcript and résumé with official program requirements. See **what you already meet, what needs evidence, and what to do next**.
 
@@ -118,6 +118,10 @@ P01 is an example program ID. A program name also works. These shortcuts are con
 | Review documents | `/评分 P01` uses the [rubric](references/materials.md). Use `/审计 P01` for a preliminary check and `/终审 P01 提交` for a final submission review. |
 
 </details>
+
+## Graduate outcomes
+
+Ask “Where do Health Informatics graduates work?” or use `/去向 HI`. [Sources and methods](references/outcomes.md) separate first jobs, current roles, doctoral study, and training examples. The target is 300 distinct authorized records per field. The package contains no LinkedIn profiles. School reports do not count toward that target.
 
 ## Switch assistants
 

@@ -1,9 +1,9 @@
 ---
 name: masters-application-manager
-description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、先修课核对、录取案例对照、反向选校、选校体检、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
+description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、先修课核对、录取案例对照、反向选校、选校体检、毕业去向、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
 ---
 
-# 硕士申请管家 v1.6.2
+# 硕士申请管家 v1.7.0
 
 本技能适用于任意学科和专业方向的硕士申请。
 
@@ -27,6 +27,7 @@ description: 适用于各专业硕士申请，重点支持 Health Data Science (
 |---|---|
 | 上传、调用、建档、导出、同步 | [材料与交接](references/records.md)，写入另读 §7 |
 | 选校、发现项目、选校体检、规划、更新 | [选校与规划](references/shortlist.md)，涉及资格或案例读 §4，排期读 §7 |
+| /去向、就业与读博、院校层次及经历对照 | [毕业去向](references/outcomes.md)，不混入录取画像 |
 | §2 经历、Why Program、模拟及 §8 可选评分 | [经历与写作](references/materials.md) |
 | §3 预审、终审、任何不可逆动作 | [审计](references/audit.md)，再核对应事实模块 |
 | §4 官网要求、先修课、案例、资格与政策变动 | [证据核验](references/evidence.md) |

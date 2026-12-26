@@ -1,7 +1,7 @@
 # 供 SKILL.md 读取的配置和数据字典。这个文件不存放真实申请记录。
 name: masters-application-manager
-description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、先修课核对、录取案例对照、反向选校、选校体检、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
-version: "1.6.2"
+description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、先修课核对、录取案例对照、反向选校、选校体检、毕业去向、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
+version: "1.7.0"
 # 对话约定，由 SKILL.md 执行，不注册系统命令。
 grill_me:
   default_on_session_start: false
@@ -19,6 +19,7 @@ grill_me:
 commands:
   start: "/开始"
   plan: "/规划"
+  outcomes: "/去向 [HDS|HI|BMI|P01]"
   portfolio: "/选校体检"
   advanced: "/帮助 高级"
   help: "/帮助"
@@ -54,6 +55,8 @@ workflow:
   preference_levels: [强, 中强, 中, 中弱, 弱]
   evidence_grades: {A: 当季原文与适用性已核, B: 原文在但范围或上下文待核, C: 间接线索, D: 不可核或冲突}
   eligibility_requires: A
+  outcomes_target: {HDS: 300, HI: 300, BMI: 300}
+  first_destination_months: 12
   default_focus: [HDS, BMI, HI]
   default_findings: 3
   evidence_checks: [课程大纲, 学分单位, 最低成绩, 完成时点, 合并许可, 等效路径, 豁免]
@@ -172,7 +175,7 @@ fields:
   confirmations: [id, program_id, intake, topic, field, question, options, answer, status, source, updated_at, confirmed_at, blocked_actions, depends_on, supersedes, valid_until, evidence_version]
   benchmarks: [official_preference, preference_clause, grade, grade_reason, page_ref, qualifiers, scope, previous_id, check_status, impact, raw_quote, intake, requirement_type, id, program_id, metric, requirement, minimum, comparison, statistic, population, scale, n, year, source, locator, checked_on]
   gaps: [case_support, topics_met, topics_pending, alternative, id, program_id, metric, benchmark_ids, applicant_value, evidence, comparable, level, reason, remedy, duration, due_on, status]
-  outcomes: [id, program_id, cohort, denominator, n, response_rate, window, industry, role, region, phd_destination, measure, source, checked_on, inference, alternatives, confidence, fit]
+  outcomes: [source_type, field, school, rank_band, rank_edition, internship, project, research, id, program_id, cohort, denominator, n, response_rate, window, industry, role, region, phd_destination, measure, source, checked_on, inference, alternatives, confidence, fit]
   experiences: [contribution_id, tags, question, id, type, title, organization, start, end, role, methods, skills, contribution, outcome, metric, baseline, sample, evidence_links, verified]
   features: [id, program_id, type, title, details, eligibility, available_to_masters, year, source, locator, checked_on]
   mappings: [id, program_id, experience_id, feature_id, connection, why_program, strength, evidence_refs, risk, next_step]
