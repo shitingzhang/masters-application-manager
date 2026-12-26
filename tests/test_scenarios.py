@@ -16,7 +16,7 @@ def scenario(i):
     item = dict(id="X", evidence="D1", contribution="访谈", outcome="报告", tags=["工作流"])
     rows = [program(j) for j in (1,2,3)]
     if i == 1:
-        return review.prerequisite(req, [], exhaustive=True) == "非必需，官方偏好很高"
+        return review.prerequisite(req, [], exhaustive=True) == "非必须，程度强"
     if i == 2:
         gpa = "Minimum GPA 3.0"
         return review.prerequisite(rule(gpa,page=page(gpa)),[],exhaustive=True) == "明确缺失"

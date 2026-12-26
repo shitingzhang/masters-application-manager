@@ -95,7 +95,7 @@ class Preference(unittest.TestCase):
         text = ("Work or academic experience in the health field and programming experiences "
                 "are highly desirable but not required")
         checked = rule(text, kind="optional", page=page(text))
-        self.assertEqual(review.prerequisite(checked, [], exhaustive=True), "非必需，官方偏好很高")
+        self.assertEqual(review.prerequisite(checked, [], exhaustive=True), "非必须，程度强")
         self.assertEqual(review.official_preference(dict(checked, page=None)), "待核实")
         self.assertEqual(review.prerequisite(dict(checked, kind="required"), []), "待核实")
 
@@ -106,9 +106,9 @@ class Preference(unittest.TestCase):
         self.assertEqual(review.prerequisite(dict(req, mandatory_clause="Programming"), [], exhaustive=True), "待核实")
 
     def test_scale(self):
-        for wording, level in [("Strongly recommended","很高"), ("Highly preferred","很高"),
-                               ("preferred","较高"), ("recommended","中等"),
-                               ("encouraged","一般"), ("not required","未明确"),
+        for wording, level in [("Strongly recommended","强"), ("Highly preferred","强"),
+                               ("preferred","中强"), ("recommended","中"),
+                               ("encouraged","中弱"), ("not required","未明确"),
                                ("Optional","未明确"), ("not highly desirable","待核实")]:
             self.assertEqual(evidence.preference(wording), level)
 
@@ -116,3 +116,17 @@ class Preference(unittest.TestCase):
         tasks = [dict(program_id="P", action=k, kind=k) for k in ("提升","强偏好缺口","硬缺口")]
         self.assertEqual([a["action"] for a in review.priorities(tasks, "2026-01-01")],
                          ["硬缺口","强偏好缺口","提升"])
+
+    def test_two_columns(self):
+        for text,kind,level in [
+            ("highly desirable but not required","optional","强"),
+            ("preferred","recommended","中强"),
+            ("recommended","recommended","中"),
+            ("encouraged","recommended","中弱"),
+            ("slightly preferred","optional","弱"),
+            ("not required","optional",None), ("Optional","optional",None),
+            ("Calculus is required","required",None)]:
+            r = rule(text, kind=kind, page=page(text))
+            self.assertEqual(review.requirement_columns(r), {
+                "是否必须":"必须" if kind=="required" else "非必须", "程度":level})
+        self.assertEqual(review.requirement_columns(rule("unverified")), {"是否必须":None,"程度":None})

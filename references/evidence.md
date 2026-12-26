@@ -14,11 +14,11 @@
 **先判语义，再判本人。** recommended、preferred、highly desirable、generally have 都不能当必需，not required 不能截成 required。prior to enrollment 按入学前核，or equivalent experience 查替代条件。逐条记录例外、豁免、否定和截止锚点。人工核完限定词后才设 qualifiers_reviewed。推荐和硬性条件并存时，mandatory_clause 必须明确引用同段中另有的强制条款，不可把推荐本身写入。含多个条件的段落拆开判断但保留完整上下文。不得把 A 级推荐项升级为硬门槛。
 ### 每项条件分别判断三个问题
 
-- **是否必需** 按适用条文拆出 required、可替代、非必需。not required 只否定强制性，不抹掉同句偏好。
-- **官方偏好** highly desirable、highly preferred、strongly recommended 为很高，preferred 为较高，recommended 为中等，encouraged 为一般。单独 optional、not required、generally have 不证明偏好。等级是对措辞的解释，不代表录取权重。多项混写先人工核定修饰范围，分别存 preference_clause，保留完整原文。否定、冲突或适用范围不清先复核。仅 A 级证据可用于当季个人判断。
+- **是否必须** 只填“必须／非必须”。替代、豁免另列，多个选项满足其一时，必须的是组合条件。not required 只否定强制性，不抹掉同句偏好。
+- **程度** highly desirable、highly preferred、strongly recommended 为强，preferred 为中强，recommended 为中，encouraged 为中弱，slightly preferred 或 minor advantage 为弱。“必须”只决定资格，不自动填“强”。证据不足或程度未说明时相应列留空，展示为 —，在状态列说明原因。旧等级按原文复核，不覆盖历史。单独 optional、not required、generally have 不证明偏好。等级是对措辞的解释，不代表录取权重。多项混写先人工核定修饰范围，分别存 preference_clause，保留完整原文。否定、冲突或适用范围不清先复核。仅 A 级证据可用于当季个人判断。
 - **录取案例支持** 同层证据另列，未知写未知。能观察到相关经历不代表它提高录取率。样本限制不变。严禁仅凭偏好词认定竞争差距、自动扣分、删校或阻断。
 
-例：Emory 的 “Work or academic experience in the health field and programming experiences are highly desirable but not required” 分成健康领域工作或学术经历、编程经历两行。两者均非必需且偏好很高。分别对照本人资料，有编程不代表有健康经历。脚本按一项条件调用 review.official_preference，evidence.py 的 wording_hint 仅提示词义。
+例：Emory 的 “Work or academic experience in the health field and programming experiences are highly desirable but not required” 分成健康领域工作或学术经历、编程经历两行。两者均非必须且程度为强。分别对照本人资料，有编程不代表有健康经历。脚本按一项条件调用 review.requirement_columns，evidence.py 的 wording_hint 仅提示词义。
 
 ## 4. 隐性门槛与去向 · /门槛 P01
 

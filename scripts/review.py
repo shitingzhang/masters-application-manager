@@ -29,12 +29,30 @@ def official_preference(rule):
     if not usable(rule):
         return "待核实"
     quote = rule["quote"]
-    clause = rule.get("preference_clause", quote)
+    clause = rule.get("preference_clause", rule.get("mandatory_clause", quote) if rule.get("kind") == "required" else quote)
     if not known(clause) or clause not in quote:
         return "待核实"
     if clause != quote and rule.get("qualifiers_reviewed") is not True:
         return "待核实"
     return preference(clause)
+
+
+def requirement_columns(rule):
+    """Render a reviewed single condition. Pending and unstated values are not levels."""
+    kind = rule.get("kind")
+    empty = {"是否必须": None, "程度": None}
+    if not usable(rule) or kind not in ("required", "recommended", "optional"):
+        return empty
+    if kind == "required" and "非硬性提示" in cues(rule["quote"]):
+        clause = rule.get("mandatory_clause")
+        if (not known(clause) or clause not in rule["quote"] or
+                rule.get("qualifiers_reviewed") is not True or
+                not re.search(r"\b(?:must|required|mandatory)\b|必须|必修", clause, re.I)
+                or "非硬性提示" in cues(clause) or "否定" in cues(clause)):
+            return empty
+    level = official_preference(rule)
+    return {"是否必须": "必须" if kind == "required" else "非必须",
+            "程度": None if level in ("未明确", "待核实") else level}
 
 
 def prerequisite(rule, records, *, exhaustive=False):
@@ -46,14 +64,10 @@ def prerequisite(rule, records, *, exhaustive=False):
         if level == "待核实":
             return "待核实"
         if level != "未明确":
-            return "非必需，官方偏好" + level
+            return "非必须，程度" + level
         return "仅建议" if rule["kind"] == "recommended" else "可选"
     flags = cues(rule["quote"])
-    if "非硬性提示" in flags and (
-            not known(rule.get("mandatory_clause")) or rule["mandatory_clause"] not in rule["quote"]
-            or not re.search(r"\b(?:must|required|mandatory)\b|必须|必修", rule["mandatory_clause"], re.I)
-            or "非硬性提示" in cues(rule["mandatory_clause"])
-            or "否定" in cues(rule["mandatory_clause"])):
+    if requirement_columns(rule)["是否必须"] != "必须":
         return "待核实"
     if flags and rule.get("qualifiers_reviewed") is not True:
         return "待核实"
