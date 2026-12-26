@@ -88,3 +88,31 @@ class Reliability(unittest.TestCase):
                 self.assertNotIn("median", cases.library(p)[0])
             self.assertEqual(cases.library(p,[case(9)])[0]["n"],10)
             self.assertEqual(cases.library(p)[0]["median"],3)
+
+
+class Preference(unittest.TestCase):
+    def test_emory(self):
+        text = ("Work or academic experience in the health field and programming experiences "
+                "are highly desirable but not required")
+        checked = rule(text, kind="optional", page=page(text))
+        self.assertEqual(review.prerequisite(checked, [], exhaustive=True), "非必需，官方偏好很高")
+        self.assertEqual(review.official_preference(dict(checked, page=None)), "待核实")
+        self.assertEqual(review.prerequisite(dict(checked, kind="required"), []), "待核实")
+
+    def test_mixed(self):
+        text = "Calculus is required. Programming is highly preferred."
+        req = rule(text, page=page(text), qualifiers_reviewed=True)
+        self.assertEqual(review.prerequisite(dict(req, mandatory_clause="Calculus is required."), [], exhaustive=True), "明确缺失")
+        self.assertEqual(review.prerequisite(dict(req, mandatory_clause="Programming"), [], exhaustive=True), "待核实")
+
+    def test_scale(self):
+        for wording, level in [("Strongly recommended","很高"), ("Highly preferred","很高"),
+                               ("preferred","较高"), ("recommended","中等"),
+                               ("encouraged","一般"), ("not required","未明确"),
+                               ("Optional","未明确"), ("not highly desirable","待核实")]:
+            self.assertEqual(evidence.preference(wording), level)
+
+    def test_order(self):
+        tasks = [dict(program_id="P", action=k, kind=k) for k in ("提升","强偏好缺口","硬缺口")]
+        self.assertEqual([a["action"] for a in review.priorities(tasks, "2026-01-01")],
+                         ["硬缺口","强偏好缺口","提升"])

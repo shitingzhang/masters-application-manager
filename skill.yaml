@@ -1,7 +1,7 @@
 # 供 SKILL.md 读取的配置和数据字典。这个文件不存放真实申请记录。
 name: masters-application-manager
 description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、先修课核对、录取案例对照、反向选校、选校体检、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
-version: "1.6.0"
+version: "1.6.1"
 # 对话约定，由 SKILL.md 执行，不注册系统命令。
 grill_me:
   default_on_session_start: false
@@ -62,7 +62,7 @@ workflow:
   transfer: application-sync.md
   workbook:
     选校结论: [编号, 项目与方向, 来源名单, 申请季, 结论, 关键缺口, 组合风险, 下一步, 最近截止与时区]
-    要求核对: [编号, 条件, 要求性质, 证据等级, 官网原文, 直达链接, 段落, 适用季, 核验日, 个人证据与位置, 已覆盖及待核主题, 替代路径, 状态, 补救与时限]
+    要求核对: [编号, 条件, 要求性质, 官方偏好程度, 录取案例支持, 证据等级, 官网原文, 直达链接, 段落, 适用季, 核验日, 个人证据与位置, 已覆盖及待核主题, 替代路径, 状态, 补救与时限]
     同背景参考: [编号, 平台, 季与分层, 指标及口径, 本人, 同层参考, 差距, 帖子索引或来源, 抓取日, 局限与建议]
 scoring:
   on_request_only: true
@@ -168,8 +168,8 @@ fields:
   tasks: [id, program_id, related_id, action, owner, due_on, timezone, status, reminder_key, external_id, notes, deadline_id, depends_on, material_ids, hours, start_at, finish_at, blocked_by, priority]
   # program_id 为空代表申请人层面的确认，依赖和替代字段引用 Q 编号。
   confirmations: [id, program_id, intake, topic, field, question, options, answer, status, source, updated_at, confirmed_at, blocked_actions, depends_on, supersedes, valid_until, evidence_version]
-  benchmarks: [grade, grade_reason, page_ref, qualifiers, scope, previous_id, check_status, impact, raw_quote, intake, requirement_type, id, program_id, metric, requirement, minimum, comparison, statistic, population, scale, n, year, source, locator, checked_on]
-  gaps: [topics_met, topics_pending, alternative, id, program_id, metric, benchmark_ids, applicant_value, evidence, comparable, level, reason, remedy, duration, due_on, status]
+  benchmarks: [official_preference, preference_clause, grade, grade_reason, page_ref, qualifiers, scope, previous_id, check_status, impact, raw_quote, intake, requirement_type, id, program_id, metric, requirement, minimum, comparison, statistic, population, scale, n, year, source, locator, checked_on]
+  gaps: [case_support, topics_met, topics_pending, alternative, id, program_id, metric, benchmark_ids, applicant_value, evidence, comparable, level, reason, remedy, duration, due_on, status]
   outcomes: [id, program_id, cohort, denominator, n, response_rate, window, industry, role, region, phd_destination, measure, source, checked_on, inference, alternatives, confidence, fit]
   experiences: [contribution_id, tags, question, id, type, title, organization, start, end, role, methods, skills, contribution, outcome, metric, baseline, sample, evidence_links, verified]
   features: [id, program_id, type, title, details, eligibility, available_to_masters, year, source, locator, checked_on]

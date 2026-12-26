@@ -1,13 +1,14 @@
 """Offline helpers for reviewed evidence. No crawling, transcript OCR or tracker writes."""
 from datetime import date, timedelta
 from math import isfinite
+import re
 
 
 if __package__:
-    from .evidence import grade, cues
+    from .evidence import grade, cues, preference
     from .analyze import analyze, known, SOURCES, STRATA, FIELDS
 else:
-    from evidence import grade, cues
+    from evidence import grade, cues, preference
     from analyze import analyze, known, SOURCES, STRATA, FIELDS
 
 
@@ -23,14 +24,36 @@ def usable(rule):
     return rule.get("verified") is True and grade(rule, rule.get("page")) == "A"
 
 
+def official_preference(rule):
+    """A clause must be the relevant verbatim span, not a paraphrase."""
+    if not usable(rule):
+        return "待核实"
+    quote = rule["quote"]
+    clause = rule.get("preference_clause", quote)
+    if not known(clause) or clause not in quote:
+        return "待核实"
+    if clause != quote and rule.get("qualifiers_reviewed") is not True:
+        return "待核实"
+    return preference(clause)
+
+
 def prerequisite(rule, records, *, exhaustive=False):
     """One official pathway, one reviewed credit unit. Uncertain equivalence stays open."""
     if not usable(rule) or rule.get("kind") not in ("required", "recommended", "optional"):
         return "待核实"
     if rule["kind"] != "required":
+        level = official_preference(rule)
+        if level == "待核实":
+            return "待核实"
+        if level != "未明确":
+            return "非必需，官方偏好" + level
         return "仅建议" if rule["kind"] == "recommended" else "可选"
     flags = cues(rule["quote"])
-    if ("非硬性提示" in flags and not known(rule.get("mandatory_clause"))):
+    if "非硬性提示" in flags and (
+            not known(rule.get("mandatory_clause")) or rule["mandatory_clause"] not in rule["quote"]
+            or not re.search(r"\b(?:must|required|mandatory)\b|必须|必修", rule["mandatory_clause"], re.I)
+            or "非硬性提示" in cues(rule["mandatory_clause"])
+            or "否定" in cues(rule["mandatory_clause"])):
         return "待核实"
     if flags and rule.get("qualifiers_reviewed") is not True:
         return "待核实"
@@ -141,7 +164,7 @@ def priorities(actions, today):
     for a in actions:
         due, days = day(a.get("due_on")), a.get("days")
         start = due - timedelta(days=days) if due and type(days) is int and days >= 0 else None
-        priority = {"硬缺口": 0, "补证": 1, "提升": 2}[a["kind"]]
+        priority = {"硬缺口": 0, "补证": 1, "强偏好缺口": 2, "提升": 3}[a["kind"]]
         key = (a["action"], a.get("proof") or a["program_id"])
         entry = grouped.setdefault(key, dict(action=a["action"], proof=a.get("proof"), programs=set(),
                                                      rank=priority, start=None, unknown=False))

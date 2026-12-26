@@ -55,10 +55,27 @@ def grade(rule, page):
     return "A"
 
 
+def preference(text):
+    """Interpret one reviewed condition, never infer odds or admissions weights."""
+    text = clean(text).lower()
+    if re.search(r"\b(?:not|never|no longer) (?:strongly |highly )?(?:recommended|preferred|desirable|encouraged)\b|不建议|不鼓励", text):
+        return "待核实"
+    levels = {
+        "很高": r"\b(?:strongly|highly) (?:recommended|preferred|desirable|encouraged)\b|强烈建议|高度优先",
+        "较高": r"\bpreferred\b|优先考虑",
+        "中等": r"\b(?:recommended|desirable)\b|建议",
+        "一般": r"\bencouraged\b|鼓励",
+    }
+    for level, pattern in levels.items():
+        if re.search(pattern, text):
+            return level
+    return "未明确"
+
+
 def cues(text):
     """Flags for review, never infer a hard minimum from a keyword."""
     patterns = {
-        "非硬性提示": r"\b(?:recommended|preferred|generally have|optional|not required)\b|建议|优先考虑|通常具备",
+        "非硬性提示": r"\b(?:recommended|preferred|desirable|encouraged|generally have|optional|not required)\b|建议|优先考虑|通常具备",
         "入学前": r"\b(?:prior to|before|by) (?:enrollment|enrolment|matriculation)\b|入学前",
         "替代或例外": r"\b(?:or|equivalent|unless|waiver|except)\b|等效|豁免|或",
         "否定": r"\b(?:not|no|never)\b|不要求|无需",
@@ -72,7 +89,8 @@ def main():
     args = parser.parse_args()
     data = json.loads(args.input.read_text(encoding="utf-8"))
     rule, page = data["rule"], data.get("page")
-    print(json.dumps(dict(grade=grade(rule, page), cues=cues(rule.get("quote") or "")),
+    print(json.dumps(dict(grade=grade(rule, page), cues=cues(rule.get("quote") or ""),
+                          wording_hint=preference(rule.get("quote") or "")),
                      ensure_ascii=False))
 
 
