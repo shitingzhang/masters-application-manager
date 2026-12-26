@@ -1,6 +1,6 @@
 # Master's Application Manager
 
-[简体中文](README.md) · **English**　|　v1.7.0 · [Install](#install) · [Get started](#get-started) · [Shortcuts](#shortcuts) · [Switch assistants](#switch-assistants) · [Optional tools](#optional-tools)
+[简体中文](README.md) · **English**　|　v1.7.1 · [Install](#install) · [Get started](#get-started) · [Shortcuts](#shortcuts) · [Switch assistants](#switch-assistants) · [Optional tools](#optional-tools)
 
 Compare your transcript and résumé with official program requirements. See **what you already meet, what needs evidence, and what to do next**.
 
@@ -71,6 +71,12 @@ For project-only installation, use `.qwen/skills/` in the project. See the [Qwen
 </details>
 
 ## Get started
+
+**Activate the skill and ask for the menu.** In Codex, send `$masters-application-manager Show the menu in English`. If the client shows “No commands”, use plain text. Shortcuts like `/开始` work inside the conversation and do not register client commands.
+
+On an empty first start, choose **1** Create a profile · **2** Find programs · **3** Check requirements · **4** Compare admissions cases · **5** Explore graduate outcomes · **6** Prepare essays · **7** Check progress · **8** Resume.
+
+Reply with one number after the menu appears. An existing profile opens with pending tasks. Skip the menu anytime by asking a question or attaching a redacted document.
 
 1. **Share one document.** “Organize my coursework and internships. Keep the transcript page numbers.”
 2. **Set the scope.** “I'm applying to Health Data Science programs. Compare only the two I listed.” If you have no shortlist, try “Find programs that fit my experience.” The assistant checks your preferences before building a spreadsheet.

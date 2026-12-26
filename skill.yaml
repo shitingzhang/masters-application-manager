@@ -1,7 +1,7 @@
 # 供 SKILL.md 读取的配置和数据字典。这个文件不存放真实申请记录。
 name: masters-application-manager
 description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、先修课核对、录取案例对照、反向选校、选校体检、毕业去向、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
-version: "1.7.0"
+version: "1.7.1"
 # 对话约定，由 SKILL.md 执行，不注册系统命令。
 grill_me:
   default_on_session_start: false
@@ -18,6 +18,8 @@ grill_me:
 
 commands:
   start: "/开始"
+  writing: "/文书"
+  resume: "/继续申请"
   plan: "/规划"
   outcomes: "/去向 [HDS|HI|BMI|P01]"
   portfolio: "/选校体检"
@@ -50,7 +52,21 @@ commands:
   roi: "/ROI P01 P02"
   follow_up: "/催办 [状态|延后|关闭|恢复] [编号] [时间]"
 workflow:
-  primary: [/开始, /选校, /缺口, /规划, /同步]
+  primary: [/开始, /选校, /缺口, /规划, /同步]  # 旧版快捷入口
+  menu:
+    open: [菜单, 主菜单, 帮助, /帮助, menu, help]
+    start: [开始, 开始申请, /开始, start]
+    priority: [explicit_task, attachment, existing_profile, menu]
+    numbers_only_after_menu: true
+    choices:
+      1: {action: intake, label: 上传简历，建立申请档案}
+      2: {action: shortlist, label: 根据我的背景推荐项目}
+      3: {action: gap, label: 核对先修课与申请要求}
+      4: {action: thresholds, label: 查看录取案例与自身差距}
+      5: {action: outcomes, label: 分析毕业去向}
+      6: {action: writing, label: 准备申请文书}
+      7: {action: progress, label: 查看申请进度}
+      8: {action: resume, label: 继续之前的申请}
   necessity: [必须, 非必须]
   preference_levels: [强, 中强, 中, 中弱, 弱]
   evidence_grades: {A: 当季原文与适用性已核, B: 原文在但范围或上下文待核, C: 间接线索, D: 不可核或冲突}

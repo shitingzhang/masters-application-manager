@@ -1,6 +1,6 @@
 # 硕士申请管家
 
-**简体中文** · [English](README.en.md)　|　v1.7.0 · [安装](#安装) · [第一次使用](#第一次使用) · [常用命令](#常用命令) · [换一个 AI](#换一个-ai) · [进阶工具](#进阶工具)
+**简体中文** · [English](README.en.md)　|　v1.7.1 · [安装](#安装) · [第一次使用](#第一次使用) · [常用命令](#常用命令) · [换一个 AI](#换一个-ai) · [进阶工具](#进阶工具)
 
 把简历或成绩单交给 AI，逐项对照目标项目的官网要求，找出**已经满足的条件、还缺的证明和最先要做的事**。
 
@@ -14,9 +14,9 @@
 
 | 客户端 | 放入这个目录 | 如何启动 |
 |---|---|---|
-| Codex | `~/.agents/skills/` | `$masters-application-manager /开始` |
-| Claude Code | `~/.claude/skills/` | `/masters-application-manager /开始` |
-| Qwen Code | `~/.qwen/skills/` | 用 `/skills` 启用，再发 `/masters-application-manager /开始` |
+| Codex | `~/.agents/skills/` | `$masters-application-manager 开始申请` |
+| Claude Code | `~/.claude/skills/` | `/masters-application-manager 开始申请` |
+| Qwen Code | `~/.qwen/skills/` | 用 `/skills` 启用，再发 `/masters-application-manager 开始申请` |
 
 <details>
 <summary>用 Git 一次安装或更新三个客户端</summary>
@@ -71,6 +71,12 @@ git clone https://github.com/shitingzhang/masters-application-manager.git ~/.qwe
 </details>
 
 ## 第一次使用
+
+**先启用技能，再发「菜单」。** 在 Codex 中可以直接发 `$masters-application-manager 菜单`。看到“无命令”时不用找 `/开始`，这类短语是发给助手的聊天用语，不会注册到客户端的斜杠菜单。
+
+首次空白启动会显示八项。**1** 建档 · **2** 推荐项目 · **3** 核对要求 · **4** 对照录取案例 · **5** 毕业去向 · **6** 文书 · **7** 进度 · **8** 继续申请。
+
+看到菜单后回复一个数字即可。已有档案会优先提示待办。也能跳过菜单，直接说“帮我核对这份成绩单还缺哪些先修课”。
 
 1. **发材料。** “请整理附件中的课程和实习，保留成绩单页码。”先发一份就行。
 2. **说范围。** “我想申健康数据科学。先查我列的两个项目，暂时不扩校。”没有名单就说“按我的经历找”。偏好不明时，助手会先问再做选校表。
