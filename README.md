@@ -1,4 +1,4 @@
-# 硕士申请管家 · v1.4.0
+# 硕士申请管家 · v1.5.0
 
 适用于各专业，重点支持健康数据与信息学。申请 Health Data Science、Biomedical Informatics 或 Health Informatics，先弄清楚自己还缺什么。
 
@@ -19,10 +19,17 @@
 | 看用法或所有口令 | /开始、/帮助 |
 | 整理附件、看清单、找回一段经历 | /建档、/材料、/调用 X01 |
 | 做表、核对要求、展开出处 | /选校、/缺口 P01、/详情 P01 |
+| 按你的经历找项目 | /发现项目 |
+| 排出最值得先做的三件事 | /提升规划 |
+| 复查学校刚改了什么 | /更新 P01 |
 | 看进度、准备文书、交前核对 | /进度、/映射 P01、/终审 P01 提交 |
 | 需要时再看评分规则或分项 | /评分细则、/评分 P01 |
 
 P01 是项目编号，X01 是经历编号，也能直接说名字。默认只看关键缺口和下一步。评分放在最后，权重见 [SKILL.md §8](SKILL.md#8-附录--仅主动要求时评分)，不预测录取概率。
+
+**可以直接这样问** “我的数学课叫 Mathematical Methods，能满足线性代数要求吗？” 发成绩单和对应学期大纲，助手会指出哪些内容有证据、哪些还需招生办认定。对照录取案例时，样本不足只讲可核实的定性差异。
+
+`/发现项目` 需要你允许扩校。用 `/更新` 第一次查官网会留下基线，以后再查才有新旧对照。未联网时不能确认最新政策。只看过摘要的课程仍需原件复核。
 
 ## 换一个 AI 怎么继续
 
@@ -38,7 +45,7 @@ P01 是项目编号，X01 是经历编号，也能直接说名字。默认只看
 
 ## 一键安装
 
-需要先安装 Git。
+下载包用户可直接将解压后的 masters-application-manager 文件夹放入 ~/.agents/skills/，重开客户端并核对版本。升级前先备份旧技能，私人 applications/ 保留原位。下方脚本安装的是 GitHub main 分支版本，需要先安装 Git。
 
 macOS/Linux
 
@@ -74,6 +81,8 @@ scripts/fetch_compass.py        指南者留学案例与 PASS/FAIL 配对
 scripts/fetch_1point3acres.py   一亩三分地成绩提取与抓取台账
 scripts/public_case_fetch.py    两个抓取入口共用的实现
 scripts/analyze.py              分层描述统计
+scripts/review.py               课程、案例、候选、行动和政策快照核对
+tests/test_review.py            模拟申请人和边界用例
 data/README.md                  手动保存、刷新与复用快照
 tests/test_layouts.py           离线页面布局回归测试
 templates/applicant-profile.md  空白私人档案模板
@@ -191,6 +200,8 @@ JSON 默认写到 stdout，也可通过 `--output` 写入新文件。记录保�
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+review.py 是可选的 Python 函数库，使用已核对的结构化记录。网页检索、阅读大纲及判定原文适用范围由支持相应能力的助手完成。测试数据均为模拟，不构成校规。
 
 ## 隐私与限制
 
