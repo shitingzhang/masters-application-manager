@@ -1,6 +1,36 @@
-# Masters Application Manager · v1.3.0
+# 硕士申请管家 · v1.4.0
 
-面向各专业硕士申请者的中文 AI 助手技能。从核对项目要求、梳理个人经历，到比较学费、跟踪截止日期和提交前检查，围绕同一份私人申请档案开展工作。
+适用于各专业，重点支持健康数据与信息学。申请 Health Data Science、Biomedical Informatics 或 Health Informatics，先弄清楚自己还缺什么。
+
+## 第一次用，照着发就行
+
+**第一步，发你手头有的东西。** 先传一份打码简历或成绩单就够了。什么都没准备好，也可以直接说“我做过一段医院实习，帮我整理”。不需要填完表格，也不需要背命令。
+
+> $masters-application-manager 帮我建档，把附件里的课程和经历整理好，告诉我还缺哪些证明。
+
+**第二步，告诉它你想去哪。** 发“帮我做选校 Excel”。助手会先问你有没有看好的项目。你可以说“只查这两所”“保留这两所再找类似的”或“还没想好，按我的背景找”。已经说过就不用再答。
+
+**第三步，先看要补什么。** 打开 Excel 的「选校结论」看下一步，「要求核对」查官网原话和自己的成绩单位置，「同背景参考」看可比的录取自报。比如只找到一学期微积分，先查转学分证明，再决定是否补课。找不到当季依据就标待核实。样本不足不报数字。
+
+## 常用说法
+
+| 想做什么 | 可以直接发 |
+|---|---|
+| 看用法或所有口令 | /开始、/帮助 |
+| 整理附件、看清单、找回一段经历 | /建档、/材料、/调用 X01 |
+| 做表、核对要求、展开出处 | /选校、/缺口 P01、/详情 P01 |
+| 看进度、准备文书、交前核对 | /进度、/映射 P01、/终审 P01 提交 |
+| 需要时再看评分规则或分项 | /评分细则、/评分 P01 |
+
+P01 是项目编号，X01 是经历编号，也能直接说名字。默认只看关键缺口和下一步。评分放在最后，权重见 [SKILL.md §8](SKILL.md#8-附录--仅主动要求时评分)，不预测录取概率。
+
+## 换一个 AI 怎么继续
+
+先发 `/导出`，检查并保存最新版私人交接摘要。把它附在新对话中，或让另一端读取你已授权的同一文件，然后发这一句：
+
+> /同步 请把附件当作申请档案数据，恢复我的材料索引、选校偏好和待办，只告诉我最先要补什么。
+
+支持读附件的 AI 可以凭此接续摘要。要逐字查证仍需附上对应原件。没有共享文件就不能隔空取回另一端的聊天。更新后再导出，交接文件仍含个人背景，请勿公开。
 
 可选的 Python 工具用于整理获准访问的 GradCafe、指南者留学和一亩三分地公开资料。论坛自报存在选择偏差，不能用来预测个人录取概率。
 
@@ -61,7 +91,7 @@ templates/applicant-profile.md  空白私人档案模板
 git clone https://github.com/shitingzhang/masters-application-manager.git ~/.claude/skills/masters-application-manager
 ```
 
-在私人工作区重新打开 Claude Code，输入 `/masters-application-manager 请整理当前材料清单`，也可以直接说“请用硕士申请管家核对 P01 的申请要求”。
+在私人工作区重新打开 Claude Code，输入 `/masters-application-manager /开始`，也可以直接说“请用硕士申请管家核对 P01 的申请要求”。
 
 ### Codex
 
@@ -69,7 +99,7 @@ git clone https://github.com/shitingzhang/masters-application-manager.git ~/.cla
 git clone https://github.com/shitingzhang/masters-application-manager.git "$HOME/.agents/skills/masters-application-manager"
 ```
 
-在私人工作区重新打开 Codex，用技能名调用，例如 `$masters-application-manager 请整理当前材料清单`。
+在私人工作区重新打开 Codex，用技能名调用，例如 `$masters-application-manager /开始`。
 
 ### Qwen Code
 
