@@ -33,3 +33,7 @@ secrets*
 id_rsa*
 id_ed25519*
 .DS_Store
+
+*.sqlite*
+*.db*
+application-sync*.md

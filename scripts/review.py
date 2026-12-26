@@ -1,11 +1,13 @@
 """Offline helpers for reviewed evidence. No crawling, transcript OCR or tracker writes."""
 from datetime import date, timedelta
 from math import isfinite
-from urllib.parse import urlsplit
+
 
 if __package__:
+    from .evidence import grade, cues
     from .analyze import analyze, known, SOURCES, STRATA, FIELDS
 else:
+    from evidence import grade, cues
     from analyze import analyze, known, SOURCES, STRATA, FIELDS
 
 
@@ -17,14 +19,8 @@ def day(value):
 
 
 def usable(rule):
-    """Check completeness only. The caller must verify authority and applicability."""
-    if rule.get("verified") is not True or not day(rule.get("checked_on")):
-        return False
-    if not all(known(rule.get(k)) for k in
-               ("program_id", "intake", "scope", "field", "quote", "locator", "url")):
-        return False
-    url = urlsplit(rule["url"])
-    return url.scheme in ("https", "http") and bool(url.hostname)
+    """Old records without a checked page must be reverified."""
+    return rule.get("verified") is True and grade(rule, rule.get("page")) == "A"
 
 
 def prerequisite(rule, records, *, exhaustive=False):
@@ -33,6 +29,11 @@ def prerequisite(rule, records, *, exhaustive=False):
         return "待核实"
     if rule["kind"] != "required":
         return "仅建议" if rule["kind"] == "recommended" else "可选"
+    flags = cues(rule["quote"])
+    if ("非硬性提示" in flags and not known(rule.get("mandatory_clause"))):
+        return "待核实"
+    if flags and rule.get("qualifiers_reviewed") is not True:
+        return "待核实"
     if not isinstance(rule.get("topics"), list) or not all(map(known, rule["topics"])):
         return "待核实"
     topics = set(rule["topics"])

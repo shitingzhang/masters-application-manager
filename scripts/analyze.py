@@ -57,7 +57,7 @@ def analyze(rows, *, ladder_level=0):
         scope = tuple(row[k].strip() for k in FIELDS)
         strata = tuple(layer[k].strip() for k in STRATA)
         person = row["person"].strip()
-        post = (source, row["locator"].strip(), row["metric"])
+        post = (source, row["locator"].strip(), row["metric"].strip())
         if post in posts and posts[post] != (person, scope, strata, value):
             raise ValueError("conflicting post; verify records before analysis")
         posts[post] = (person, scope, strata, value)

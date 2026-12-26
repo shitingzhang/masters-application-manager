@@ -6,6 +6,15 @@ RULE = dict(program_id="P01", intake="F", scope="onsite", field="math",
             checked_on="2026-01-10", quote="Two credits in A and B", verified=True,
             url="https://example.org/ms", locator="Requirements", kind="required",
             topics=["A", "B"], minimum=2, unit="credit", accepted_types=["course"])
+def snapshot(rule):
+    rule["page"] = {k: rule[k] for k in ("program_id", "intake", "scope", "field", "url", "checked_on")}
+    rule["page"].update(source_type="official", official_host="example.org", conflict=False,
+                        accessible=True, authority_checked=True, applicability_checked=True,
+                        context_checked=True, blocks={rule["locator"]: rule["quote"]})
+    return rule
+
+
+snapshot(RULE)
 COURSE = dict(credit_id="C1", evidence="D1 p2", topics=["A"], type="course",
               verified=True, conditions_met=True, amount=1, unit="credit", status="completed")
 SECOND = dict(COURSE, credit_id="C2", topics=["B"])
@@ -85,10 +94,10 @@ class Review(unittest.TestCase):
         for new in (None, dict(RULE, verified=False), dict(RULE, quote="")):
             self.assertEqual(r.change(RULE, new), "待核实")
         self.assertEqual(r.change(None, RULE), "首次建档")
-        self.assertEqual(r.change(RULE, dict(RULE, intake="Z")), "不可直接比较")
-        self.assertEqual(r.change(RULE, dict(RULE, checked_on="2025-10-01")), "旧快照不可覆盖")
-        self.assertEqual(r.change(RULE, dict(RULE, quote=" Three credits ")), "原文变化，需复核影响")
-        self.assertEqual(r.change(RULE, dict(RULE, quote="  "+RULE["quote"])), "该条原文未变")
+        self.assertEqual(r.change(RULE, snapshot(dict(RULE, intake="Z"))), "不可直接比较")
+        self.assertEqual(r.change(RULE, snapshot(dict(RULE, checked_on="2025-10-01"))), "旧快照不可覆盖")
+        self.assertEqual(r.change(RULE, snapshot(dict(RULE, quote=" Three credits "))), "原文变化，需复核影响")
+        self.assertEqual(r.change(RULE, snapshot(dict(RULE, quote="  "+RULE["quote"]))), "该条原文未变")
 
     def test_synthetic_journey(self):
         pid, = r.discover(PREF, "F", ["statistics"], [CANDIDATE])["matches"]
@@ -97,5 +106,5 @@ class Review(unittest.TestCase):
         self.assertNotIn("median", r.compare(ROWS[:9], TARGET, 3))
         self.assertEqual(r.priorities([TASK], "2026-01-11")[0]["start"], "2026-02-05")
         new = dict(RULE, checked_on="2026-01-12", quote="One credit in A", topics=["A"], minimum=1)
-        self.assertIn("需复核", r.change(RULE, new))
+        self.assertIn("需复核", r.change(RULE, snapshot(new)))
         self.assertEqual(r.prerequisite(new, [COURSE]), "证据匹配")
