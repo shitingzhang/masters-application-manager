@@ -59,7 +59,7 @@ def valid(r):
                "school school_country market industry role employer_group current_role internship project research".split()) and r["school"].strip().lower() != "unknown"
 
 
-def summarize(rows):
+def summarize(rows, school_country="US", market=None):
     people, refs = defaultdict(dict), defaultdict(set)
     rejected = 0
     for r in rows:
@@ -80,6 +80,10 @@ def summarize(rows):
         if pid in blocked:
             continue
         row = next(iter(facts.values()))
+        if school_country != "ALL" and row["school_country"] != school_country:
+            continue
+        if market and row["market"] != market:
+            continue
         progress[row["field"]] += 1
         groups[tuple(row[k] for k in dims)+(row["graduation"][:4],)].append(row)
     visible = []
@@ -100,7 +104,7 @@ def summarize(rows):
                             schools=len({r["school"] for r in group}),
                             single_school=len({r["school"] for r in group}) == 1,
                             cells=[dict(labels=k, n=v) for k,v in sorted(cells.items()) if v >= MIN_CELL]))
-    return dict(progress={f:dict(verified=progress[f], remaining=max(0,TARGET-progress[f]))
+    return dict(school_country=school_country, market=market, progress={f:dict(verified=progress[f], remaining=max(0,TARGET-progress[f]))
                           for f in FIELDS_OF_STUDY}, invalid_rows=rejected,
                 conflicts=len(blocked), comparisons=visible)
 
@@ -108,9 +112,11 @@ def summarize(rows):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("csv", type=Path)
+    cli.add_argument("--school-country", default="US", help="Awarding country (US by default, ALL for all countries)")
+    cli.add_argument("--market", help="First destination country, e.g. US")
     args = cli.parse_args()
     with args.csv.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         if reader.fieldnames != FIELDS:
             cli.error("Use the exact header from templates/outcomes.csv")
-        print(json.dumps(summarize(reader), ensure_ascii=False, indent=2))
+        print(json.dumps(summarize(reader, args.school_country, args.market), ensure_ascii=False, indent=2))

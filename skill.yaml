@@ -1,7 +1,7 @@
 # 供 SKILL.md 读取的配置和数据字典。这个文件不存放真实申请记录。
 name: masters-application-manager
-description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、先修课核对、录取案例对照、反向选校、选校体检、毕业去向、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
-version: "1.7.1"
+description: 适用于各专业硕士申请，重点支持 Health Data Science (HDS)、Biomedical Informatics (BMI) 和 Health Informatics (HI)，包括上传建档、跨 AI 接续、选校 Excel、成绩单与先修课核对、课程对比、国际生就业、结果复盘、录取案例对照、反向选校、选校体检、项目审查、毕业去向、潜在联系人、提升规划、官网变更核验、经历映射、材料追踪、文书、预算、排期、模拟面试与提交前终审。
+version: "2.0.1"
 # 对话约定，由 SKILL.md 执行，不注册系统命令。
 grill_me:
   default_on_session_start: false
@@ -17,10 +17,16 @@ grill_me:
   affirmative_status: 已确认
 
 commands:
+  transcript: "/成绩单 P01"
+  curriculum: "/课程对比 P01 P02"
+  employment: "/国际生就业 P01"
+  feedback: "/结果复盘 P01"
   start: "/开始"
   writing: "/文书"
   resume: "/继续申请"
   plan: "/规划"
+  program_review: "/项目审查 P01"
+  connections: "/联系人 P01"
   outcomes: "/去向 [HDS|HI|BMI|P01]"
   portfolio: "/选校体检"
   advanced: "/帮助 高级"
@@ -63,7 +69,7 @@ workflow:
       2: {action: shortlist, label: 根据我的背景推荐项目}
       3: {action: gap, label: 核对先修课与申请要求}
       4: {action: thresholds, label: 查看录取案例与自身差距}
-      5: {action: outcomes, label: 分析毕业去向}
+      5: {action: outcomes, label: 看毕业去向，找人请教}
       6: {action: writing, label: 准备申请文书}
       7: {action: progress, label: 查看申请进度}
       8: {action: resume, label: 继续之前的申请}
@@ -71,6 +77,7 @@ workflow:
   preference_levels: [强, 中强, 中, 中弱, 弱]
   evidence_grades: {A: 当季原文与适用性已核, B: 原文在但范围或上下文待核, C: 间接线索, D: 不可核或冲突}
   eligibility_requires: A
+  outcomes_school_country: US
   outcomes_target: {HDS: 300, HI: 300, BMI: 300}
   first_destination_months: 12
   default_focus: [HDS, BMI, HI]
@@ -82,9 +89,13 @@ workflow:
   modes: [只查名单, 保留并扩校, 按背景初筛, 暂缓]
   transfer: application-sync.md
   workbook:
-    选校结论: [编号, 项目与方向, 来源名单, 申请季, 结论, 关键缺口, 组合风险, 下一步, 最近截止与时区]
+    选校结论: [编号, 项目与方向, 来源名单, 申请季, 结论, 关键缺口, 组合风险, 下一步, 最近截止与时区, 目标适配, 成本及口径, 资源限制]
     要求核对: [编号, 条件, 是否必须, 程度, 录取案例支持, 证据等级, 官网原文, 直达链接, 段落, 适用季, 核验日, 个人证据与位置, 已覆盖及待核主题, 替代路径, 状态, 补救与时限]
     同背景参考: [编号, 平台, 季与分层, 指标及口径, 本人, 同层参考, 差距, 帖子索引或来源, 抓取日, 局限与建议]
+  source_grades: {A: 官方直接披露, B: 本人公开履历或访谈, C: 论坛或间接线索, D: 分析推断}
+  optional_workbook:
+    毕业去向: [编号, 案例代号, 硕士项目, 毕业时间, 入学前背景, 实习, 科研与项目, 在读转岗, 首站及依据, 当前岗位, 工作地, 可借鉴与限制, 字段来源等级, 核验日]
+    潜在联系人: [编号, 联系人代号, 姓名, LinkedIn URL, Education原文, 就读起止, 学位状态, 机构, 岗位, 类型, 起止, 地点, 贡献, 匹配与差异, 建议问题, 英文草稿, 核验日, 核验范围]
 scoring:
   on_request_only: true
   weights: {academic: 30, research: 20, practice: 20, sop: 12, cv: 8, letters: 10}
@@ -191,7 +202,7 @@ fields:
   confirmations: [id, program_id, intake, topic, field, question, options, answer, status, source, updated_at, confirmed_at, blocked_actions, depends_on, supersedes, valid_until, evidence_version]
   benchmarks: [official_preference, preference_clause, grade, grade_reason, page_ref, qualifiers, scope, previous_id, check_status, impact, raw_quote, intake, requirement_type, id, program_id, metric, requirement, minimum, comparison, statistic, population, scale, n, year, source, locator, checked_on]
   gaps: [case_support, topics_met, topics_pending, alternative, id, program_id, metric, benchmark_ids, applicant_value, evidence, comparable, level, reason, remedy, duration, due_on, status]
-  outcomes: [source_type, field, school, rank_band, rank_edition, internship, project, research, id, program_id, cohort, denominator, n, response_rate, window, industry, role, region, phd_destination, measure, source, checked_on, inference, alternatives, confidence, fit]
+  outcomes: [school_country, market, source_type, field, school, rank_band, rank_edition, internship, project, research, id, program_id, cohort, denominator, n, response_rate, window, industry, role, region, phd_destination, measure, source, checked_on, inference, alternatives, confidence, fit]
   experiences: [contribution_id, tags, question, id, type, title, organization, start, end, role, methods, skills, contribution, outcome, metric, baseline, sample, evidence_links, verified]
   features: [id, program_id, type, title, details, eligibility, available_to_masters, year, source, locator, checked_on]
   mappings: [id, program_id, experience_id, feature_id, connection, why_program, strength, evidence_refs, risk, next_step]
@@ -239,3 +250,15 @@ review_prompts:
   HDS: [概率统计, 微积分与线性代数, Python 或 R, SQL, 流行病学, 研究设计, 模型评价]
   BMI: [编程与数据库, 临床流程, 电子健康记录, 互操作性, 临床自然语言处理, 生物信息学, 数据治理]
   HI: [临床工作流, 医疗系统实施, 互操作性, 数据治理, 项目评估]
+
+pathways:
+  reference: references/pathways.md
+  cli: scripts/pathways.py
+  recent_terms: 4
+  evidence_only: true
+  private_sidecar_only: true
+  national_targets: {"21-50": 60, "51-100": 105, "101-150": 90, specialty: 45}
+  per_school_across_fields: 2
+  preserve_private_history: true
+  feedback_opt_in: true
+  feedback_fields: [id, program, intake, date, source, event]

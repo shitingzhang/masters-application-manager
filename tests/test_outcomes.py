@@ -24,6 +24,16 @@ class Outcomes(unittest.TestCase):
             self.assertEqual(list(csv.reader(f)), [o.FIELDS])
         self.assertEqual(o.summarize([])["comparisons"], [])
 
+    def test_country_and_destination(self):
+        rows = [sample(1, school_country="GB"), sample(2, market="CA"),
+                sample(3, market="unknown"), sample(4), sample(5, school_country="unknown")]
+        def count(**scope):
+            return o.summarize(rows, **scope)["progress"]["HI"]["verified"]
+        self.assertEqual(count(), 3)
+        self.assertEqual(count(market="US"), 1)
+        self.assertEqual(count(school_country="ALL"), 5)
+        self.assertEqual(count(school_country="GB", market="US"), 1)
+
     def test_quota(self):
         report = o.summarize(sample(i+300*j, field)
                              for j, field in enumerate(o.FIELDS_OF_STUDY) for i in range(300))

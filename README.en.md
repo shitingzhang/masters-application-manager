@@ -1,12 +1,16 @@
 # Master's Application Manager
 
-[简体中文](README.md) · **English**　|　v1.7.1 · [Install](#install) · [Get started](#get-started) · [Shortcuts](#shortcuts) · [Switch assistants](#switch-assistants) · [Optional tools](#optional-tools)
+[简体中文](README.md) · **English**　|　v2.0.1 · [Install](#install) · [Get started](#get-started) · [Shortcuts](#shortcuts) · [Switch assistants](#switch-assistants) · [Optional tools](#optional-tools)
 
 Compare your transcript and résumé with official program requirements. See **what you already meet, what needs evidence, and what to do next**.
 
 The skill supports master's applications across disciplines, with a focus on Health Data Science (HDS), Biomedical Informatics (BMI), and Health Informatics (HI).
 
 > **Already installed?** Attach a redacted transcript and ask, “Please answer in English. Which prerequisites do I still need to document?” You can also start by describing a project or internship.
+
+## From transcript to career
+
+Ask “Which course needs a syllabus?”, “Compare required courses” or “Does this internship fit the CPT window?” Start with one redacted transcript and a program name. [Methods and local examples](references/pathways.md) cover credit-weighted GPA, curriculum overlap, US job evidence, alumni quotas and private opt-in decisions. Only verified inputs count. The offline helper cannot certify course equivalence or work authorization.
 
 ## Install
 
@@ -74,7 +78,7 @@ For project-only installation, use `.qwen/skills/` in the project. See the [Qwen
 
 **Activate the skill and ask for the menu.** In Codex, send `$masters-application-manager Show the menu in English`. If the client shows “No commands”, use plain text. Shortcuts like `/开始` work inside the conversation and do not register client commands.
 
-On an empty first start, choose **1** Create a profile · **2** Find programs · **3** Check requirements · **4** Compare admissions cases · **5** Explore graduate outcomes · **6** Prepare essays · **7** Check progress · **8** Resume.
+On an empty first start, choose **1** Create a profile · **2** Find programs · **3** Check requirements · **4** Compare admissions cases · **5** Explore outcomes and contacts · **6** Prepare essays · **7** Check progress · **8** Resume.
 
 Reply with one number after the menu appears. An existing profile opens with pending tasks. Skip the menu anytime by asking a question or attaching a redacted document.
 
@@ -125,7 +129,15 @@ P01 is an example program ID. A program name also works. These shortcuts are con
 
 </details>
 
-## Graduate outcomes
+## Choosing a program
+
+Ask “Can I work with clinical data here?” (`/项目审查 P01`), “Which gap can I close in six months?” (`/提升规划`), or “Find alumni with similar experience” (`/联系人 P01`). The assistant checks access to training, compares time and opportunity costs, and drafts questions using available evidence. No invitations are sent. Three sheets remain standard. Outcomes and private contacts are separate opt-ins. Source provenance and current policy verification have independent grades. [Methods in Chinese](references/decisions.md)
+
+## Graduate outcomes (Beta)
+
+The private contact shortlist includes at most two people per master’s institution across all fields combined. Prioritize schools with no coverage. Keep every previous record in the full private library.
+
+Graduate outcomes default to US institutions. Job location is checked separately. The pilot screened 1 HDS, 10 HI and 10 BMI cases, including incomplete records. These examples support qualitative exploration only. No LinkedIn records yet meet the first-destination criteria. Individual review notes are excluded.
 
 Ask “Where do Health Informatics graduates work?” or use `/去向 HI`. [Sources and methods](references/outcomes.md) separate first jobs, current roles, doctoral study, and training examples. The target is 300 distinct authorized records per field. The package contains no LinkedIn profiles. School reports do not count toward that target.
 
