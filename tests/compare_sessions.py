@@ -31,12 +31,20 @@ def compare(rubric, logs):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("logs", type=Path, nargs="*")
+    parser.add_argument("--output", type=Path, help="New UTF-8 blind TSV (without logs)")
     args = parser.parse_args()
+    if args.output and args.logs:
+        parser.error("--output only applies to blind prompts")
     rubric = read(Path(__file__).with_name("scenarios.tsv"))
     if not args.logs:
-        print("ID\t模拟申请人问题\t判断\t追问数\t证据编号")
-        for row in rubric:
-            print(row["ID"], row["模拟申请人问题"], "", "", "", sep="\t")
+        import sys
+        from contextlib import nullcontext
+        target = args.output.open("x", encoding="utf-8-sig", newline="") if args.output else nullcontext(sys.stdout)
+        with target as stream:
+            writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+            writer.writerow(["ID", "模拟申请人问题", "判断", "追问数", "证据编号"])
+            for row in rubric:
+                writer.writerow([row["ID"], row["模拟申请人问题"], "", "", ""])
     elif len(args.logs) < 2:
         parser.error("Supply at least two completed sessions")
     else:

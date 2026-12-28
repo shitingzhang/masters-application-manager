@@ -38,3 +38,8 @@ id_ed25519*
 *.db*
 application-sync*.md
 !templates/outcomes.csv
+
+# Only the synthetic fixtures are public.
+!examples/tracker.yaml
+!examples/shortlist.json
+!examples/shortlist.xlsx

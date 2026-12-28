@@ -1,0 +1,78 @@
+# Synthetic demo only. Never store personal records here.
+schema_version: 4
+grill_state:
+  mode: active
+  simulation_enabled: false
+  current_id: null
+  paused_at: null
+  updated_at: null
+  persona_overrides: {}
+applicant:
+  timezone: null
+  intake: Fall 2028
+  goals:
+  - HDS · 模拟演示
+  constraints: []
+  evidence: []
+preferences: {}
+programs:
+- id: P01
+  school: Example University
+  degree: MS Health Data Science
+  intake: Fall 2028
+  stage: 待核实
+  checklist_verified: false
+  next_action: 查转学分明细
+  notes: 虚构示例，不可用于申请
+deadlines: []
+materials: []
+documents:
+- id: D01
+  program_id: P01
+  path: transcript.md
+  summary: 模拟成绩单
+- id: D02
+  program_id: P01
+  path: transcript.md
+  summary: 模拟项目
+outreach: []
+tasks: []
+history: []
+benchmarks: []
+gaps:
+- id: G01
+  program_id: P01
+  metric: 微积分
+  evidence: D01 · 仅见 Calculus I
+  remedy: 查转学分明细或第二学期记录
+  status: 待核实
+- id: G02
+  program_id: P01
+  metric: 线性代数
+  evidence: D01 · Quantitative Methods
+  remedy: 调取课程大纲并核对等效要求
+  status: 待核实
+- id: G03
+  program_id: P01
+  metric: 编程
+  evidence: D02 · Python 清洗项目
+  remedy: 补代码片段与个人贡献
+  status: 可补强
+outcomes: []
+experiences: []
+features: []
+mappings: []
+interviews: []
+claims: []
+audits: []
+costs: []
+roi_cases: []
+alerts: []
+drafts: []
+confirmations: []
+profile_rows: []
+profile_cells: []
+fee_contexts: []
+language_scores: []
+language_rules: []
+final_reviews: []

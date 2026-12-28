@@ -4,7 +4,7 @@
 
 ## 生成和刷新
 
-推荐使用仓库外的私人目录。根目录 README 示例中的 `data/compass-raw.json` 和 `data/1point3acres-raw.json` 也是手动指定的路径。建议按 `来源-申请季-抓取日期-序号.json` 命名，另记查询范围和选择器。先确认条款、robots.txt 和访问许可，在仓库根目录替换下列 URL、选择器和文件名后运行。
+推荐使用仓库外的私人目录。[开发者工具](../docs/data-tools.md)中的 `/path/to/private/` 是占位路径，下例用仓库外的 `../private-cases/`。Windows 命令见该文档。建议按 `来源-申请季-抓取日期-序号.json` 命名，另记查询范围和选择器。先确认条款、robots.txt 和访问许可，在仓库根目录替换下列 URL、选择器和文件名后运行。
 
 ```bash
 mkdir -p ../private-cases
