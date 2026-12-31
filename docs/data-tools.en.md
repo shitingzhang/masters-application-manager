@@ -1,5 +1,34 @@
 # Developer tools
 
+## Reading the results
+
+Use `--list` for program IDs, then search by topic or course. Use `--include-excluded` to see rejected topic matches. Use `--excluded` separately for classes excluded because of access or data conflicts. A zero count under `--china-exam` means no class has verified China-based testing. A remote option alone does not certify that testing works in China.
+
+| Field | Interpretation |
+| --- | --- |
+| courses, offerings | Distinct credit courses and their sections or date windows. Multiple windows do not earn multiple credits. |
+| pricing | USD estimates. Check required co-enrollment, per-application fees, term fees, books and unknown charges. Quarter and semester units differ. |
+| program, topic, status | Program, requirement and preliminary screening result. A policy match needs individual confirmation unless the program names the exact course and scope. |
+| 需要正式学分 | Academic credit required. Use the credit-granting institution and transcript. A platform certificate alone is insufficient where credit is mandatory. |
+| 逐课待核、待核 | Confirmation pending. A course may satisfy one part only. |
+| counts, gaps, schools, largest_school | Accepted records and shortfalls per field, unique awarding institutions, and maximum across all six fields. |
+| segments, after_graduation | Individual positions and those with a documented start or end month after graduation. Overlapping roles are separate. |
+
+For the opt-in CV audit, start from the synthetic [JSON schema](../references/alumni.md). Run it on the full private file even when displaying only one field. Require a personally maintained profile or CV with the awarded degree, start and graduation months, and month-by-month positions. Record any missing duty description as `detail_status: not_listed`. One position needs additional evidence in `single_role_basis`. Explain interdisciplinary classification in `track_basis`. Audit all fields together for the two-person cap. The optional award-month-only mode never certifies completion.
+
+## Course and CV checks
+
+Run these commands from the repository root using Python 3.10+ and its standard library. See [catalog and scope](../references/bridge.md) and [private CV schema](../references/alumni.md). Use fresh file names for exports. CV checks read only a user-supplied private file.
+
+```powershell
+python -X utf8 scripts/bridge.py --list
+python -X utf8 scripts/bridge.py --program BU-BS --keyword MAT219 --on 2026-12-29
+python -X utf8 scripts/bridge.py --html bridge-2027.html
+python -X utf8 scripts/alumni.py --help
+```
+
+## Other tools
+
 For developers only. Paste a permitted excerpt or attach a redacted export for everyday use. Run commands from the repository root. Use Python 3.10+ with PyYAML and openpyxl for the full test suite. The shell examples below use Bash.
 
 **Windows PowerShell** — use python, replace private paths with your own, and join Bash continuation lines into one command without the backslashes.

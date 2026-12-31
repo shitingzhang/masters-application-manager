@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>2027 线上学分课 · 在中国补修硕士先修课</title>
+<style>
+:root{color-scheme:light;--ink:#163249;--muted:#506578;--accent:#006550;--blue:#174d7e;--line:#d2dee5;--soft:#f1f6fa;--warn:#7f4306;--warning:#fff2d6;--bad:#943d2d;--red:#fbe8e3;--good:#e1f5ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f4;color:var(--ink);font:15px/1.68 system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif}
+header{background:#122f45;color:white;border-top:6px solid #38af94}
+.shell{max-width:1370px;width:94%;margin:auto}
+header .shell{padding:26px 0 25px;display:flex;align-items:end;justify-content:space-between;gap:16px}
+.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700;color:#8ee5cd}
+h1,h2,h3,p{margin:0 0 .55rem;overflow-wrap:anywhere} h1{font-size:clamp(24px,3vw,36px);line-height:1.45;margin:.2rem 0}
+h2{font-size:20px;line-height:1.45} h3{font-size:16px;color:var(--blue)}
+header p{color:#d5e5ed;margin:0}
+.banner{background:var(--warning);color:#673c14;padding:11px 0;font-size:14px}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;margin-top:22px!important;align-items:start}
+aside,article,.panel,dialog{border:1px solid var(--line);background:white;border-radius:12px;padding:18px;box-shadow:0 2px 3px #10283e06}
+aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}
+label{font-weight:650;display:block;font-size:14px;margin:0 0 11px}
+select,input,button,textarea{font:inherit;color:inherit}
+select,input:not([type=checkbox]),textarea{display:block;width:100%;padding:9px;margin-top:4px;border:1px solid #a3b7c4;background:#fff;border-radius:7px;min-width:0;font-size:14px;font-weight:400}
+textarea{resize:vertical;line-height:1.6;min-height:170px}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:var(--accent);margin:0 7px 2px 0}
+button{background:#fff;color:var(--blue);border:1px solid #9fb9cc;padding:6px 13px;border-radius:7px;cursor:pointer;font-weight:650;font-size:14px}
+button:hover{background:#e9f3ff}button:disabled{color:#607584;cursor:default;background:#f2f4f6}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button.primary:hover{background:#044638}
+header button.primary{background:#d2f5ea;color:#0e5547;white-space:nowrap}
+a{color:#105b9b;font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #3287bd;outline-offset:3px}
+.flex,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.actions{justify-content:flex-start;font-size:14px;gap:8px 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pair>*{min-width:0}
+.small,small{color:var(--muted);font-size:13px}
+.tight{margin:0} strong,b{font-weight:700} .num{font-variant-numeric:tabular-nums}
+.panel{margin:0 0 16px}
+.muted{color:var(--muted)} .tip,.risk,.ok,.info{padding:9px 12px;border-radius:7px;background:var(--warning);color:var(--warn);margin:10px 0}
+.risk{background:var(--red);color:var(--bad)}.ok{background:var(--good);color:var(--accent)}.info{background:var(--soft);color:var(--ink)}
+.tag{font-weight:600;margin:0;font-size:13px;padding:3px 8px;display:inline-block;line-height:1.55}
+.list{display:grid;gap:13px}.list article{min-width:0}
+.course{display:flex;align-items:flex-start;justify-content:space-between;gap:11px}
+.price{text-align:right;flex-shrink:0;color:var(--accent);font-size:22px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums}
+.price small{display:block;font-weight:500}
+.course h2{margin:2px 0}.code{font-size:13px;letter-spacing:.04em;font-weight:700;color:var(--blue)}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+summary{cursor:pointer;font-weight:650;color:var(--blue)}details{margin-top:10px}details[open]>summary{margin-bottom:8px}
+ul{padding-left:22px;margin:6px 0}li{margin-bottom:5px}
+nav{margin:18px 0 10px}
+dialog{width:min(860px,94vw);max-height:88vh;overflow-y:auto;color:var(--ink);padding:22px}
+dialog::backdrop{background:#0a1c32a6}
+.dialogtop{position:sticky;top:-22px;padding:14px 0;background:white;z-index:2}
+#pager{padding:16px 0 40px}#pager:empty{display:none}
+.end{border-top:1px solid var(--line);padding:16px 0 25px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:14px}aside{position:static;max-height:none}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.controls>*{min-width:0}header .shell{align-items:start;flex-wrap:wrap;padding:16px 0}}
+@media(max-width:600px){.controls{display:block}body{font-size:14px}.price{text-align:left;font-size:19px}.price small{display:inline;margin-left:7px}.course{display:block}.flex,.actions{gap:9px}.shell{width:95%}article,aside,.panel{padding:13px}.pair{grid-template-columns:1fr 1fr}dialog{padding:14px}h2{font-size:18px}}
+@media print{header,aside,button,#pager,.end{display:none}body,main,.shell{display:block;width:100%;background:white}article{break-inside:avoid}body:has(dialog[open])>*:not(dialog){display:none}dialog[open]{position:static;display:block;max-height:none;width:100%;overflow:visible;border:0;box-shadow:none}.dialogtop{position:static}}
+</style>
+</head>
+<body>
+<header>
+ <div class="shell"><div><div class="eyebrow">2027 春夏   /   中国大陆申请人</div><h1>美国社区大学线上学分课</h1>
+ <p id="meta"></p></div><button id="budget" class="primary">预选清单 · 0</button></div>
+</header>
+<div class="banner"><div class="shell" id="caution"></div></div>
+<main class="shell">
+<aside>
+ <div class="flex"><h2 class="tight">选课条件</h2><button id="reset">重置筛选</button></div>
+ <hr>
+ <div class="controls">
+ <label>硕士方向<select id="track"></select></label>
+ <label>目标项目<select id="program"></select></label>
+ <label>单项要求<select id="topic"></select></label>
+ <label>课程、课号或班号<input type="search" id="q" placeholder="例如 Python 或 47836"></label>
+ <label>开课学校<select id="school"></select></label>
+ <div class="pair"><label>学段<select id="term"><option value="">全部</option><option value="2027SP">2027 春</option><option value="2027SU">2027 夏</option></select></label>
+ <label>单课上限 USD<input id="max" type="number" min="0" step="0.01" placeholder="含并修"></label></div>
+ <label>计划申请日期<input id="on" type="date"></label>
+ <label>排序<select id="sort"><option value="proof">在华报名证据优先</option><option value="cost">按课费从低到高</option><option value="early">最早开课优先</option></select></label>
+ </div>
+ <label><input type="checkbox" id="remote">只看在中国考试已核实的班</label>
+ <label><input type="checkbox" id="past">显示已过常规日期的班</label>
+ <label><input type="checkbox" id="negative">包含不满足该项的对照</label>
+ <p class="small">只保留有正式学分的课。授课方式、记分方式与录取先修的认定各自核查。</p>
+ <div class="actions"><button id="denied">到校或存疑班次</button><button id="basis">读懂学分</button></div>
+</aside>
+<section>
+ <div class="panel" id="policy"></div>
+ <nav class="flex"><h2 id="count" class="tight" aria-live="polite"></h2><span class="small">按学分计费 · 不含申请费与按期收费</span></nav>
+ <div class="list" id="list"></div>
+ <div class="flex" id="pager"></div>
+</section>
+</main>
+<footer class="shell end">本地筛选，不上传数据。预选清单只在当前页面有效，刷新后清空。打开官网需要联网。</footer>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="flex dialogtop"><h2 class="tight" id="modalTitle"></h2><button id="close">关闭</button></div><div id="modalBody"></div></dialog>
+<noscript>请启用 JavaScript，或改用 Excel、SQLite 与命令行查询。</noscript>
+<script type="application/json" id="payload">__BRIDGE_DATA__</script>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent);
+const {courses,providers,programs,tracks,matrix,exclusions,checked}=data;
+const {EXAM,MODE,GRADE,SYSTEM,STRENGTH}=data.enum;
+const courseMap=Object.fromEntries(courses.map(c=>[c.id,c]));
+const progMap=Object.fromEntries(programs.map(p=>[p.id,p]));
+const matches=Object.fromEntries(courses.map(c=>[c.id,matrix.filter(m=>m.course===c.id)]));
+const access={china_example:'有在中国修课实例',worldwide_china_docs:'面向全球，列中国材料',outside_us:'有境外路径，需确认中国资格'};
+const priority={china_example:0,worldwide_china_docs:1,outside_us:2};
+const sourceLabels={enroll:'境外报名',options:'项目说明',methods:'网课规定',chinese:'中文介绍',admissions:'申请条件',rates:'学费标准',breakdown:'费用明细',records:'成绩与学籍',guide:'校方说明',exam:'考试规定',fees:'收费处',conflict:'旧目录',payment:'付款日期',books:'教材费',campus:'面授课表',clearance:'先修审核',cis:'计算机课审核'};
+const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+const usd=n=>n==null?'待核':fmt.format(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(url,label)=>/^https:\/\//i.test(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
+const btn=(text,action,id='',kind='')=>'<button type="button" data-act="'+action+'" data-key="'+esc(id)+'" class="'+kind+'">'+esc(text)+'</button>';
+const when=o=>o.end?o.start+' 至 '+o.end:remaining(o).length?'可选 '+remaining(o).length+' 个开课日':'可选日期已过';
+const tag=(x,color='info')=>'<span class="tag '+color+'">'+esc(x)+'</span>';
+const title=c=>c.code+' · '+c.zh;
+const v=k=>$(k).value;
+const term=t=>t==='2027SP'?'2027 春':'2027 夏';
+function today(){const t=new Date();return new Date(t-t.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const rowsAll=courses.flatMap(c=>c.offerings);
+$('meta').textContent=checked+' 核对  ·  '+Object.keys(providers).length+' 个院校或学区  ·  '+courses.length+' 门课  ·  '+rowsAll.length+' 个班次或时段  ·  '+programs.length+' 个硕士项目';
+$('caution').textContent='正式学分由开课学校出具，项目单独认定。可在中国参加考试已有明确依据的时段 '+rowsAll.filter(o=>o.exam==='verified').length+' 个，项目已书面认可的具体课程 '+matrix.filter(m=>m.course_approved).length+' 条。待核实不等于拒绝。';
+const selected=new Map();let page=1,shown=[],per=10;
+function options(id,first,items){
+ const n=$(id);n.replaceChildren(new Option(first,''));
+ items.forEach(([value,label])=>n.add(new Option(label,value)));n.disabled=!items.length
+}
+function refreshProjects(){
+ options('program','全部代表项目',programs.filter(p=>!v('track')||p.track===v('track')).map(p=>[p.id,p.id+' · '+p.school+' · '+p.name]));
+ refreshTopics()
+}
+function refreshTopics(){
+ const p=progMap[v('program')];
+ options('topic',p?'全部要求':'先选择目标项目',(p?.slots||[]).map(s=>[s.topic,STRENGTH[s.required]+' · '+s.topic]))
+}
+function reset(){
+ options('track','全部六个方向',Object.entries(tracks).map(([k,x])=>[k,x+' · '+k]));
+ options('school','全部院校',Object.entries(providers).map(([k,x])=>[k,k+' · '+x.name]));
+ ['term','max','q'].forEach(k=>$(k).value='');
+ ['past','negative','remote'].forEach(k=>$(k).checked=false);
+ $('on').value=today();$('sort').value='proof';refreshProjects();run()
+}
+function remaining(o){return (o.starts||[]).filter(x=>x>=(v('on')||today()))}
+function timing(s,o){
+ const date=v('on')||today();
+ if(o.end&&o.end<date)return '课程已结束';
+ if(o.term==='2027SP'&&s.deadline&&s.deadline<date)return '已过常规申请日';
+ if((o.last_start||o.start)<date)return '已过开课日';return ''
+}
+function policy(){
+ const p=progMap[v('program')];
+ if(!p){
+  const highlights=programs.filter(x=>!v('track')||x.track===v('track'));
+  return '<h2>先看你申请的硕士项目</h2><p class="muted">同一门网课在不同项目的处理方式可能不同。选择项目可查社区大学、线上课和证书政策。</p><div class="actions">'+highlights.map(p=>btn(p.id,'pick',p.id)).join('')+'</div><details><summary>按学校和学位查找</summary>'+highlights.map(p=>'<p>'+btn(p.id,'pick',p.id)+'  '+esc(p.school+' · '+p.name)+'</p>').join('')+'</details>'
+ }
+ let slots=p.slots.map(s=>'<li>'+tag(STRENGTH[s.required])+' '+esc(s.topic)+' '+esc(s.scope)+'</li>').join('');
+ return '<div class="flex"><b class="code">'+esc(p.id+' · '+tracks[p.track])+'</b>'+btn('清除项目','clear')+'</div><h2>'+esc(p.school+' · '+p.name)+'</h2>'+
+  '<div class="pair"><div><b>社区大学</b>　'+esc(p.cc)+'</div><div><b>网课</b>　'+esc(p.online)+'</div></div>'+
+  '<p class="info"><b>学分要求</b>　'+esc(p.credit)+'<br><b>第三方证书</b>　'+esc(p.mooc)+'</p>'+
+  '<p>'+esc(p.rule)+'</p>'+(slots?'<ul>'+slots+'</ul>':'<p>官网未列指定补课，不主动推断缺课。</p>')+
+  '<p class="tip">'+esc(p.focus)+'</p><div class="actions">'+p.sources.map((s,i)=>link(s,i?'项目问答':'招生原文')).join('')+'<small>'+esc(p.evidence)+'</small></div>'
+}
+function normalize(x){return x.toLowerCase().replace(/[\s-]+/g,'')}
+function relevant(c){
+ return matches[c.id].filter(m=>(!v('program')||m.program===v('program'))&&(!v('track')||progMap[m.program].track===v('track'))&&(!v('topic')||v('topic')===m.topic))
+}
+function filtered(){
+ const q=normalize(v('q')), list=[];
+ const limited=!!(v('program')||v('track'));
+ for(const c of courses){
+  const s=providers[c.provider],cost=c.pricing.required_courses_usd;
+  if(v('school')&&c.provider!==v('school')||v('max')!==''&&cost>Number(v('max')))continue;
+  let ms=relevant(c).filter(m=>$('negative').checked||m.status!=='exclude');
+  if(limited&&!ms.some(m=>m.status!=='exclude'||$('negative').checked))continue;
+  const extra={database:'SQL',linear:'线代',multicalc:'多元微积分 多重积分 multivariable calculus multivariate calculus'};
+  const hit=[c.id,c.title,c.code,c.zh,c.tag,s.name,c.provider,extra[c.tag],c.corequisite?.code,c.corequisite?.section].some(z=>z&&normalize(z).includes(q));
+  const os=c.offerings.map((o,i)=>({o,i,late:timing(s,o)})).filter(({o,late})=>
+   o.exam!=='onsite'&&(!v('term')||o.term===v('term'))&&(!late||$('past').checked)&&(!$('remote').checked||o.exam==='verified')&&
+   (hit||[o.section,o.start,o.term,...o.starts||[]].some(z=>normalize(z).includes(q))));
+  if(os.length)list.push({c,s,os,ms,cost,early:os.map(r=>r.o.start).sort()[0]})
+ }
+ const by=v('sort');
+ return list.sort((a,b)=>(by==='cost'?a.cost-b.cost:by==='early'?a.early.localeCompare(b.early):priority[a.s.access]-priority[b.s.access])||a.c.id.localeCompare(b.c.id,'en'))
+}
+function evidence(ms){
+ return ms.map(m=>'<div class="'+(m.status==='exclude'?'risk':['caution','comparator','partial'].includes(m.status)?'tip':'info')+'"><strong>'+esc(m.program+' · '+m.topic)+'</strong>　'+tag(STRENGTH[m.strength])+'<br>'+esc(m.label)+'。'+esc(m.notes)+'</div>').join('')
+}
+function courseCard({c,s,os,ms,cost}){
+ let fees=c.pricing,blocked=(v('program')||v('track'))&&!ms.some(m=>m.status!=='exclude');
+ let box='<div class="course"><div><b class="code">'+esc(c.provider+'  /  '+s.name)+'</b><h2>'+esc(title(c))+'</h2><p class="muted">'+esc(c.title)+'</p></div>'+
+ '<div class="price">'+usd(cost)+'<small>'+c.units+' '+SYSTEM[s.system]+'学分 · '+GRADE[c.grading]+'</small></div></div>';
+ box+='<div class="actions">'+tag(access[s.access],s.access==='outside_us'?'tip':'ok')+link(c.url,'课程依据'+(c.url.includes('schedule')||c.url.includes('web2.eicc')?' · 见对应班次':'') )+btn('报名及费用明细','provider',c.id)+'</div>';
+ box+='<p class="info"><b>先修</b>　'+esc(c.requires)+'<br>'+esc(c.note)+'</p>';
+ if(c.corequisite)box+='<p class="tip">已计入强制并修 '+link(c.corequisite.url,c.corequisite.code)+' 费用 '+usd(fees.corequisite_usd)+'，并修课按通过 / 不通过记分。</p>';
+ if(c.comparator)box+='<p>'+link(c.comparator.source,'面授对照')+'　'+esc(term(c.comparator.term)+' · '+c.comparator.section+' · '+c.comparator.credits+' 学分')+'，仅核对所列学期。</p>';
+ if(ms.length)box+='<details '+(v('program')?'open':'')+'><summary>项目逐项对照 · '+ms.length+' 条</summary>'+evidence(ms)+'</details>';
+ else box+='<p class="small">当前没有可用对照。勾选“包含不满足该项的对照”可查看已收录的排除信息。</p>';
+ box+=os.map(({o,i,late})=>{
+  const key=c.id+'/'+i,chosen=selected.get(c.id)===i;
+  return '<hr><div class="flex"><b>'+esc(term(o.term)+' · '+o.section)+'</b><div>'+tag(MODE[o.mode])+' '+tag(EXAM[o.exam],o.exam==='verified'?'ok':o.exam==='conflict'||o.exam==='local_required'?'risk':'tip')+'</div></div>'+
+  '<div class="num">'+esc(when(o))+' '+(late?tag(late,'risk'):'')+'</div><p class="muted">'+esc(o.starts&&remaining(o).length?"余下候选开课日 "+remaining(o).join("、")+"。8 或 14 周，可能要线下监考。距离开课不超过 10 天时，须注册当天 MST 18:00 前付款。":o.details)+'</p>'+
+  '<div class="actions">'+link(o.schedule,'班次官网')+ (late?'':btn('询问草稿','ask',key))+(late||blocked?'':btn(chosen?'从清单移除':selected.has(c.id)?'改选这个时段':'加入预选', 'choose',key,chosen?'':'primary'))+'</div>'
+ }).join('');
+ return '<article>'+box+'</article>'
+}
+function blankReason(){
+ const all=courses.flatMap(relevant);
+ if(v('program')&&!progMap[v('program')].slots.length)return '该项目未列指定补课，请先阅读项目条款。';
+ if(v('topic')&&all.length&&!all.some(m=>m.status!=='exclude'))return '该项只找到不符合的课程，调高预算也不能满足。勾选“包含不满足该项的对照”可查看原因。';
+ if(v('topic')&&!all.length)return '该项在库中没有对应课程，须另找符合层级和内容的学分课。';
+ if($('remote').checked)return '没有对应的在华考试确认记录。取消该筛选可先查需要发信确认的班次。';
+ if((v('program')||v('track'))&&!$('negative').checked)return '未找到可选课程。可勾选“包含不满足该项的对照”查排除理由，或检查申请日、班号和预算。';
+ return '请检查方向、预算、申请日和具体班号。可能尚未收录，或已过常规日期。'
+}
+function paint(move=false){
+ const size=shown.length,n=Math.max(1,Math.ceil(size/per));page=Math.min(n,Math.max(1,page));
+ $('count').textContent=size+' 门课 · '+shown.reduce((a,x)=>a+x.os.length,0)+' 个班次或时段';
+ if(size&&v('topic')){
+  const kept=shown.flatMap(x=>x.ms).filter(m=>m.status!=='exclude');
+  if(!kept.length)$('count').textContent+=' · 全部不符';
+  else if(kept.every(m=>m.status==='partial'))$('count').textContent+=' · 仅部分覆盖或等效待核'
+ }
+ $('list').innerHTML=size?shown.slice((page-1)*per,page*per).map(courseCard).join(''):
+ '<div class="panel"><h2>当前条件没有匹配结果</h2><p>'+blankReason()+'</p>'+btn('重新筛选','reset')+'</div>';
+ $('pager').innerHTML=n>1?'<button data-act="prev" '+(page===1?'disabled':'')+'>上一页</button><b>'+page+' / '+n+'</b><button data-act="next" '+(page===n?'disabled':'')+'>下一页</button>':'';
+ $('budget').textContent='预选清单 · '+selected.size;
+ if(move)$('count').scrollIntoView({block:'start'})
+}
+function run(){
+ $('policy').innerHTML=policy();shown=filtered();page=1;paint()
+}
+
+function modal(title,body){
+ $('modalTitle').textContent=title;$('modalBody').innerHTML=body;
+ if(!$('dialog').open)$('dialog').showModal();
+ $('dialog').scrollTop=0
+}
+function details(c){
+ const s=providers[c.provider],f=c.pricing;
+ const deadline=s.deadline?esc(s.deadline)+'　':'';
+ const hint=[['在华报名',s.evidence],['所需材料',s.admit],['其他费用',s.extras],['成绩单',s.record]];
+ modal(s.name,'<p class="info"><b>'+esc(s.channel)+'</b><br>'+deadline+esc(s.deadline_type)+'</p>'+
+ '<h3>'+esc(title(c))+'</h3><p>'+esc(s.basis)+'</p>'+
+ '<div class="tip">主课学费 '+usd(f.tuition_usd)+' ＋ 按学分计费 '+usd(f.unit_fees_usd)+' ＋ 强制并修 '+usd(f.corequisite_usd)+' ＝ <b>'+usd(f.required_courses_usd)+'</b><br>另核申请费 '+usd(f.application_usd)+'、按期收费 '+usd(f.term_fee_usd)+' 及其他支出。</div>'+
+ hint.map(([k,m])=>'<h3>'+k+'</h3><p>'+esc(m)+'</p>').join('')+'<hr><div class="actions">'+Object.entries(s.sources).map(([k,u])=>link(u,sourceLabels[k]||k)).join('')+'</div>')
+}
+function drafts(c,o){
+ if(timing(providers[c.provider],o))return modal(c.code,'<p>此时段已过常规申请期或开课日，请先选择可申请的班次。</p>');
+ const s=providers[c.provider],p=progMap[v('program')];
+ const course=s.name+' — '+c.code+' '+c.title+' ('+c.units+' '+s.system+' credits)';
+ const sec=o.term+', '+o.section+' ('+(o.end?o.start+' to '+o.end:remaining(o).join(', ')+' start options')+')'+(c.corequisite?' with '+c.corequisite.code:'');
+ const ask='Dear Admissions Team,\n\nI live in mainland China and plan to remain here throughout the course. May I enroll as a non-degree international online student in '+course+', '+sec+'?\n\nCan I complete all assessments, identity checks, proctoring and any labs from China without travelling to the US? If a local test center is necessary, what approval process and deadlines apply? What software, live meetings and time zones should I plan for?\n\nCould you confirm how you review prerequisites from a Chinese university and the full cost for an overseas student, including mandatory fees and materials? Can I earn a letter grade and an official college transcript? When would it be available? Could you share a detailed syllabus and the credit value of the in-person equivalent?\n\n'+o.schedule+'\n\nThank you,\n[Name]';
+ const rows=relevant(c).filter(m=>m.program===p?.id&&m.status!=='exclude');
+ const topics=new Set(rows.map(r=>r.topic));
+ const parts=(p?.slots||[]).filter(t=>topics.has(t.topic)).map(t=>t.ask_en);
+ if(rows.some(m=>m.status==='partial'))parts.push('The content may overlap only in part. What additional coursework, if any, would I need?');
+ if(topics.size>1||(c.id==='EICC-CHM-132'&&p?.id==='JHU-BI'))parts.push('I am not assuming one course can count twice. Please specify which item it could cover.');
+ if(p?.follow_up_en)parts.push(p.follow_up_en);
+ const goal=parts.join(' '),catalog=c.offerings.some(w=>w.schedule===c.url)?'':'\nCourse information: '+c.url;
+ const target=p?'Dear '+p.name+' Admissions Team,\n\nI am applying to '+p.school+' for [intake]. I am considering '+course+', '+sec+', taken online while living in mainland China. '+goal+'\n\nIf applicable, do you require formal college credit and a letter grade? Could you confirm eligibility of online community college coursework, minimum credits, required topics, grade and the latest date for an official transcript? This is for admission, not transfer credit. I can send the detailed syllabus for review.\n\nSchedule: '+o.schedule+catalog+'\n\nThank you,\n[Name]':'';
+ const field=(id,label,text)=>'<h3>'+esc(label)+'</h3><textarea id="'+id+'" aria-label="'+esc(label)+'">'+esc(text)+'</textarea><p>'+btn('复制英文草稿','copy',id)+'</p>';
+ modal(c.code+' · 英文询问草稿','<p class="tip">请先核对班次、申请季、所选方向和方括号内的信息，再自行发送。此处只生成草稿。</p>'+field('askCollege','给开课学校',ask)+(p?evidence(rows)+(rows.some(m=>m.status!=='exclude')?field('askTarget','给目标项目',target):'<p class="risk">此项已排除或无对应要求，不生成认可申请。</p>'):'<p>先在筛选区选择目标项目，再回来生成第二封草稿。</p>')+'<div class="actions">'+link(s.sources.enroll,'境外报名')+link(o.schedule,'班次官网')+(p?link(p.sources[0],'招生条款'):'')+'</div>')
+}
+function totals(){
+ const sets=new Map(),applied=new Set(),pending=new Set(),issues=new Set(),details=[],items=[];
+ let base=0,app=0,termFees=0,standard=0,books=0,optional=0;
+ for(const [id,i] of selected){
+  const c=courseMap[id],s=providers[c.provider],o=c.offerings[i],cost=c.pricing.required_courses_usd,group=c.provider+'/'+o.term;
+  if(!sets.has(group))sets.set(group,{units:0,s,k:c.provider,t:o.term});
+  sets.get(group).units+=c.units+(c.corequisite?.units||0);
+  if(!applied.has(c.provider)){
+   applied.add(c.provider);app+=s.application||0;
+   if(s.application==null)pending.add(c.provider+' 申请费')
+  }
+  base+=cost;
+  const late=timing(s,o);
+  if(late)issues.add(id+' '+late+'，预算仍含此课。');
+  if((v('program')||v('track'))&&!relevant(c).some(x=>x.status!=='exclude'))issues.add(id+' 在当前项目或要求下没有合适对照，保留只供估价。');
+  for(const prev of c.check_before||[]){
+   if(!selected.has(prev))continue;
+   const po=courseMap[prev].offerings[selected.get(prev)],concurrent=c.concurrent_ok?.includes(prev);
+   if(concurrent?po.start>o.start:!po.end||po.end>=o.start){
+    issues.add('先修顺序需核对。若用 '+prev+' 满足 '+id+' 的门槛，'+(concurrent?'应先完成或获批并修。':'应在后者开始前完成。')+'已有等效课或通过分级可另核。')
+   }
+  }
+  for(const it of items){
+   if(o.overlap_sections?.includes(it.o.section.split(' ')[0])&&it.o.term===o.term)issues.add('直播时间冲突。'+id+' '+o.section+' 与 '+it.c.id+' '+it.o.section+' 有重叠，请更换班次。')
+  }
+  items.push({c,o,cost,id});
+ }
+ for(const {s,k,t,units} of sets.values()){
+  const r=s.cost_rules||{},pass=r.transit?.[units>=12?2:units>=6?1:0]||0;
+  termFees+=s.semester_fee||0;standard+=(r.health||0)+(r.center||0)+pass;
+  books+=(r.books_per_unit||0)*units;optional+=r.optional||0;
+  const parts=[];
+  if(r.transit)parts.push('健康服务 '+usd(r.health)+'、SmartPass '+usd(pass)+'、中心费 '+usd(r.center)+'（可申请豁免）');
+  if(r.books_per_unit)parts.push('如适用，默认教材 '+usd(r.books_per_unit*units)+'（可按规定退出）');
+  if(r.optional)parts.push('另有可选或可免费用 '+usd(r.optional));
+  if(s.semester_fee)parts.push('注册费 '+usd(s.semester_fee));
+  if(s.application)parts.push('申请费每次 '+usd(s.application));
+  details.push(k+' · '+term(t)+' · '+units+' '+SYSTEM[s.system]+'学分　'+parts.join('，'))
+ }
+ if(applied.has('DA')&&applied.has('FH'))issues.add('同时选择了 Foothill 和 De Anza。每份申请只能选一校区，切换须重报重付。先确认能否跨校选课。这里按两次申请估算。');
+ return {base,app,termFees,standard,books,optional,subtotal:base+app+termFees,planned:base+app+termFees+standard+books,pending,issues,details,items}
+}
+function basket(){
+ const r=totals(),danger=[...r.issues].map(x=>'<p class="risk">'+esc(x)+'</p>').join('');
+ const lines=r.items.map(({c,o,cost,id})=>'<hr><div class="flex"><b>'+esc(id+' · '+c.zh+' · '+o.section)+'</b><b>'+usd(cost)+'</b></div><p>'+esc(when(o))+'　'+esc(EXAM[o.exam])+'</p><p>'+esc(o.starts?remaining(o).join('、')+'。距开课不超过 10 天时须注册当日 MST 18:00 前付款。':o.details)+'</p><p>先修　'+esc(c.requires)+'</p><div class="actions">'+link(o.schedule,'核对课表')+link(providers[c.provider].sources.rates,'收费原文')+btn('移除','remove',id)+'</div>').join('');
+ modal('预选清单 · '+selected.size+' 门课',selected.size?danger+
+ '<div class="info">课程含强制并修 '+usd(r.base)+' ＋ 已知申请费 '+usd(r.app)+' ＋ 固定注册费 '+usd(r.termFees)+' ＝ '+usd(r.subtotal)+'</div>'+
+ '<div class="ok">再计季度费用 '+usd(r.standard)+' 和默认教材 '+usd(r.books)+'，<b>未豁免时建议预留 '+usd(r.planned)+'</b>。另有可选或可免费用 '+usd(r.optional)+'。</div>'+
+ '<ul>'+r.details.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="tip">'+esc([...r.pending].join('、'))+(r.pending.size?'待核。':'')+'未计未确认的保险、书本、监考、实验及其他支出。申请费按每校一次，季度费用按同校同学段合计学分测算。</p><p>只检查库内已知同步班冲突与部分先修顺序。清单独立于筛选，课程认可另行核实。</p>'+lines+'<hr>'+btn('打印清单','print'):'<p>从合适的开课时段加入预选，比较组合预算。</p>')
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const k=b.dataset.key||'',[id,n]=k.split('/'),c=courseMap[id],i=Number(n);
+ switch(b.dataset.act){
+  case 'reset':reset();break;
+  case 'clear':refreshProjects();run();break;
+  case 'pick':$('program').value=k;refreshTopics();run();break;
+  case 'provider':details(c);break;
+  case 'ask':drafts(c,c.offerings[i]);break;
+  case 'choose':
+   if(selected.get(id)===i)selected.delete(id);else selected.set(id,i);
+   paint();break;
+  case 'remove':selected.delete(k);paint();basket();break;
+  case 'print':window.print();break;
+  case 'prev':page--;paint(true);break;
+  case 'next':page++;paint(true);break;
+  case 'copy':
+   $(k).select();try{await navigator.clipboard.writeText($(k).value);b.textContent='已复制'}catch{b.textContent='已选中，请按 Ctrl+C 或 ⌘C'}break;
+ }
+});
+$('close').onclick=()=>$('dialog').close();
+$('budget').onclick=basket;
+$('basis').onclick=()=>modal('成绩单与项目认定','<h3>先查本校成绩单</h3><p>必修、选修属于课程性质。线上、线下属于授课方式。学校承认、出学分和成绩的网上选修可以作为正式课程记录。保留中英文课程大纲、课时与成绩单。</p><h3>第三方课程</h3><p>仅有 Coursera 等平台的证书，且没有高校正式授予学分时，按非学分学习记录。项目可能另设资格核验或接受能力证明，须按具体条款判断。高校正式授予学分的课程要核实授予学校与成绩单。</p><h3>两个决定分开</h3><p>开课学校判断能否报名、能否在中国完成和能否出正式成绩单。目标项目判断能否满足本项先修。需要录取后转学分时应另行申请。</p><p class="tip">未收到书面答复前，保留候选状态。注意截止日期、最低成绩和学期与学季的转换。</p>');
+$('denied').onclick=()=>modal('到校或信息冲突的班次',exclusions.map(x=>'<hr><b>'+esc(x.provider+' · '+x.code+' · '+x.section+' · '+term(x.term))+'</b><p>'+esc(x.reason)+'</p>'+link(x.url,'查看原课表')).join(''));
+$('track').onchange=()=>{refreshProjects();run()};
+$('program').onchange=()=>{refreshTopics();run()};
+for(const id of ['topic','school','term','sort','past','remote','negative','on'])$(id).onchange=run;
+for(const id of ['max','q'])$(id).oninput=run;
+$('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>

@@ -1,5 +1,10 @@
 # Shortcuts
 
+| Additional searches | Shortcut |
+|---|---|
+| Check credits, access from China, tuition and program policy | `/补课库 UW-BHI Python` · [Course catalog](../references/bridge.md) |
+| Audit a private sample by month and awarding institution | `/履历池 HDS` · [CV criteria](../references/alumni.md) |
+
 If your client says “No commands”, send a normal sentence. These shortcuts are optional chat text, not registered client commands.
 
 The skill defaults to Chinese. Ask for English in your first message. You can use ordinary English throughout, or copy the Chinese shortcuts below exactly.
@@ -7,6 +12,7 @@ The skill defaults to Chinese. Ask for English in your first message. You can us
 | What to ask | Shortcut |
 |---|---|
 | Organize my files or resume my application | `/开始` |
+| Compare fields using your goals and experience | `/方向诊断` or `/方向诊断 BIOINF COMPBIO` |
 | Find programs and build a shortlist | `/选校` |
 | Check what I still need for this program | `/缺口 P01` |
 | Prioritize the next steps | `/规划` |

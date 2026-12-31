@@ -50,8 +50,8 @@ class WorkbookTest(unittest.TestCase):
 
     def test_config(self):
         root = Path(__file__).resolve().parents[1]
-        c = yaml.safe_load((root / "skill.yaml").read_text())
-        self.assertIn("管家 v" + c["version"], (root / "SKILL.md").read_text())
+        c = yaml.safe_load((root / "skill.yaml").read_text(encoding="utf-8"))
+        self.assertIn("管家 v" + c["version"], (root / "SKILL.md").read_text(encoding="utf-8"))
         for i, option in c["workflow"]["menu"]["choices"].items():
             self.assertTrue(option["label"].strip())
             self.assertIn(option["action"], c["commands"])

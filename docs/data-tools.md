@@ -1,5 +1,18 @@
 # 开发者工具
 
+## 补课库和私人履历池
+
+使用 Python 3.10+ 标准库，在仓库根目录执行。查看[补课库](../references/bridge.md)的查询、核验范围和导出选项，以及[履历池](../references/alumni.md)的私有输入示例。只读查询不会写入个人档案，导出使用新路径。
+
+```powershell
+python -X utf8 scripts/bridge.py --list
+python -X utf8 scripts/bridge.py --program BU-BS --keyword MAT219 --on 2026-12-29
+python -X utf8 scripts/bridge.py --html bridge-2027.html
+python -X utf8 scripts/alumni.py --help
+```
+
+## 其他工具
+
 仅供开发者。日常直接粘贴获准使用的原文或上传脱敏导出文本。以下命令在仓库根目录运行，完整测试需 Python 3.10+、PyYAML 和 openpyxl。下文多行命令使用 Bash。
 
 **Windows PowerShell** 用 python，替换为自己的私人路径。下文 Bash 多行命令需去掉行末反斜杠并合成一行。

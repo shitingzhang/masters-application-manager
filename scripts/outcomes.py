@@ -8,11 +8,16 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+if __package__:
+    from .directions import FIELDS_OF_STUDY
+else:
+    from directions import FIELDS_OF_STUDY
+
 FIELDS = ("person ref source authorized degree_verified first_verified reviewed checked_on "
           "field degree school school_country rank_band rank_url graduation first_start prior_work "
           "destination market industry role employer_group current_role internship project research").split()
-FIELDS_OF_STUDY = {"HDS": "health data science", "HI": "health informatics",
-                   "BMI": "biomedical informatics"}
+
+PILOT = ("HDS", "HI", "BMI")
 TARGET = 300
 MIN_CELL = 10
 
@@ -104,8 +109,9 @@ def summarize(rows, school_country="US", market=None):
                             schools=len({r["school"] for r in group}),
                             single_school=len({r["school"] for r in group}) == 1,
                             cells=[dict(labels=k, n=v) for k,v in sorted(cells.items()) if v >= MIN_CELL]))
-    return dict(school_country=school_country, market=market, progress={f:dict(verified=progress[f], remaining=max(0,TARGET-progress[f]))
-                          for f in FIELDS_OF_STUDY}, invalid_rows=rejected,
+    totals = {f: dict(verified=progress[f], remaining=max(0, TARGET - progress[f]) if f in PILOT else None)
+              for f in FIELDS_OF_STUDY}
+    return dict(school_country=school_country, market=market, progress=totals, invalid_rows=rejected,
                 conflicts=len(blocked), comparisons=visible)
 
 

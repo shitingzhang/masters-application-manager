@@ -3,6 +3,11 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from decimal import Decimal
 
+if __package__:
+    from .directions import TAGS
+else:
+    from directions import TAGS
+
 
 def money(value):
     if type(value) in (int, float) and 0 <= value < float("inf"):
@@ -85,8 +90,7 @@ def audit(programs, *, currency=None, fee_budget=None, total_budget=None):
 
 def experience(rows, focus):
     """Rank evidence fit, not admissions probability. Tags must come from source records."""
-    wanted = {"HDS": {"建模","统计","验证"}, "BMI": {"临床语义","EHR","研究设计"},
-              "HI": {"工作流","实施","协作"}}[focus]
+    wanted = TAGS[focus]
     seen, result = set(), []
     for row in rows:
         key = row.get("contribution_id") or row["id"]

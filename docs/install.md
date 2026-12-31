@@ -1,5 +1,7 @@
 # 安装
 
+**已拿到版本 ZIP 时直接解压。** 保留 `masters-application-manager` 文件夹中的 `SKILL.md`、`skill.yaml`、`references/`、`resources/`、`scripts/` 和其余文件，整体放入下方对应的目录。先把个人申请档案保存在技能目录外。下方在线安装读取 GitHub main，可能与本地版本不同。开发者补丁适用于对应版本的干净 Git 工作树。跨系统升级旧 ZIP 时建议完整换包。
+
 **只用一个客户端**，可直接[下载 ZIP](https://github.com/shitingzhang/masters-application-manager/archive/refs/heads/main.zip)。解压后把含 `SKILL.md` 的文件夹改名为 `masters-application-manager`，完整放入下表目录，保留 `references/`。重启客户端，在私人工作区开始。
 
 | 客户端 | 放入这个目录 | 如何启动 |

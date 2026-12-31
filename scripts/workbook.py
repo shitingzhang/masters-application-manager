@@ -11,7 +11,7 @@ def export(data, dest, *, outcomes=False, private_contacts=False):
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
 
-    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "skill.yaml").read_text())["workflow"]
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "skill.yaml").read_text(encoding="utf-8"))["workflow"]
     tables = dict(cfg["workbook"])
     optional = cfg["optional_workbook"]
     if not isinstance(data, dict) or set(data) - (tables.keys() | optional.keys()):

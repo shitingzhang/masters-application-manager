@@ -9,9 +9,13 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 if __package__:
-    from .outcomes import valid, FIELDS_OF_STUDY, FIELDS
+    from . import credit as academic
+    from .prerequisites import check_all, normalize
+    from .outcomes import valid, PILOT, FIELDS
 else:
-    from outcomes import valid, FIELDS_OF_STUDY, FIELDS
+    import credit as academic
+    from prerequisites import check_all, normalize
+    from outcomes import valid, PILOT, FIELDS
 
 
 def known(value):
@@ -31,12 +35,14 @@ def number(x):
     return Decimal(str(x))
 
 
-def transcript(courses, terms, scale, requirements, low_below=None):
+def transcript(courses, terms, scale, requirements, low_below=None, checks=None):
     unique(courses)
     if not isinstance(terms,list) or any(not isinstance(v,list) for v in requirements.values()):
         raise ValueError("学期与知识点须为数组")
     if not terms or len(set(terms)) != len(terms) or not all(map(known, terms)) or not number(scale):
         raise ValueError("核对学期顺序及满分")
+    if any(not known(t) for group in requirements.values() for t in group):
+        raise ValueError("核对知识点")
     graded, evidence, flags = [], defaultdict(list), []
     for c in courses:
         if c["term"] not in terms or not known(c.get("source")):
@@ -49,10 +55,13 @@ def transcript(courses, terms, scale, requirements, low_below=None):
         if c.get("passed") is True and known(c.get("syllabus")):
             if not isinstance(c.get("topics", []),list):
                 raise ValueError("知识点须为数组")
-            for topic in c.get("topics", []):
-                if known(topic):
-                    evidence[topic].append([c["id"], c["syllabus"]])
+            for topic in {normalize(t) for t in c.get("topics", []) if known(t)}:
+                evidence[topic].append([c["id"], c["syllabus"]])
         if c.get("include") is False:
+            continue
+        if (checks is not None or "credit_basis" in c or c.get("type") == "certificate"
+                or c.get("platform")) and academic.credit_status(c) != "earned":
+            flags.append([c["id"], "未核实正式学分，不计入参考 GPA"])
             continue
         if c.get("include") is not True or c.get("points") is None or not c.get("credits"):
             flags.append([c["id"], "计分待核实"])
@@ -63,6 +72,10 @@ def transcript(courses, terms, scale, requirements, low_below=None):
         if low_below is not None and number(c["points"]) < number(low_below):
             flags.append([c["id"], "低于自定复核线"])
     def group(rows):
+        units = {c.get("unit") for c in rows}
+        if len(units) > 1 or any("unit" in c and not known(c["unit"]) for c in rows):
+            return dict(gpa=None, credits=None, ids=[c["id"] for c in rows],
+                        reason="学分单位不一致或未知，分开核算")
         weight = sum(number(c["credits"]) for c in rows)
         total = sum(number(c["points"]) * number(c["credits"]) for c in rows)
         return dict(gpa=str(round(total / weight, 3)) if weight else None,
@@ -71,9 +84,12 @@ def transcript(courses, terms, scale, requirements, low_below=None):
     for tag in ("major","quant"):
         groups[tag] = group([c for c in graded if c.get(tag) is True])
         groups[tag]["unclassified"] = [c["id"] for c in graded if type(c.get(tag)) is not bool]
-    return dict(review_only=groups, recent_terms=terms[-4:], flags=flags,
-                pending_grades=[key for key,reason in flags if reason=="计分待核实"],
-                matches={k:{t:evidence[t] for t in topics} for k,topics in requirements.items()})
+    result = dict(review_only=groups, recent_terms=terms[-4:], flags=flags,
+                  pending_grades=[key for key,reason in flags if reason=="计分待核实"],
+                  matches={k:{t:evidence[normalize(t)] for t in topics} for k,topics in requirements.items()})
+    if checks is not None:
+        result["checks"] = check_all(courses, checks)
+    return result
 
 
 def cited(r):
@@ -85,7 +101,7 @@ def cited(r):
         return False
 
 
-AXES = ("Statistical","Computational","Clinical","Informatics","Research","Management")
+AXES = ("Statistical","Computational","Biological","Mathematical","Clinical","Informatics","Research","Management")
 
 
 def curriculum(programs):
@@ -139,7 +155,7 @@ def sampling(rows, schools, edition, excluded):
         raise ValueError("需要排除名单")
     bins, used, seen, refs = Counter(), Counter(), defaultdict(dict), defaultdict(set)
     for r in rows:
-        if valid(r):
+        if valid(r) and r["field"] in PILOT:
             key = tuple(r[k] for k in FIELDS if k not in ("ref","checked_on"))
             seen[r["person"]][key] = r
             refs[r["ref"]].add(r["person"])
@@ -163,7 +179,7 @@ def sampling(rows, schools, edition, excluded):
             used[school] += 1
             bins[field,band]+=1
     return {f:{b:dict(filled=bins[f,b], remaining=n-bins[f,b]) for b,n in QUOTAS.items()}
-            for f in FIELDS_OF_STUDY}
+            for f in PILOT}
 
 
 def feedback(events, consent=False, snapshots=None):
@@ -203,7 +219,7 @@ if __name__ == "__main__":
     parser.add_argument("input",type=Path,help="private reviewed JSON, see references/pathways.md")
     args = parser.parse_args()
     try:
-        obj = json.loads(args.input.read_text(encoding="utf-8"))
+        obj = json.loads(args.input.read_text(encoding="utf-8-sig"))
         print(json.dumps(modes[args.mode](**obj),ensure_ascii=False,indent=2))
     except (OSError, KeyError, TypeError, ValueError, AttributeError, OverflowError):
         parser.error("输入不完整或冲突，请核对 references/pathways.md 中对应字段")

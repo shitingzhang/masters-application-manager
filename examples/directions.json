@@ -1,0 +1,8 @@
+{
+  "goals": ["BIOINF"],
+  "scope": ["BIOINF", "COMPBIO", "BIOSTAT"],
+  "evidence": [
+    {"source": "模拟 D01 生物学成绩单第 1 页", "tags": ["生物学"]},
+    {"source": "模拟 D02 Python 课程报告第 3 页", "tags": ["编程"]}
+  ]
+}

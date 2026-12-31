@@ -36,9 +36,10 @@ class Outcomes(unittest.TestCase):
 
     def test_quota(self):
         report = o.summarize(sample(i+300*j, field)
-                             for j, field in enumerate(o.FIELDS_OF_STUDY) for i in range(300))
+                             for j, field in enumerate(o.PILOT) for i in range(300))
         self.assertEqual(len(report["comparisons"]), 3)
-        for item in report["progress"].values():
+        for field in o.PILOT:
+            item = report["progress"][field]
             self.assertEqual(item, dict(verified=300, remaining=0))
         self.assertNotIn("P-", str(report))
         self.assertNotIn("L-", str(report))

@@ -17,7 +17,17 @@ def snapshot(rule):
 snapshot(RULE)
 COURSE = dict(credit_id="C1", evidence="D1 p2", topics=["A"], type="course",
               verified=True, conditions_met=True, amount=1, unit="credit", status="completed")
-SECOND = dict(COURSE, credit_id="C2", topics=["B"])
+def reviewed_course(course, rule):
+    decision = {k: rule[k] for k in ("program_id", "intake", "scope", "field", "checked_on")}
+    decision.update(status="policy_match", verified=True, conflict=False, source="Demo policy",
+                    course_id=course["credit_id"])
+    return dict(course, id=course["credit_id"], credit_basis="institutional", issuer="Example College",
+                completed=True, passed=True, credits=course["amount"], credit_source="Transcript p1", credit_document="transcript",
+                recognition=decision)
+
+
+COURSE = reviewed_course(COURSE, RULE)
+SECOND = reviewed_course(dict(COURSE, credit_id="C2", topics=["B"]), RULE)
 PREF = dict(mode="按背景初筛", intake="F", confirmed_at="2026-01-04")
 CANDIDATE = dict(RULE, features=["statistics"], constraints_met=True)
 TARGET = dict(school="Sim", program="MS", intake="F", metric="GPA", source="Reddit",
@@ -107,4 +117,5 @@ class Review(unittest.TestCase):
         self.assertEqual(r.priorities([TASK], "2026-01-11")[0]["start"], "2026-02-05")
         new = dict(RULE, checked_on="2026-01-12", quote="One credit in A", topics=["A"], minimum=1)
         self.assertIn("需复核", r.change(RULE, snapshot(new)))
-        self.assertEqual(r.prerequisite(new, [COURSE]), "证据匹配")
+        self.assertEqual(r.prerequisite(new, [COURSE]), "待核实")
+        self.assertEqual(r.prerequisite(new, [reviewed_course(COURSE, new)]), "证据匹配")

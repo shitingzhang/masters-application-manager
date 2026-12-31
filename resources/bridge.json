@@ -1,0 +1,4168 @@
+{
+  "schema": "bridge-v1",
+  "checked": "2026-12-29",
+  "currency": "USD",
+  "tracks": {
+    "HDS": "健康数据科学",
+    "BMI": "生物医学信息学",
+    "HI": "健康信息学",
+    "BIOINF": "生物信息学",
+    "BIOSTAT": "生物统计学",
+    "COMPBIO": "计算生物学"
+  },
+  "providers": {
+    "CSM": {
+      "name": "College of San Mateo",
+      "state": "CA",
+      "system": "semester",
+      "channel": "SMCCD · Global Online Learning (GOL)",
+      "access": "china_example",
+      "evidence": "GOL 官网有在中国修课实例。学区规定 ONLN 课程须提供全程远程途径，考试可有监考。逐班确认中国可用的考核方式与注册资格。",
+      "admit": "高中毕业或开学满 18 岁，身份证件、英语证明（如 IELTS 5.5、Duolingo 85）。先确认能合法、稳定地使用 Canvas、Google、Gmail、YouTube 等。",
+      "deadline": "2027-01-01",
+      "deadline_type": "春季 GOL 申请截止。完整材料预计 5 个工作日处理，不保证有位。夏季只面向指定学位或证书申请。",
+      "tuition": 385,
+      "other": 56,
+      "basis": "每学分非居民学费 385，注册费 46，资本支出费 10。",
+      "application": 0,
+      "extras": "GOL 书本用品估计 200（未注明按单课）。春季另有可免 2+15，健康服务费暂停。旧目录非居民费写 367，本库按 GOL 和收费处一致的 385。先核账单。",
+      "record": "选字母成绩，保存学校成绩单。GOL 可出具的参与证书不能替代学分记录。",
+      "sources": {
+        "enroll": "https://www.smccd.edu/international/gol/",
+        "admissions": "https://www.smccd.edu/international/admission.php",
+        "rates": "https://www.smccd.edu/international/gol/",
+        "breakdown": "https://www.smccd.edu/international/admission.php",
+        "guide": "https://www.smccd.edu/international/gol/gol-resources.php",
+        "records": "https://catalog.collegeofsanmateo.edu/current/gradesandscholarship/transcripts.php",
+        "fees": "https://www.collegeofsanmateo.edu/fees/",
+        "conflict": "https://catalog.collegeofsanmateo.edu/current/fees/index.php",
+        "methods": "https://smccd.edu/admissionsandrecords/instructionalmethods.php",
+        "chinese": "https://www.smccd.edu/international/GOL_Flyer_SimplifiedChinese_A4.pdf"
+      },
+      "cost_rules": {
+        "optional": 17
+      }
+    },
+    "FH": {
+      "name": "Foothill College",
+      "state": "CA",
+      "system": "quarter",
+      "channel": "FHDA · Global Online from Abroad",
+      "access": "worldwide_china_docs",
+      "evidence": "允许全球境外学生单修美国学分课，材料表列中国学历。官方 FAQ 提醒网课也可能要求到校。",
+      "admit": "网上递交护照、英语证明、高中及适用的大学成绩单，必要时附英文译件。先交数学分级或先修等效申请。 国外成绩单及证明先交系主任，可能要求指定机构评估。 申请建议预留至少 7 个工作日，指定机构见校方链接（NACES）。",
+      "deadline": "2027-03-05",
+      "deadline_type": "官网 Online-Only 春季材料截止 3 月 5 日。按常规日期推算至 2027，提交前核当季。",
+      "tuition": 253,
+      "other": 31,
+      "basis": "2026–27 每学分非居民学费 253，注册费 31。",
+      "application": 75,
+      "extras": "每次申请只选一个校区，75 美元不退。换校区要撤回重报并再次付费。另核每季健康服务 22、SmartPass 5.75–7.75、中心费 20 和自愿费 12+2。符合校外条件可申请部分豁免。另询保险及书费。",
+      "record": "春季 6 月 25 日结束。成绩入正式成绩单可能另需 3–4 周，约 7 月中下旬。",
+      "sources": {
+        "enroll": "https://applyinternational.fhda.edu/apply/",
+        "admissions": "https://international.fhda.edu/admissions-requirements/index.html",
+        "rates": "https://www.foothill.edu/cashier/fees.html",
+        "guide": "https://international.fhda.edu/International%20Student%20FAQ.pdf",
+        "exam": "https://www.foothill.edu/online-learning/students/faq.html",
+        "records": "https://www.foothill.edu/calendar/final-exams.html",
+        "clearance": "https://www.foothill.edu/admission-requirements/prereqs.html",
+        "options": "https://international.fhda.edu/program-options.html"
+      },
+      "cost_rules": {
+        "health": 22,
+        "center": 20,
+        "transit": [
+          5.75,
+          6.75,
+          7.75
+        ],
+        "optional": 14
+      }
+    },
+    "EICC": {
+      "name": "Eastern Iowa Community Colleges",
+      "state": "IA",
+      "system": "semester",
+      "channel": "EICC · Enrolling Online and Not Studying in U.S.",
+      "access": "outside_us",
+      "evidence": "官网允许全程在美国境外的国际生非全日制或全日制网课，按线上费率。未单列中国，先问境外单修和身份核验。",
+      "admit": "选择境外线上路径。访学生页另要求 visa 和 I-20，在中国无该文件者应先向国际办公室确认申请表与免交条件。英文授课，核实先修和出单校区。 正式转入外国学分要 AICE 或 NACES 成员评估。仅作选课前置是否需要付费评估另询。",
+      "deadline": null,
+      "deadline_type": "2027-01-11 是春季缴费日，未查到境外单课统一申请日。夏季另核。",
+      "tuition": 230,
+      "other": 3,
+      "basis": "2026–27 online rate 每学分 230，另加网课费 3。按公告单价估计，夏季另确认。",
+      "application": null,
+      "extras": "教材方案通常自动加 23/学分，最晚学期首日可自行退出（须另购所需材料）。询问中国配送、国际保险、实验包、监考和成绩单。",
+      "record": "HLC 认证，校方可发正式成绩单。VT 职业课单独问目标硕士能否计入。",
+      "sources": {
+        "enroll": "https://eicc.edu/admission-aid/applying-enrolling/process/international/",
+        "admissions": "https://eicc.edu/admission-aid/applying-enrolling/process/guest-student/",
+        "rates": "https://eicc.edu/admission-aid/paying/tuition-fees/",
+        "records": "https://eicc.edu/services-support/campus-resources/registration-records/",
+        "payment": "https://eicc.edu/eicc-for/current-students/keyfacts-spring.aspx",
+        "books": "https://eicc.edu/admission-aid/applying-enrolling/process/new-student-checklist.aspx",
+        "campus": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html",
+        "clearance": "https://eicc.edu/admission-aid/applying-enrolling/cpl/transfer-prior-college-work.aspx"
+      },
+      "cost_rules": {
+        "books_per_unit": 23
+      }
+    },
+    "DA": {
+      "name": "De Anza College",
+      "state": "CA",
+      "system": "quarter",
+      "channel": "FHDA · Global Online from Abroad",
+      "access": "worldwide_china_docs",
+      "evidence": "允许全球境外学生单修美国学分课，材料表列中国学历。官方 FAQ 提醒网课也可能要求到校。",
+      "admit": "网上递交护照、英语证明、高中及适用的大学成绩单，必要时附英文译件。先交数学分级或先修等效申请。 校方建议至少早于个人注册时间两周递交先修审核。 国外课程找开课学院。CIS 单独审核已结课且至少 C 的课程大纲和非正式成绩单，核春季表单。",
+      "deadline": "2027-03-05",
+      "deadline_type": "官网 Online-Only 春季材料截止 3 月 5 日。按常规日期推算至 2027，提交前核当季。",
+      "tuition": 253,
+      "other": 31,
+      "basis": "2026–27 每学分非居民学费 253，注册费 31。",
+      "application": 75,
+      "extras": "每次申请只选一个校区，75 美元不退。换校区要撤回重报并再次付费。另核每季健康服务 22、SmartPass 5.75–7.75、中心费 17.50 （可申请豁免）及可选费 12+1.50+2。符合校外条件可书面申请免中心费。另询保险及书费。",
+      "record": "选 Letter Grade。期末周后约两周可看非正式成绩，正式单须另向 Parchment 申请。",
+      "sources": {
+        "enroll": "https://applyinternational.fhda.edu/apply/",
+        "admissions": "https://international.fhda.edu/admissions-requirements/index.html",
+        "rates": "https://www.deanza.edu/cashier/fees.html",
+        "breakdown": "https://www.deanza.edu/international/future-students/cost.html",
+        "guide": "https://international.fhda.edu/International%20Student%20FAQ.pdf",
+        "records": "https://www.deanza.edu/admissions/common-questions.html",
+        "clearance": "https://www.deanza.edu/admissions/evaluations/prerequisites.html",
+        "cis": "https://www.deanza.edu/cis/prereqclear.html",
+        "options": "https://international.fhda.edu/program-options.html"
+      },
+      "cost_rules": {
+        "health": 22,
+        "center": 17.5,
+        "transit": [
+          5.75,
+          6.75,
+          7.75
+        ],
+        "optional": 15.5
+      }
+    },
+    "RIO": {
+      "name": "Rio Salado College",
+      "state": "AZ",
+      "system": "semester",
+      "channel": "International Education · Students residing outside the U.S.",
+      "access": "outside_us",
+      "evidence": "列有非美国公民境外注册材料。不可使用普通在线申请表，联系国际办公室。未单列中国考点。",
+      "admit": "彩色护照或符合认证翻译要求的身份证件、学生信息表、课程与希望开课日。先核先修。监考人和场地由学校事先批准，不能自行选任课教授。",
+      "deadline": null,
+      "deadline_type": "多开课日，学费通常开课前 10 个日历日到期。提前联系国际办公室确认。 开课前 10 天内注册，须当天 MST 18:00 前付款。",
+      "tuition": 253,
+      "other": 0,
+      "basis": "按 2026–27 州外在线低年级费率估算，境外身份实际报价须复核。",
+      "application": null,
+      "semester_fee": 15,
+      "extras": "注册费每学期 15，另有课程、外部监考和成绩单等可能费用。 教材页列 79.50、116.25、179.98 等版本，询问所需版本，勿全部相加。异地监考审批预留 3 周。",
+      "record": "成绩单及外国课程先修审核由校方处理。",
+      "sources": {
+        "enroll": "https://www.riosalado.edu/start-rio/international-education/international-enrollment-nonimmigrant-visa-holders",
+        "admissions": "https://www.riosalado.edu/start-rio/international-education/required-documents-checklist",
+        "rates": "https://www.riosalado.edu/student-resources/student-business-services/tuition-and-fees",
+        "breakdown": "https://www.maricopa.edu/students/tuition-payment-information/tuition-fees",
+        "records": "https://www.riosalado.edu/student-resources/admissions-records-and-registration/transcripts",
+        "exam": "https://www.riosalado.edu/student-resources/testing-services/exam-proctoring/exam-proctoring-rio-salado-students",
+        "guide": "https://www.riosalado.edu/student-resources/testing-services/exam-proctoring/faqs-exam-proctoring",
+        "payment": "https://www.riosalado.edu/start-rio/earn-degree/step-4-make-payment-arrangements"
+      },
+      "cost_rules": {}
+    }
+  },
+  "courses": [
+    {
+      "id": "CSM-CIS117",
+      "provider": "CSM",
+      "code": "CIS 117",
+      "title": "Python Programming",
+      "zh": "Python 编程",
+      "tag": "python",
+      "units": 4,
+      "requires": "无",
+      "note": "建议先修 CIS 111 或 CIS 254，不是强制。先核是否符合入门编程。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/cis-117.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "45593 OLH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        },
+        {
+          "term": "2027SP",
+          "section": "47056 OMH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "CSM-CIS121",
+      "provider": "CSM",
+      "code": "CIS 121",
+      "title": "UNIX/Linux",
+      "zh": "UNIX / Linux 系统",
+      "tag": "linux",
+      "units": 3,
+      "requires": "无",
+      "note": "系统工具与命令行，不能单凭课程名抵编程必修。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/cis-121.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "43011 OLH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "CSM-CIS132",
+      "provider": "CSM",
+      "code": "CIS 132",
+      "title": "Introduction to Databases",
+      "zh": "数据库导论",
+      "tag": "database",
+      "units": 3,
+      "requires": "无",
+      "note": "数据库不是编程课的同义词。UW 明确 SQL 不能抵编程。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/cis-132.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "43547 OLH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "CSM-CIS254",
+      "provider": "CSM",
+      "code": "CIS 254",
+      "title": "Introduction to Object-Oriented Program Design",
+      "zh": "面向对象程序设计导论",
+      "tag": "oop",
+      "units": 4,
+      "requires": "无",
+      "note": "CIS 255 的前置，先问具体语言是否符合目标要求。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/cis-254.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "44734 OLH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        },
+        {
+          "term": "2027SP",
+          "section": "37965 OMH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "CSM-CIS255",
+      "provider": "CSM",
+      "code": "CIS 255",
+      "title": "(CS1) Programming Methods: Java",
+      "zh": "Java 编程方法",
+      "tag": "java",
+      "units": 4,
+      "requires": "中级代数或同等分级，另需 CIS 254。修读前置课通常须 C 或以上。",
+      "note": "Java 入门序列，先核国内程序设计课能否替代 CIS 254。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/cis-255.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "38642 OLH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "CSM-CIS254"
+      ]
+    },
+    {
+      "id": "CSM-CIS256",
+      "provider": "CSM",
+      "code": "CIS 256",
+      "title": "(CS2) Data Structures: Java",
+      "zh": "Java 数据结构",
+      "tag": "structures",
+      "units": 4,
+      "requires": "CIS 255。修读前置课通常须 C 或以上。",
+      "note": "用于核对数据结构，不能直接与同期开设的先修连读。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/cis-256.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "39987 OLH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "CSM-CIS255"
+      ]
+    },
+    {
+      "id": "CSM-CIS262",
+      "provider": "CSM",
+      "code": "CIS 262",
+      "title": "Discrete Mathematics for Computer Science",
+      "zh": "计算机离散数学",
+      "tag": "discrete",
+      "units": 3,
+      "requires": "CIS 278 / 255 / 117 或等效，另需中级代数或分级。修读前置课通常须 C 或以上。",
+      "note": "不等同于线性代数。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/cis-262.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "47620 OLH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "CSM-CIS255",
+        "CSM-CIS117"
+      ]
+    },
+    {
+      "id": "CSM-STATC1000",
+      "provider": "CSM",
+      "code": "STAT C1000",
+      "title": "Introduction to Statistics",
+      "zh": "统计学导论",
+      "tag": "statistics",
+      "units": 4,
+      "requires": "达到中级代数或学校综合分级要求",
+      "note": "学期制 4 学分。注意两个班开课日期不同。",
+      "url": "https://catalog.collegeofsanmateo.edu/current/courses/statistics/stat-c1000.php",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "49038 OMH",
+          "mode": "async",
+          "start": "2027-01-19",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        },
+        {
+          "term": "2027SP",
+          "section": "49036 OLH",
+          "mode": "async",
+          "start": "2027-02-07",
+          "end": "2027-05-26",
+          "exam": "remote_option",
+          "details": "ONLN / By Arr。学区规定须提供远程替代方案。核对在中国的监考、设备与 GOL 单修资格。日期按学期日历或课表估计。",
+          "schedule": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf"
+        }
+      ],
+      "grading": "letter_only"
+    },
+    {
+      "id": "DA-MATH2B",
+      "provider": "DA",
+      "code": "MATH 2B",
+      "title": "Linear Algebra",
+      "zh": "线性代数",
+      "tag": "linear",
+      "units": 5,
+      "requires": "MATH 1C 或 1CH 至少 C",
+      "note": "无固定上课日，未见 50G 专属考试脚注。先核准入和考试地。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=50235&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "50235 50G",
+          "mode": "online",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=50235&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-MATH11",
+      "provider": "DA",
+      "code": "MATH 11",
+      "title": "Finite Mathematics",
+      "zh": "有限数学",
+      "tag": "finite",
+      "units": 5,
+      "requires": "中级代数、等效或分级",
+      "note": "含矩阵也不自动满足完整线性代数。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=43467&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "43467 50Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=43467&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-MATH12",
+      "provider": "DA",
+      "code": "MATH 12",
+      "title": "Introductory Calculus for Business and Social Science",
+      "zh": "商科与社科微积分",
+      "tag": "business_calc",
+      "units": 5,
+      "requires": "中级代数、等效或分级",
+      "note": "不能代替理工微积分序列。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=41414&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41414 50Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=41414&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-MATH31",
+      "provider": "DA",
+      "code": "MATH 31",
+      "title": "Precalculus I",
+      "zh": "预备微积分 I",
+      "tag": "precalc",
+      "units": 5,
+      "requires": "中级代数、等效或分级",
+      "note": "通向后续微积分课程。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=49169&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "49169 51Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=49169&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-MATH32",
+      "provider": "DA",
+      "code": "MATH 32",
+      "title": "Precalculus II",
+      "zh": "预备微积分 II",
+      "tag": "precalc",
+      "units": 5,
+      "requires": "MATH 31 / 31H 至少 C 或通过分级",
+      "note": "属于微积分前的准备。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=47297&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "47297 50Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=47297&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "DA-MATH31"
+      ]
+    },
+    {
+      "id": "DA-STATC1000",
+      "provider": "DA",
+      "code": "STAT C1000",
+      "title": "Introduction to Statistics",
+      "zh": "统计学导论",
+      "tag": "statistics",
+      "units": 5,
+      "requires": "综合分级或完成中级代数及以上课程",
+      "note": "可能要求 TI-83 Plus / TI-84 Plus。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=49461&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "49461 58Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=49461&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-CIS11",
+      "provider": "DA",
+      "code": "CIS 11",
+      "title": "Foundations of Data Science for All",
+      "zh": "数据科学基础",
+      "tag": "data",
+      "units": 4.5,
+      "requires": "中级代数或分级，须同时注册 CIS 111X",
+      "note": "另需 CIS 111X（49759 异步，2 学季学分，仅 P/NP）。必须同修时另付 568，两课合计 1,846，不能把并修课算入主课字母成绩。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=49757&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "49757 11Z",
+          "mode": "sync",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "北京时间周二、四 04:30–05:20",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=49757&q=S&y=2027",
+          "overlap_sections": [
+            "40400"
+          ]
+        }
+      ],
+      "grading": "letter_option",
+      "corequisite": {
+        "code": "CIS 111X",
+        "units": 2,
+        "section": "49759 51Z",
+        "url": "https://www.deanza.edu/schedule/class-details.html?crn=49759&q=S&y=2027",
+        "grading": "Pass/No Pass"
+      }
+    },
+    {
+      "id": "DA-CIS17B",
+      "provider": "DA",
+      "code": "CIS 17B",
+      "title": "Foundations of Machine Learning",
+      "zh": "机器学习基础",
+      "tag": "ml",
+      "units": 4.5,
+      "requires": "CIS 17A 且 MATH 1C / 1CH",
+      "note": "不能以机器学习课替代独立数学课。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=50075&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "50075 01Z",
+          "mode": "sync",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "北京时间周二、四 09:00–10:50",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=50075&q=S&y=2027",
+          "overlap_sections": [
+            "00436"
+          ]
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-CIS18A",
+      "provider": "DA",
+      "code": "CIS 18A",
+      "title": "Introduction to Unix/Linux",
+      "zh": "Unix / Linux 入门",
+      "tag": "linux",
+      "units": 4.5,
+      "requires": "未列强制先修，核对英语建议",
+      "note": "命令行训练。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=00436&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "00436 04Z",
+          "mode": "sync",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "北京时间周二、四 09:00–10:50",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=00436&q=S&y=2027",
+          "overlap_sections": [
+            "50075"
+          ]
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-CIS22A",
+      "provider": "DA",
+      "code": "CIS 22A",
+      "title": "Beginning Programming Methodologies in C++",
+      "zh": "C++ 入门",
+      "tag": "cpp",
+      "units": 4.5,
+      "requires": "建议中级代数，先核重复授分条款",
+      "note": "讲课和实验异步，首选核对入门编程。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=42524&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "42524 61Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=42524&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-CIS22B",
+      "provider": "DA",
+      "code": "CIS 22B",
+      "title": "Intermediate Programming Methodologies in C++",
+      "zh": "C++ 中级编程",
+      "tag": "cpp2",
+      "units": 4.5,
+      "requires": "CIS 22A，先核重复授分条款",
+      "note": "申请第二门编程时附前置证明。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=42520&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "42520 61Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=42520&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "DA-CIS22A"
+      ]
+    },
+    {
+      "id": "DA-CIS22C",
+      "provider": "DA",
+      "code": "CIS 22C",
+      "title": "Data Abstraction and Structures",
+      "zh": "数据抽象与结构",
+      "tag": "structures",
+      "units": 4.5,
+      "requires": "CIS 22B、22BH、35A 或 36B",
+      "note": "主要以伪代码授课，作业可用 C++、Java 或 Python。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=44159&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "44159 61Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=44159&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "DA-CIS22B"
+      ]
+    },
+    {
+      "id": "DA-CIS35B",
+      "provider": "DA",
+      "code": "CIS 35B",
+      "title": "Advanced Java Programming",
+      "zh": "Java 高级编程",
+      "tag": "java2",
+      "units": 4.5,
+      "requires": "建议 CIS 35A 基础",
+      "note": "讲课同步，实验安排看脚注。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=49317&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "49317 11Z",
+          "mode": "sync",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "北京时间周三、五 09:00–10:50",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=49317&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "DA-CIS40",
+      "provider": "DA",
+      "code": "CIS 40",
+      "title": "Introduction to Programming in Python",
+      "zh": "Python 程序设计入门",
+      "tag": "python",
+      "units": 4.5,
+      "requires": "建议中级代数或分级",
+      "note": "讲课及实验均无固定时间。另有 6 周加速班，日期有冲突。",
+      "url": "https://www.deanza.edu/schedule/class-details.html?crn=47836&q=S&y=2027",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "47836 64Z",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "未列中国境内远程考试安排。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=47836&q=S&y=2027"
+        },
+        {
+          "term": "2027SP",
+          "section": "49209 63Z",
+          "mode": "async",
+          "start": "2027-05-17",
+          "end": "2027-06-25",
+          "exam": "conflict",
+          "details": "日期栏 5 月 17 日，脚注写 5 月 19 日。先向教师确认，优先 47836。",
+          "schedule": "https://www.deanza.edu/schedule/class-details.html?crn=49209&q=S&y=2027"
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "EICC-BIO-105",
+      "provider": "EICC",
+      "code": "BIO-105",
+      "title": "Introductory Biology",
+      "zh": "生物学入门",
+      "tag": "bio_nonmajor",
+      "units": 4,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "非专业导论。不能直接抵分子生物学。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-BIO-114",
+      "provider": "EICC",
+      "code": "BIO-114",
+      "title": "General Biology IA",
+      "zh": "普通生物学 IA",
+      "tag": "bio",
+      "units": 4,
+      "requires": "MAT-053、065 或 HSC-137，英语达到 ENG-105 或并修相应课程",
+      "note": "含细胞与遗传主题。核对强度和实验学时。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-06-07",
+          "end": "2027-07-29",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-BIO-115",
+      "provider": "EICC",
+      "code": "BIO-115",
+      "title": "General Biology IIA",
+      "zh": "普通生物学 IIA",
+      "tag": "bio2",
+      "units": 4,
+      "requires": "BIO-114 至少 C",
+      "note": "普通生物进阶，不能假定是分子遗传学。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-BIO-114"
+      ]
+    },
+    {
+      "id": "EICC-BIO-157",
+      "provider": "EICC",
+      "code": "BIO-157",
+      "title": "Human Biology",
+      "zh": "人体生物学",
+      "tag": "human_bio",
+      "units": 4,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "医学背景补充，先问是否接受人体方向。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-BIO-163",
+      "provider": "EICC",
+      "code": "BIO-163",
+      "title": "Essen of Anatomy & Physiology",
+      "zh": "解剖生理学基础",
+      "tag": "human_bio",
+      "units": 4,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "适合健康背景入门。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-06-07",
+          "end": "2027-07-29",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-BIO-168",
+      "provider": "EICC",
+      "code": "BIO-168",
+      "title": "Human Anat and Physiology I",
+      "zh": "人体解剖生理学 I",
+      "tag": "human_bio",
+      "units": 4,
+      "requires": "BIO-114 或近五年高中生物一年，另需 CHM-110、122、165、179 或近五年高中化学一年",
+      "note": "核对先修有效期。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-06-07",
+          "end": "2027-07-29",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-BIO-114",
+        "EICC-CHM-110",
+        "EICC-CHM-122"
+      ]
+    },
+    {
+      "id": "EICC-BIO-173",
+      "provider": "EICC",
+      "code": "BIO-173",
+      "title": "Human Anat and Physiology II",
+      "zh": "人体解剖生理学 II",
+      "tag": "human_bio",
+      "units": 4,
+      "requires": "近五年 BIO-168 至少 C",
+      "note": "第二部分不能跳过第一部分。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-06-07",
+          "end": "2027-07-29",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-BIO-168"
+      ]
+    },
+    {
+      "id": "EICC-BIO-186",
+      "provider": "EICC",
+      "code": "BIO-186",
+      "title": "Microbiology",
+      "zh": "微生物学",
+      "tag": "bio_sub",
+      "units": 4,
+      "requires": "BIO-114 或 BIO-168",
+      "note": "专题课，需核对实验和课程层级。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-06-07",
+          "end": "2027-07-29",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-BIO-114",
+        "EICC-BIO-168"
+      ]
+    },
+    {
+      "id": "EICC-CHM-110",
+      "provider": "EICC",
+      "code": "CHM-110",
+      "title": "Intro to Chemistry",
+      "zh": "化学导论",
+      "tag": "chem",
+      "units": 3,
+      "requires": "MAT-053 或分级",
+      "note": "不代替有机化学。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-CHM-122",
+      "provider": "EICC",
+      "code": "CHM-122",
+      "title": "Intro General Chemistry",
+      "zh": "普通化学入门",
+      "tag": "chem",
+      "units": 4,
+      "requires": "MAT-053 至少 C 或等效",
+      "note": "可作 CHM-132 前置。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-CHM-132",
+      "provider": "EICC",
+      "code": "CHM-132",
+      "title": "Intro to Organic and Biochem",
+      "zh": "有机与生物化学概论",
+      "tag": "survey",
+      "units": 4,
+      "requires": "CHM-122",
+      "note": "合并导论不能直接充当各一学期的有机和生化。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CHM-122"
+      ]
+    },
+    {
+      "id": "EICC-CHM-166",
+      "provider": "EICC",
+      "code": "CHM-166",
+      "title": "General Chemistry I",
+      "zh": "普通化学 I",
+      "tag": "chem",
+      "units": 5,
+      "requires": "CHM-110、122 或高中化学，另核 MAT-102、分级或教师许可",
+      "note": "非有机化学。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CHM-110",
+        "EICC-CHM-122"
+      ]
+    },
+    {
+      "id": "EICC-CHM-176",
+      "provider": "EICC",
+      "code": "CHM-176",
+      "title": "General Chemistry II",
+      "zh": "普通化学 II",
+      "tag": "chem",
+      "units": 5,
+      "requires": "CHM-165 或 166",
+      "note": "非独立生化课。 如含实验，先确认是否能在中国完成、材料能否配送。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-BUS-210",
+      "provider": "EICC",
+      "code": "BUS-210",
+      "title": "Business Statistics",
+      "zh": "商务统计",
+      "tag": "business_stats",
+      "units": 3,
+      "requires": "MAT-156",
+      "note": "应用型课程，不抵数理统计。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-MAT-156"
+      ]
+    },
+    {
+      "id": "EICC-CSC-110",
+      "provider": "EICC",
+      "code": "CSC-110",
+      "title": "Intro to Computers",
+      "zh": "计算机导论",
+      "tag": "computer",
+      "units": 3,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "计算机通识，不当作编程。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-06-07",
+          "end": "2027-07-29",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-CSC-116",
+      "provider": "EICC",
+      "code": "CSC-116",
+      "title": "Information Computing",
+      "zh": "信息计算",
+      "tag": "computer",
+      "units": 3,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "适合作为健康信息课程前置准备。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-HIT-200",
+      "provider": "EICC",
+      "code": "HIT-200",
+      "title": "Health Rec Data Struct & Cont",
+      "zh": "健康档案结构与内容",
+      "tag": "records",
+      "units": 3,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "医疗记录不等于算法数据结构。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-HIT-265",
+      "provider": "EICC",
+      "code": "HIT-265",
+      "title": "Health Informatics",
+      "zh": "健康信息学",
+      "tag": "informatics",
+      "units": 3,
+      "requires": "CSC-116 与 HIT-355 至少 C-，CIM 学生规则另核",
+      "note": "有项目相关要求。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CSC-116"
+      ]
+    },
+    {
+      "id": "EICC-HIT-415",
+      "provider": "EICC",
+      "code": "HIT-415",
+      "title": "Healthcare Data Mgmt",
+      "zh": "医疗数据管理",
+      "tag": "informatics",
+      "units": 3,
+      "requires": "HIT-265 与 HIT-355 至少 C-",
+      "note": "健康信息管理进阶。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-HIT-265"
+      ]
+    },
+    {
+      "id": "EICC-HIT-451",
+      "provider": "EICC",
+      "code": "HIT-451",
+      "title": "Allied Health Statistics",
+      "zh": "相关健康专业统计",
+      "tag": "health_stats",
+      "units": 3,
+      "requires": "HIT-355 与 HSC-137 至少 C-",
+      "note": "不满足研究生层级统计要求。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-HSC-113",
+      "provider": "EICC",
+      "code": "HSC-113",
+      "title": "Medical Terminology",
+      "zh": "医学术语",
+      "tag": "terms",
+      "units": 2,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "词汇课，不能替代生物学。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-06-07",
+          "end": "2027-07-29",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-CIS-106",
+      "provider": "EICC",
+      "code": "CIS-106",
+      "title": "Programming Found for AI",
+      "zh": "人工智能编程基础",
+      "tag": "ai",
+      "units": 1,
+      "requires": "CIS-189",
+      "note": "仅 1 学分且开在春季 Python 之前。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CIS-189"
+      ]
+    },
+    {
+      "id": "EICC-CIS-107",
+      "provider": "EICC",
+      "code": "CIS-107",
+      "title": "Machine Learning Fundamentals",
+      "zh": "机器学习基础",
+      "tag": "ml",
+      "units": 3,
+      "requires": "CIS-121",
+      "note": "算法实践不等于完整统计课。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CIS-121"
+      ]
+    },
+    {
+      "id": "EICC-CIS-121",
+      "provider": "EICC",
+      "code": "CIS-121",
+      "title": "Intro to Programming Logic",
+      "zh": "程序设计逻辑入门",
+      "tag": "logic",
+      "units": 3,
+      "requires": "课表未列强制先修，须核准入",
+      "note": "含伪代码和流程图，先核能否计为编程。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-CIS-169",
+      "provider": "EICC",
+      "code": "CIS-169",
+      "title": "C#",
+      "zh": "C# 编程",
+      "tag": "csharp",
+      "units": 3,
+      "requires": "CIS-121 和 MAT-066",
+      "note": "C# 不等同于 C 或 C++。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-03-12",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CIS-121"
+      ]
+    },
+    {
+      "id": "EICC-CIS-189",
+      "provider": "EICC",
+      "code": "CIS-189",
+      "title": "Python",
+      "zh": "Python 编程",
+      "tag": "python",
+      "units": 3,
+      "requires": "NET-303 或 CIS-121，可事先完成或并修",
+      "note": "春季可先 CIS-121 再 CIS-189，夏季两门可申请并修。各自注册。VT 职业课单核跨专业注册及项目认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CIS-121"
+      ],
+      "concurrent_ok": [
+        "EICC-CIS-121"
+      ]
+    },
+    {
+      "id": "EICC-CIS-307",
+      "provider": "EICC",
+      "code": "CIS-307",
+      "title": "Intro to Databases",
+      "zh": "数据库入门",
+      "tag": "database",
+      "units": 3,
+      "requires": "CIS-121",
+      "note": "SQL 不抵 UW 编程。 VT 职业课程，先核跨专业注册和认可。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-03-22",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-CIS-121"
+      ]
+    },
+    {
+      "id": "EICC-MAT-128",
+      "provider": "EICC",
+      "code": "MAT-128",
+      "title": "PreCalculus",
+      "zh": "预备微积分",
+      "tag": "precalc",
+      "units": 4,
+      "requires": "MAT-138 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "可衔接 MAT-210。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-MAT-138"
+      ]
+    },
+    {
+      "id": "EICC-MAT-138",
+      "provider": "EICC",
+      "code": "MAT-138",
+      "title": "College Algebra With Limits",
+      "zh": "大学代数与极限",
+      "tag": "algebra",
+      "units": 4,
+      "requires": "MAT-102 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "不是线性代数。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check"
+    },
+    {
+      "id": "EICC-MAT-156",
+      "provider": "EICC",
+      "code": "MAT-156",
+      "title": "Statistics",
+      "zh": "统计学",
+      "tag": "statistics",
+      "units": 3,
+      "requires": "MAT-065/066/067 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "入门统计，不是独立概率论或数理统计。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "comparator": {
+        "section": "241025",
+        "source": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html",
+        "credits": 3,
+        "term": "2027SP"
+      }
+    },
+    {
+      "id": "EICC-MAT-165",
+      "provider": "EICC",
+      "code": "MAT-165",
+      "title": "Business Calculus",
+      "zh": "商业微积分",
+      "tag": "business_calc",
+      "units": 3,
+      "requires": "MAT-138 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "不能直接抵理工微积分。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-MAT-138"
+      ]
+    },
+    {
+      "id": "EICC-MAT-210",
+      "provider": "EICC",
+      "code": "MAT-210",
+      "title": "Calculus I",
+      "zh": "微积分 I",
+      "tag": "calc1",
+      "units": 4,
+      "requires": "MAT-128 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "理工微积分序列首课。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "241020 SLL02",
+          "mode": "sync",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "周一、三 09:10–11:20 CT，冬令时北京时间 23:10–次日 01:20，夏令时 22:10–次日 00:20",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html"
+        }
+      ],
+      "grading": "check",
+      "comparator": {
+        "section": "241019",
+        "source": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html",
+        "credits": 4,
+        "term": "2027SP"
+      },
+      "check_before": [
+        "EICC-MAT-128"
+      ]
+    },
+    {
+      "id": "EICC-MAT-216",
+      "provider": "EICC",
+      "code": "MAT-216",
+      "title": "Calculus II",
+      "zh": "微积分 II",
+      "tag": "calc2",
+      "units": 4,
+      "requires": "MAT-210 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "积分和级数方向，须核先修。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "241015 SLL02",
+          "mode": "sync",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "周一、三 11:40–13:50 CT，北京次日 01:40–03:50，夏令时提前一小时。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html",
+          "overlap_sections": [
+            "241023",
+            "40401"
+          ]
+        }
+      ],
+      "grading": "check",
+      "comparator": {
+        "section": "241014",
+        "source": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html",
+        "credits": 4,
+        "term": "2027SP"
+      },
+      "check_before": [
+        "EICC-MAT-210"
+      ]
+    },
+    {
+      "id": "EICC-MAT-219",
+      "provider": "EICC",
+      "code": "MAT-219",
+      "title": "Calculus III",
+      "zh": "微积分 III",
+      "tag": "multicalc",
+      "units": 4,
+      "requires": "MAT-216 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "涵盖偏导、多重积分与向量分析。要求图形计算器。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "TBA，按课号和日期定位。考试地待核。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        },
+        {
+          "term": "2027SP",
+          "section": "241023 SLL02",
+          "mode": "sync",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "check",
+          "details": "周一、三 11:40–13:50 CT，北京次日 01:40–03:50，夏令时提前一小时。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html",
+          "overlap_sections": [
+            "241015",
+            "40401"
+          ]
+        }
+      ],
+      "grading": "check",
+      "comparator": {
+        "section": "241022",
+        "source": "https://web2.eicc.edu/tab/CS-2027SP-FULL.html",
+        "credits": 4,
+        "term": "2027SP"
+      },
+      "check_before": [
+        "EICC-MAT-216"
+      ]
+    },
+    {
+      "id": "EICC-MAT-227",
+      "provider": "EICC",
+      "code": "MAT-227",
+      "title": "Differential Equat w/ Laplace",
+      "zh": "微分方程与拉普拉斯变换",
+      "tag": "ode",
+      "units": 4,
+      "requires": "MAT-216 至少 C- 或分级。直接先修和分级结果须在两年内，按学校解释。",
+      "note": "微分方程不能直接抵线性代数。",
+      "url": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-01-19",
+          "end": "2027-05-14",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SP-ONLINE.html"
+        },
+        {
+          "term": "2027SU",
+          "section": "ONLN",
+          "mode": "online",
+          "start": "2027-05-24",
+          "end": "2027-07-15",
+          "exam": "proctor",
+          "details": "同日期至少有班标监考，可能用摄像头、麦克风和监考软件。逐班确认。",
+          "schedule": "https://web2.eicc.edu/tab/CS-2027SU-ONLINE.html"
+        }
+      ],
+      "grading": "check",
+      "check_before": [
+        "EICC-MAT-216"
+      ]
+    },
+    {
+      "id": "FH-MATH1A",
+      "provider": "FH",
+      "code": "MATH 1A",
+      "title": "Calculus",
+      "zh": "微积分 I",
+      "tag": "calc1",
+      "units": 5,
+      "requires": "MATH 47 or MATH 48C or equivalent.",
+      "note": "预备微积分或等效；微分为主。",
+      "url": "https://catalog.foothill.edu/course-outlines/MATH-1A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40579 MATH-001A-05W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "proctor",
+          "details": "教材栏 $0，其他材料另核。 至少一次监考，须核境外方案。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-MATH1B",
+      "provider": "FH",
+      "code": "MATH 1B",
+      "title": "Calculus",
+      "zh": "微积分 II",
+      "tag": "calc2",
+      "units": 5,
+      "requires": "MATH 1A or 1AH.",
+      "note": "积分与应用。",
+      "url": "https://catalog.foothill.edu/course-outlines/MATH-1B/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40975 MATH-001B-07W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。 大纲可能含监考期末，须核具体班次。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location="
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "FH-MATH1A"
+      ]
+    },
+    {
+      "id": "FH-MATH1C",
+      "provider": "FH",
+      "code": "MATH 1C",
+      "title": "Calculus",
+      "zh": "微积分 III",
+      "tag": "multi_partial",
+      "units": 5,
+      "requires": "MATH 1B or 1BH.",
+      "note": "多元函数与偏导，不据此认定覆盖多重积分。",
+      "url": "https://catalog.foothill.edu/course-outlines/MATH-1C/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40626 MATH-001C-06W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材价格另核。 大纲可能含监考期末，须核具体班次。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location="
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "FH-MATH1B"
+      ]
+    },
+    {
+      "id": "FH-MATH2A",
+      "provider": "FH",
+      "code": "MATH 2A",
+      "title": "Differential Equations",
+      "zh": "微分方程",
+      "tag": "ode",
+      "units": 5,
+      "requires": "MATH 1C.",
+      "note": "不是线性代数。",
+      "url": "https://catalog.foothill.edu/course-outlines/MATH-2A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40401 MATH-002A-02V",
+          "mode": "sync",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "proctor",
+          "details": "北京时间周二、四 01:00–03:15 教材价格另核。 至少一次监考，须核境外方案。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location=",
+          "overlap_sections": [
+            "241015",
+            "241023"
+          ]
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "FH-MATH1C"
+      ]
+    },
+    {
+      "id": "FH-MATH2B",
+      "provider": "FH",
+      "code": "MATH 2B",
+      "title": "Linear Algebra",
+      "zh": "线性代数",
+      "tag": "linear",
+      "units": 5,
+      "requires": "MATH 1C.",
+      "note": "须核实期末监考地点及目标项目的学季折算。",
+      "url": "https://catalog.foothill.edu/course-outlines/MATH-2B/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40400 MATH-002B-02V",
+          "mode": "sync",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "北京时间周二、四 04:30–06:45 教材价格另核。 大纲可能含监考期末，须核具体班次。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location=",
+          "overlap_sections": [
+            "49757"
+          ]
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "FH-MATH1C"
+      ]
+    },
+    {
+      "id": "FH-MATH22",
+      "provider": "FH",
+      "code": "MATH 22",
+      "title": "Discrete Mathematics",
+      "zh": "离散数学",
+      "tag": "discrete",
+      "units": 5,
+      "requires": "C S 1A or C S 2A or C S 3A or equivalent， MATH 47 or MATH 48C or equivalent.",
+      "note": "数学和编程两项基础都要看。",
+      "url": "https://catalog.foothill.edu/course-outlines/MATH-22/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40402 -02W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材价格另核。 大纲可能含监考期末，须核具体班次。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-MATH48A",
+      "provider": "FH",
+      "code": "MATH 48A",
+      "title": "Precalculus I",
+      "zh": "预备微积分 I",
+      "tag": "precalc",
+      "units": 5,
+      "requires": "Intermediate Algebra or equivalent.",
+      "note": "不抵正式微积分。未达中级代数者另核有条件并修 MATH 248A 或 NCBS 448A。",
+      "url": "https://catalog.foothill.edu/course-outlines/MATH-48A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41019 MATH-048A-01V",
+          "mode": "sync",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "北京时间周三、五 01:00–03:15 教材栏 $0，其他材料另核。 大纲可能含监考期末，须核具体班次。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-STATC1000",
+      "provider": "FH",
+      "code": "STAT C1000",
+      "title": "Introduction To Statistics",
+      "zh": "统计学导论",
+      "tag": "statistics",
+      "units": 5,
+      "requires": "Placement as determined by the college's multiple measures assessment process or completion of a course taught at or above the level of intermediate algebra.",
+      "note": "可核对入门统计，需核学季折算。",
+      "url": "https://catalog.foothill.edu/course-outlines/STAT-C1000/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41155 STAT-C1000-06W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "local_required",
+          "details": "如设期末，须到校内或教师预先批准的其他考场现场监考。请核本班期末安排及中国考点。教材栏 $0。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS2C",
+      "provider": "FH",
+      "code": "C S 2C",
+      "title": "Advanced Data Structures & Algorithms in C++",
+      "zh": "C++ 高级数据结构与算法",
+      "tag": "structures",
+      "units": 4.5,
+      "requires": "C S 2B.",
+      "note": "须先通过 C S 2B 或获等效核准。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-2C/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41071 C S -002C-02W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材价格另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS3C",
+      "provider": "FH",
+      "code": "C S 3C",
+      "title": "Advanced Data Structures & Algorithms In Python",
+      "zh": "Python 高级数据结构与算法",
+      "tag": "python_structures",
+      "units": 4.5,
+      "requires": "C S 3B.",
+      "note": "须先通过 C S 3B 或获等效核准。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-3C/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40756 C S -003C-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS11A",
+      "provider": "FH",
+      "code": "C S 11A",
+      "title": "Introduction To Artificial Intelligence",
+      "zh": "人工智能导论",
+      "tag": "ai",
+      "units": 4.5,
+      "requires": "C S 3A.",
+      "note": "已有 Python 基础后修。建议 STAT C1000。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-11A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41253 C S -011A-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS12A",
+      "provider": "FH",
+      "code": "C S 12A",
+      "title": "Introduction To Machine Learning",
+      "zh": "机器学习导论",
+      "tag": "ml",
+      "units": 4.5,
+      "requires": "C S 3A.",
+      "note": "不能单独证明大学统计或线代。建议先学统计。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-12A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41254 C S -012A-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS30A",
+      "provider": "FH",
+      "code": "C S 30A",
+      "title": "Introduction To Linux",
+      "zh": "Linux 入门",
+      "tag": "linux",
+      "units": 4.5,
+      "requires": "课表未列强制先修，另核建议基础",
+      "note": "先核建议背景。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-30A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40123 C S -030A-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS30B",
+      "provider": "FH",
+      "code": "C S 30B",
+      "title": "Linux Shell Programming",
+      "zh": "Linux Shell 编程",
+      "tag": "shell",
+      "units": 4.5,
+      "requires": "课表未列强制先修，另核建议基础",
+      "note": "不按指定语言入门编程计算。建议 C S 30A 或等效。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-30B/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41032 C S -030B-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS31A",
+      "provider": "FH",
+      "code": "C S 31A",
+      "title": "Introduction To Database Management Systems",
+      "zh": "数据库管理系统导论",
+      "tag": "database",
+      "units": 4.5,
+      "requires": "课表未列强制先修，另核建议基础",
+      "note": "SQL 不能自动计为通用编程。建议 C S 1A/2A/3A 或等效。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-31A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "40150 C S -031A-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS31B",
+      "provider": "FH",
+      "code": "C S 31B",
+      "title": "Introduction To Data Engineering",
+      "zh": "数据工程导论",
+      "tag": "engineering",
+      "units": 4.5,
+      "requires": "C S 31A.",
+      "note": "数据库课之后的进阶训练。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-31B/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41561 C S -031B-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option",
+      "check_before": [
+        "FH-CS31A"
+      ]
+    },
+    {
+      "id": "FH-CS48A",
+      "provider": "FH",
+      "code": "C S 48A",
+      "title": "Data Visualization",
+      "zh": "数据可视化",
+      "tag": "viz",
+      "units": 4.5,
+      "requires": "课表未列强制先修，另核建议基础",
+      "note": "能力补充，不能直接抵统计先修。建议 MATH 17、PSYC 7、SOC 7 或 STAT C1000。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-48A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41037 C S -048A-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "FH-CS65A",
+      "provider": "FH",
+      "code": "C S 65A",
+      "title": "The Joy Of Coding",
+      "zh": "编程初体验",
+      "tag": "coding",
+      "units": 2.5,
+      "requires": "课表未列强制先修，另核建议基础",
+      "note": "2.5 学季学分，不能假定等同一学期编程。",
+      "url": "https://catalog.foothill.edu/course-outlines/C-S-65A/",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "41628 C S -065A-01W",
+          "mode": "async",
+          "start": "2027-04-05",
+          "end": "2027-06-25",
+          "exam": "check",
+          "details": "教材栏 $0，其他材料另核。",
+          "schedule": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location="
+        }
+      ],
+      "grading": "letter_option"
+    },
+    {
+      "id": "RIO-MAT225",
+      "provider": "RIO",
+      "code": "MAT225",
+      "title": "Elementary Linear Algebra",
+      "zh": "初等线性代数",
+      "tag": "linear",
+      "units": 3,
+      "requires": "MAT212 / 213 / 220 / 221 至少 C 或等效",
+      "note": "含矩阵、线性变换、特征值。问目标项目 8 或 14 周课能否算整学期，申请获批考点后再付费。",
+      "url": "https://www.riosalado.edu/student-resources/class-schedule/detail?coursenum=225&deliveries=IN&prefix=MAT&terms=4272",
+      "offerings": [
+        {
+          "term": "2027SP",
+          "section": "24915",
+          "mode": "online",
+          "start": "2027-01-11",
+          "end": null,
+          "exam": "local_possible",
+          "details": "可能要求线下监考。可选开课日 1/11、1/19、1/25、2/1、2/8、2/16、2/22、3/1，8/14 周，起始栏为最早可选日。",
+          "schedule": "https://www.riosalado.edu/student-resources/class-schedule/detail?coursenum=225&deliveries=IN&prefix=MAT&terms=4272",
+          "last_start": "2027-03-01",
+          "starts": [
+            "2027-01-11",
+            "2027-01-19",
+            "2027-01-25",
+            "2027-02-01",
+            "2027-02-08",
+            "2027-02-16",
+            "2027-02-22",
+            "2027-03-01"
+          ]
+        },
+        {
+          "term": "2027SP",
+          "section": "24916",
+          "mode": "online",
+          "start": "2027-03-08",
+          "end": null,
+          "exam": "local_possible",
+          "details": "可能要求线下监考。可选开课日 3/8、3/15、3/22、3/29、4/5、4/12、4/19、4/26，8/14 周，起始栏为最早可选日。",
+          "schedule": "https://www.riosalado.edu/student-resources/class-schedule/detail?coursenum=225&deliveries=IN&prefix=MAT&terms=4272",
+          "last_start": "2027-04-26",
+          "starts": [
+            "2027-03-08",
+            "2027-03-15",
+            "2027-03-22",
+            "2027-03-29",
+            "2027-04-05",
+            "2027-04-12",
+            "2027-04-19",
+            "2027-04-26"
+          ]
+        }
+      ],
+      "grading": "check"
+    }
+  ],
+  "exclusions": [
+    {
+      "provider": "CSM",
+      "code": "CIS 117",
+      "section": "47666 HYA",
+      "reason": "混合班，同课另有纯网班 45593 和 47056。",
+      "url": "https://collegeofsanmateo.edu/schedule/docs/schedules/CSM_Spring_2027_Schedule_Of_Classes.pdf",
+      "term": "2027SP"
+    },
+    {
+      "provider": "FH",
+      "code": "C S 3A",
+      "section": "40284 / 40323 / 40365 / 40879",
+      "reason": "异步标签下明确要求至少一次到校考试。",
+      "url": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location=",
+      "term": "2027SP"
+    },
+    {
+      "provider": "FH",
+      "code": "C S 8A",
+      "section": "41270",
+      "reason": "明确要求到校考试。",
+      "url": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=C+S&location=",
+      "term": "2027SP"
+    },
+    {
+      "provider": "FH",
+      "code": "MATH 1C",
+      "section": "40039",
+      "reason": "脚注残留 2025 年线下期末日期，未核清 2027 的考试。另查 40626。",
+      "url": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location=",
+      "term": "2027SP"
+    },
+    {
+      "provider": "FH",
+      "code": "MATH 1D",
+      "section": "40102",
+      "reason": "脚注残留 2025 年线下期末日期，异地也须核准考点。",
+      "url": "https://www.foothill.edu/schedule/index.html?Quarter=2027S&dept=MATH&location=",
+      "term": "2027SP"
+    },
+    {
+      "provider": "DA",
+      "code": "MATH 1A",
+      "section": "01190 54Y",
+      "reason": "混合班要求校内考试，6 月 25 日有到校期末安排。",
+      "url": "https://www.deanza.edu/schedule/listings.html?dept=MATH&t=S2027",
+      "term": "2027SP"
+    },
+    {
+      "provider": "DA",
+      "code": "CIS 35A",
+      "section": "00441 64Z",
+      "reason": "虽然写 Fully ONLINE，脚注明确考试在校园线下进行。",
+      "url": "https://www.deanza.edu/schedule/listings.html?dept=CIS&t=S2027",
+      "term": "2027SP"
+    }
+  ],
+  "programs": [
+    {
+      "id": "UW-BHI",
+      "track": "BMI",
+      "school": "University of Washington",
+      "name": "MS in Biomedical and Health Informatics",
+      "sources": [
+        "https://bime.uw.edu/bime-admission-requirements/",
+        "https://bime.uw.edu/faq/"
+      ],
+      "evidence": "2027–28 · Prerequisite courses",
+      "credit": "正式大学课程以成绩单验证，另有认证证书路径。",
+      "cc": "明确可",
+      "online": "明确可",
+      "mooc": "有条件，须官方且通过身份核验。普通学习记录不足。",
+      "policy": "conditional",
+      "rule": "可带缺口申请，说明何时在哪完成，入学前补齐。工作经验不能替代。两门编程要有实际代码训练，SQL 不计。 环境科学不能代替生物。",
+      "focus": "先请项目确认两门编程是否都计数，尤其是逻辑课和进阶课。",
+      "slots": [
+        {
+          "topic": "微积分或以上，或统计 / 生统，至少一门",
+          "required": "required",
+          "match": [
+            "calc1",
+            "calc2",
+            "multicalc",
+            "statistics"
+          ],
+          "partial": [
+            "multi_partial",
+            "linear",
+            "ode",
+            "health_stats",
+            "business_stats",
+            "business_calc"
+          ],
+          "exclude": [
+            "precalc"
+          ],
+          "ask_en": "Would this count as one course in calculus or higher mathematics, statistics or biostatistics?"
+        },
+        {
+          "topic": "程序设计至少两门",
+          "required": "required",
+          "match": [
+            "python",
+            "cpp",
+            "cpp2",
+            "java",
+            "java2",
+            "oop",
+            "csharp"
+          ],
+          "partial": [
+            "structures",
+            "logic",
+            "coding",
+            "ai",
+            "ml",
+            "shell",
+            "python_structures"
+          ],
+          "exclude": [
+            "database",
+            "records",
+            "computer"
+          ],
+          "scope": "需要两门不同编程课，同一门的不同班次不能重复。",
+          "ask_en": "Could this count as one of the two required programming courses? How much assessed coding is needed, and what would I still need to complete?"
+        },
+        {
+          "topic": "生物或动物学至少一门，可含临床、健康或公卫",
+          "required": "required",
+          "match": [
+            "bio",
+            "bio2",
+            "human_bio",
+            "bio_sub"
+          ],
+          "partial": [
+            "bio_nonmajor"
+          ],
+          "exclude": [
+            "terms"
+          ],
+          "ask_en": "Does this meet the biology or zoology requirement, including through any applicable clinical, health or public health option?"
+        }
+      ]
+    },
+    {
+      "id": "BU-BS",
+      "track": "BIOSTAT",
+      "school": "Boston University",
+      "name": "MS in Biostatistics",
+      "sources": [
+        "https://www.bu.edu/sph/education/degrees-and-programs/ma-ms-programs/master-of-arts-ma-in-biostatistics/"
+      ],
+      "evidence": "Application Requirements · Online courses",
+      "credit": "线上课明确须有学分和字母成绩。",
+      "cc": "须为受认证 college 或 university，未单列 CC",
+      "online": "有条件，须与本校面授课同学分",
+      "mooc": "无正式学分或字母成绩的证书不能满足这条。",
+      "policy": "conditional",
+      "rule": "一年微积分含多元，另需完整一学期线代。线上成绩必须为字母，核对授课机构认证及同校面授学分。",
+      "focus": "EICC 微积分面授对照仅核到 2027 春季。BU 要求同校同学分，夏季适用性另核。请确认字母成绩、大纲和校区。",
+      "slots": [
+        {
+          "topic": "一年微积分，含多元",
+          "required": "required",
+          "match": [
+            "calc1",
+            "calc2",
+            "multicalc"
+          ],
+          "partial": [
+            "multi_partial"
+          ],
+          "exclude": [
+            "precalc",
+            "business_calc"
+          ],
+          "scope": "一门不能证明完整一年微积分，另核多元部分。",
+          "ask_en": "Which part of the full year of calculus would this cover, and what further work would be needed through multivariable calculus?"
+        },
+        {
+          "topic": "完整一学期线性代数",
+          "required": "required",
+          "match": [
+            "linear"
+          ],
+          "partial": [],
+          "exclude": [
+            "algebra",
+            "discrete",
+            "ode",
+            "finite"
+          ],
+          "ask_en": "Is the scope equivalent to a full semester of linear algebra?"
+        }
+      ],
+      "follow_up_en": "What evidence would establish that this online course carries the same credit as its classroom equivalent at the same institution?"
+    },
+    {
+      "id": "ROC-BS",
+      "track": "BIOSTAT",
+      "school": "University of Rochester",
+      "name": "MS in Biostatistics",
+      "sources": [
+        "https://www.urmc.rochester.edu/education/graduate/phd/statistics/ms-in-biostatistics",
+        "https://www.urmc.rochester.edu/biostat/gradprograms/faq"
+      ],
+      "evidence": "Department FAQ 10 + MS Prerequisites",
+      "credit": "明确审核有期末成绩的正式成绩单，未列最低学分数。",
+      "cc": "官网举例非学位社区大学补课",
+      "online": "未承诺全部线上形式",
+      "mooc": "通常不接受 Coursera、edX 等平台代替。",
+      "policy": "review",
+      "rule": "三学期微积分（含多元）、线性或矩阵代数、概率论和数理统计。推荐应用统计。普通统计概论不可按两门高阶课计算。",
+      "focus": "请项目分别判断概率与数理统计，不能把学分总数当作等效依据。",
+      "slots": [
+        {
+          "topic": "三学期微积分，含多元",
+          "required": "required",
+          "match": [
+            "calc1",
+            "calc2",
+            "multicalc"
+          ],
+          "partial": [
+            "multi_partial"
+          ],
+          "exclude": [
+            "precalc",
+            "business_calc"
+          ],
+          "scope": "一门不能证明三学期完整序列，另核多元部分。",
+          "ask_en": "Which part of the three-semester calculus sequence, including multivariable calculus, could this cover?"
+        },
+        {
+          "topic": "线性或矩阵代数",
+          "required": "required",
+          "match": [
+            "linear"
+          ],
+          "partial": [
+            "finite"
+          ],
+          "exclude": [
+            "algebra",
+            "ode"
+          ],
+          "ask_en": "Does the syllabus cover your required linear or matrix algebra topics?"
+        },
+        {
+          "topic": "独立概率论",
+          "required": "required",
+          "match": [
+            "probability"
+          ],
+          "partial": [],
+          "exclude": [
+            "statistics"
+          ],
+          "ask_en": "Would it meet the separate probability requirement?"
+        },
+        {
+          "topic": "数理统计",
+          "required": "required",
+          "match": [
+            "math_stats"
+          ],
+          "partial": [],
+          "exclude": [
+            "statistics",
+            "health_stats",
+            "business_stats"
+          ],
+          "ask_en": "Would it meet the mathematical statistics requirement?"
+        },
+        {
+          "topic": "应用统计",
+          "required": "recommended",
+          "match": [
+            "statistics"
+          ],
+          "partial": [
+            "business_stats",
+            "health_stats"
+          ],
+          "exclude": [],
+          "ask_en": "Would this be useful preparation in applied statistics?"
+        }
+      ]
+    },
+    {
+      "id": "UMN-BS",
+      "track": "BIOSTAT",
+      "school": "University of Minnesota · Twin Cities",
+      "name": "MS in Biostatistics",
+      "sources": [
+        "https://www.sph.umn.edu/academics/graduate/ms/biostatistics/admissions/",
+        "https://www.sph.umn.edu/academics/graduate/ms/biostatistics/faq/"
+      ],
+      "evidence": "Program-specific Prerequisites · FAQ / Prerequisites",
+      "credit": "官网按学期列数学课程。未见所有路径都必须取得学分的明确表述，须核验凭证。",
+      "cc": "可在申请中说明社区大学修课计划",
+      "online": "可写在线课程计划，等效性待核",
+      "mooc": "FAQ 将 Coursera 列为可说明的修课地点。不能推定普通证书已满足数学先修。",
+      "policy": "review",
+      "rule": "三学期微积分含多元，一学期线代。建议另有两学期概率论和数理统计。编程与应用统计经验有帮助。未完成须在目的陈述中说明修课地点与完成时间。",
+      "focus": "压缩为两学期的微积分需核对覆盖范围。先问学分和大纲要求，项目不预审录取。国际学历申请 MS 时，须在提交 SOPHAS 申请时已有 WES 评估。",
+      "slots": [
+        {
+          "topic": "三学期微积分，含多元",
+          "required": "required",
+          "match": [
+            "calc1",
+            "calc2",
+            "multicalc"
+          ],
+          "partial": [
+            "multi_partial"
+          ],
+          "exclude": [
+            "precalc",
+            "business_calc"
+          ],
+          "scope": "一门不能证明三学期完整序列，另核多元部分。",
+          "ask_en": "Could it count toward one part of the three-semester calculus sequence? What further study would you need, including multivariable calculus?"
+        },
+        {
+          "topic": "线性代数一学期",
+          "required": "required",
+          "match": [
+            "linear"
+          ],
+          "partial": [
+            "finite"
+          ],
+          "exclude": [
+            "algebra",
+            "ode"
+          ],
+          "scope": "核实一学期覆盖范围。",
+          "ask_en": "Is the material equivalent to a semester of linear algebra?"
+        },
+        {
+          "topic": "本科概率论与数理统计共两学期",
+          "required": "recommended",
+          "match": [
+            "probability",
+            "math_stats"
+          ],
+          "partial": [],
+          "exclude": [
+            "statistics",
+            "business_stats",
+            "health_stats"
+          ],
+          "scope": "建议项。统计概论不等同于该序列。",
+          "ask_en": "Would this contribute to the recommended two semesters of probability and mathematical statistics?"
+        },
+        {
+          "topic": "应用统计经验",
+          "required": "recommended",
+          "match": [
+            "statistics",
+            "health_stats",
+            "business_stats"
+          ],
+          "partial": [],
+          "exclude": [],
+          "ask_en": "Would this be useful preparation in applied statistics?"
+        },
+        {
+          "topic": "编程经验",
+          "required": "recommended",
+          "match": [
+            "python",
+            "cpp",
+            "cpp2",
+            "java",
+            "java2",
+            "oop",
+            "csharp",
+            "python_structures"
+          ],
+          "partial": [],
+          "exclude": [],
+          "ask_en": "Would this be useful preparation for the programming component?"
+        }
+      ]
+    },
+    {
+      "id": "UM-HDS",
+      "track": "HDS",
+      "school": "University of Michigan–Ann Arbor",
+      "name": "MS in Health Data Science",
+      "sources": [
+        "https://sph.umich.edu/biostat/apply-ms-hds.html",
+        "https://sph.umich.edu/biostat/programs/faq.html"
+      ],
+      "evidence": "Current online grades policy + Department FAQ",
+      "credit": "可凭成绩或教师书面评价证明符合条件的修读，未统一规定最低学分。",
+      "cc": "用词 accredited university，勿自行扩大至 CC",
+      "online": "通常要求线下，例外须核实",
+      "mooc": "FAQ 称在线或 Coursera 通常不抵关键多元微积分和线代。",
+      "policy": "caution",
+      "rule": "2020–22 以外通常期望面授。线上例外涉及受认证大学的课程或后续高阶课，以及成绩或教师证明。可能有条件录取，编程强烈建议。 系 FAQ 将线代和统计各列一学期。申请时列完成时间和地点，第一学期开始前补齐。",
+      "focus": "网课限制和 FAQ 同读。付款前书面问清社区大学身份与授课形式。",
+      "slots": [
+        {
+          "topic": "三学期微积分，含多元",
+          "required": "required",
+          "match": [
+            "calc1",
+            "calc2",
+            "multicalc"
+          ],
+          "partial": [
+            "multi_partial"
+          ],
+          "exclude": [
+            "precalc",
+            "business_calc"
+          ],
+          "scope": "一门不能证明三学期完整序列，另核多元部分。",
+          "ask_en": "Which part of the three-semester calculus sequence would it cover, and would I still need multivariable calculus?"
+        },
+        {
+          "topic": "矩阵或线性代数（一学期，FAQ 列线性代数）",
+          "required": "required",
+          "match": [
+            "linear"
+          ],
+          "partial": [
+            "finite"
+          ],
+          "exclude": [
+            "algebra",
+            "discrete",
+            "ode"
+          ],
+          "ask_en": "Would this cover a semester of linear algebra or matrix methods?"
+        },
+        {
+          "topic": "统计学或生统入门（一学期）",
+          "required": "required",
+          "match": [
+            "statistics"
+          ],
+          "partial": [
+            "health_stats",
+            "business_stats"
+          ],
+          "exclude": [],
+          "ask_en": "Would this be equivalent to one semester of introductory statistics or biostatistics?"
+        },
+        {
+          "topic": "编程经验",
+          "required": "recommended",
+          "match": [
+            "python",
+            "java",
+            "cpp"
+          ],
+          "partial": [
+            "coding",
+            "oop",
+            "structures",
+            "python_structures"
+          ],
+          "exclude": [],
+          "ask_en": "Would this be useful preparation for programming?"
+        }
+      ],
+      "follow_up_en": "Would you consider this online community college course under your online coursework policy, and what additional evidence is needed?"
+    },
+    {
+      "id": "HU-HDS",
+      "track": "HDS",
+      "school": "Harvard T.H. Chan",
+      "name": "SM in Health Data Science",
+      "sources": [
+        "https://hsph.harvard.edu/program/sm-health-data-science/"
+      ],
+      "evidence": "Eligibility Criteria",
+      "credit": "线代列一学期，未明示社区大学学分规则。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "备考资源链接不代表课程获认可。",
+      "policy": "review",
+      "rule": "还要求数学、相关专业或计算机本科背景和对健康科学的兴趣。要会脚本和统计编程。",
+      "focus": "多元微分与多元积分分开审核。",
+      "slots": [
+        {
+          "topic": "微积分须覆盖多重积分",
+          "required": "required",
+          "match": [
+            "multicalc"
+          ],
+          "partial": [
+            "calc1",
+            "calc2",
+            "multi_partial"
+          ],
+          "exclude": [
+            "business_calc",
+            "precalc"
+          ],
+          "scope": "须核微积分完整基础，尤其是多重积分。",
+          "ask_en": "What part of calculus would it cover, and would my record still need separate evidence of multiple integration?"
+        },
+        {
+          "topic": "线性代数或矩阵方法（一学期）",
+          "required": "required",
+          "match": [
+            "linear"
+          ],
+          "partial": [
+            "finite"
+          ],
+          "exclude": [
+            "algebra",
+            "discrete",
+            "ode"
+          ],
+          "ask_en": "Would this provide the equivalent of a semester of linear algebra or matrix methods?"
+        },
+        {
+          "topic": "脚本与统计计算语言（如 R、Python）",
+          "required": "skills",
+          "match": [
+            "python"
+          ],
+          "partial": [
+            "coding",
+            "python_structures"
+          ],
+          "exclude": [],
+          "ask_en": "Could the assignments demonstrate the expected scripting or statistical programming skills?"
+        }
+      ]
+    },
+    {
+      "id": "GW-HDS",
+      "track": "HDS",
+      "school": "George Washington University",
+      "name": "MS in Health Data Science",
+      "sources": [
+        "https://publichealth.gwu.edu/programs/health-data-science-ms"
+      ],
+      "evidence": "Admissions · Prerequisite courses",
+      "credit": "须完成本科层级课程，未说明最低学分或成绩。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "未明确认可平台证书。",
+      "policy": "review",
+      "rule": "申请评估前须完成统计、生物、计算机科学各一门。另须获认可机构的本科学位。",
+      "focus": "确认职业类课程是否视同本科 CS，勿等入学后再补。",
+      "slots": [
+        {
+          "topic": "本科统计一门",
+          "required": "required",
+          "match": [
+            "statistics"
+          ],
+          "partial": [
+            "business_stats",
+            "health_stats"
+          ],
+          "exclude": [],
+          "ask_en": "Would this meet the undergraduate statistics prerequisite before application review?"
+        },
+        {
+          "topic": "大学生物学",
+          "required": "required",
+          "match": [
+            "bio",
+            "bio2"
+          ],
+          "partial": [
+            "bio_nonmajor",
+            "human_bio",
+            "bio_sub"
+          ],
+          "exclude": [
+            "terms"
+          ],
+          "ask_en": "Would this meet the college biology prerequisite before application review?"
+        },
+        {
+          "topic": "本科计算机科学一门",
+          "required": "required",
+          "match": [
+            "python",
+            "cpp",
+            "java",
+            "structures",
+            "oop",
+            "python_structures"
+          ],
+          "partial": [
+            "logic",
+            "coding",
+            "computer"
+          ],
+          "exclude": [],
+          "ask_en": "Would this meet the undergraduate computer science prerequisite before application review?"
+        }
+      ]
+    },
+    {
+      "id": "DC-HDS",
+      "track": "HDS",
+      "school": "Dartmouth College",
+      "name": "Online MS in Health Data Science",
+      "sources": [
+        "https://healthsciences.dartmouth.edu/education/degree-programs/master-science-health-data-science/online/faq"
+      ],
+      "evidence": "Online FAQ · Prior experience",
+      "credit": "未设这些课程为硬性先修。",
+      "cc": "无强制课程",
+      "online": "未规定补课形式",
+      "mooc": "能力训练即可，不能据此宣称获得正式学分。",
+      "policy": "prep",
+      "rule": "已获任意领域学士学位。编程和统计经验有帮助，微积分有帮助，均非该在线项目硬性先修。",
+      "focus": "勿将 online 版规则套到 on-campus 项目。",
+      "slots": [
+        {
+          "topic": "编程、统计和微积分准备",
+          "required": "recommended",
+          "match": [
+            "python",
+            "cpp",
+            "java",
+            "statistics",
+            "calc1"
+          ],
+          "partial": [
+            "logic",
+            "coding"
+          ],
+          "exclude": [],
+          "ask_en": "Would this be useful preparation given your guidance about programming, statistics and calculus?"
+        }
+      ]
+    },
+    {
+      "id": "CLT-DSHA",
+      "track": "HDS",
+      "school": "UNC Charlotte",
+      "name": "MS in Data Science & Health Analytics",
+      "sources": [
+        "https://dsha.charlotte.edu/admissions/overview/masters-science/",
+        "https://dsha.charlotte.edu/overview/frequently-asked-questions/"
+      ],
+      "evidence": "Admission Requirements / Recommendations · FAQ 先修课三问",
+      "credit": "FAQ 明列从认证单位、提供学分的获认可线上渠道或社区大学取得学分。分方向的强制性须书面核对。",
+      "cc": "明确推荐社区大学，包括线上选择",
+      "online": "明确支持受认可的线上学院课程",
+      "mooc": "没有普通平台证书替代正式学分的承诺。",
+      "policy": "review",
+      "rule": "FAQ 要求微积分和统计各一学期及高级语言能力，允许先获录取，建议首学期开课前补完以免限选。招生页按方向列建议，两处措辞不同。两方向均列统计和相关经历，数据科学方向另列微积分、编程与计算机基础。",
+      "focus": "相关经历可为计算机、健康科学、信息系统、生命科学或信息学。健康服务结局方向请另问微积分与编程是否适用。核实成绩期限。此例仅用于招生政策对照。",
+      "slots": [
+        {
+          "topic": "统计一学期，两个方向均提及",
+          "required": "conditional",
+          "match": [
+            "statistics"
+          ],
+          "partial": [
+            "health_stats",
+            "business_stats"
+          ],
+          "exclude": [],
+          "scope": "FAQ 说要求，招生页列在建议项。按申请路径核实。",
+          "ask_en": "For the [concentration] pathway, is a semester of statistics required or recommended, and would this course count?"
+        },
+        {
+          "topic": "微积分一学期，核对所选路径",
+          "required": "conditional",
+          "match": [
+            "calc1",
+            "calc2",
+            "multicalc"
+          ],
+          "partial": [
+            "business_calc",
+            "multi_partial"
+          ],
+          "exclude": [
+            "precalc"
+          ],
+          "scope": "招生页仅数据科学方向明确提到，需核对。",
+          "ask_en": "Would the one-semester calculus provision apply to the [concentration] pathway? Would this course count?"
+        },
+        {
+          "topic": "数据科学方向的编程与计算机基础",
+          "required": "skills",
+          "match": [
+            "python",
+            "cpp",
+            "cpp2",
+            "java",
+            "java2",
+            "oop",
+            "csharp",
+            "python_structures"
+          ],
+          "partial": [
+            "computer",
+            "coding",
+            "logic",
+            "structures"
+          ],
+          "exclude": [],
+          "scope": "FAQ 未区分方向。健康服务结局方向也需询问是否看高级过程式语言能力，未明示必须取得编程学分。",
+          "ask_en": "Does the high-level programming expectation apply to the [concentration] pathway? Would the coursework demonstrate the required computer skills?"
+        }
+      ],
+      "follow_up_en": "How should I reconcile the concentration guidance with the FAQ? To avoid registration restrictions, when should I finish and submit proof before my first semester?"
+    },
+    {
+      "id": "HMS-BMI",
+      "track": "BMI",
+      "school": "Harvard Medical School",
+      "name": "MMSc in Biomedical Informatics",
+      "sources": [
+        "https://dbmi.hms.harvard.edu/education/masters-program/admissions"
+      ],
+      "evidence": "Academic Transcripts + Program Prerequisites",
+      "credit": "允许课程、实践或相关经验。学位外先修需成绩单或证书。",
+      "cc": "未单独承诺",
+      "online": "未明确",
+      "mooc": "可提交学位外先修证书，未保证任意证书达标。",
+      "policy": "skills",
+      "rule": "看概率与检验、分子生物、计算机基础及 R 或 Python 编程。一年级需要两种语言，入学前暑期有评估。",
+      "focus": "作品及经历要能解释算法、函数、读写数据与可视化。",
+      "slots": [
+        {
+          "topic": "概率与统计检验",
+          "required": "skills",
+          "match": [
+            "statistics"
+          ],
+          "partial": [
+            "business_stats"
+          ],
+          "exclude": [],
+          "ask_en": "Would the material adequately demonstrate probability and statistical testing skills?"
+        },
+        {
+          "topic": "分子生物基础",
+          "required": "skills",
+          "match": [
+            "molecular"
+          ],
+          "partial": [
+            "bio",
+            "bio2",
+            "survey"
+          ],
+          "exclude": [],
+          "ask_en": "Would the material demonstrate the expected molecular biology background?"
+        },
+        {
+          "topic": "计算机科学概念",
+          "required": "skills",
+          "match": [
+            "structures",
+            "oop",
+            "python_structures"
+          ],
+          "partial": [
+            "logic"
+          ],
+          "exclude": [],
+          "ask_en": "Would the material demonstrate the expected computer science foundations?"
+        },
+        {
+          "topic": "R 或 Python 与实际编程能力",
+          "required": "skills",
+          "match": [
+            "python"
+          ],
+          "partial": [
+            "coding",
+            "python_structures"
+          ],
+          "exclude": [],
+          "ask_en": "Could assessed work help demonstrate programming ability, and what further evidence of R and Python is needed?"
+        }
+      ]
+    },
+    {
+      "id": "UIC-HI",
+      "track": "HI",
+      "school": "University of Illinois Chicago",
+      "name": "MS in Health Informatics (Online)",
+      "sources": [
+        "https://catalog.uic.edu/gcat/colleges-schools/applied-health-sciences/him/ms/ms.pdf#page=1"
+      ],
+      "evidence": "Graduate Catalog · Other Requirements",
+      "credit": "项目研究和论文方向统计须为研究生层级，计算机可凭经验。",
+      "cc": "本科 CC 不能直接满足研究生层级",
+      "online": "未单独说明外部网课",
+      "mooc": "不能自动替代研究生统计。",
+      "policy": "review",
+      "rule": "计算机基础可用同等经验。指定路径的基础统计限近五年，可入学后补。HIM 486、BHIS 406 可入学后修或以等效课或医疗经验论证。 目录还列明可证明熟练度。",
+      "focus": "先确定是否走项目研究或论文路径。",
+      "slots": [
+        {
+          "topic": "基础计算机或同等经验",
+          "required": "skills",
+          "match": [
+            "computer"
+          ],
+          "partial": [
+            "python",
+            "database"
+          ],
+          "exclude": [],
+          "ask_en": "Would this demonstrate the expected computing background?"
+        },
+        {
+          "topic": "项目研究 / 论文方向的研究生统计",
+          "required": "conditional",
+          "match": [
+            "graduate_statistics"
+          ],
+          "partial": [],
+          "exclude": [
+            "statistics",
+            "business_stats",
+            "health_stats"
+          ],
+          "ask_en": "For the research or thesis pathway, what graduate statistics credit and recency are required?"
+        },
+        {
+          "topic": "HIM 486 健康信息管理",
+          "required": "conditional",
+          "match": [],
+          "partial": [
+            "records",
+            "informatics"
+          ],
+          "exclude": [],
+          "ask_en": "Would you consider this for equivalency to HIM 486?"
+        },
+        {
+          "topic": "BHIS 406 医学术语",
+          "required": "conditional",
+          "match": [],
+          "partial": [
+            "terms"
+          ],
+          "exclude": [],
+          "ask_en": "Would you consider this for equivalency to BHIS 406 in medical terminology?"
+        }
+      ]
+    },
+    {
+      "id": "PITT-HI",
+      "track": "HI",
+      "school": "University of Pittsburgh",
+      "name": "MS in Health Informatics",
+      "sources": [
+        "https://www.shrs.pitt.edu/academics/him/hims/admissions/"
+      ],
+      "evidence": "Admissions · Prerequisites",
+      "credit": "没有列出指定先修学分。",
+      "cc": "未列",
+      "online": "未列",
+      "mooc": "无需自行增设先修。",
+      "policy": "none",
+      "rule": "本科学位及通常 GPA 3.0，较低可看其他支持证据。入学前交正式成绩单。该页面未列指定补课。",
+      "focus": "不要按其他学校的数学清单额外花钱。",
+      "slots": []
+    },
+    {
+      "id": "WCM-HI",
+      "track": "HI",
+      "school": "Weill Cornell Medicine",
+      "name": "MS in Health Informatics and Artificial Intelligence",
+      "sources": [
+        "https://gradschool.weill.cornell.edu/academics/health-informatics-and-artificial-intelligence/admissions-requirements"
+      ],
+      "evidence": "Quantitative reasoning / Computer Programming",
+      "credit": "定量能力可用本科课程成绩或标准化考试支持。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "未明确认可平台证书。",
+      "policy": "skills",
+      "rule": "强调优秀数学或统计表现或高标化成绩。需准备编程，有本科计算机或编程经历更有竞争力。",
+      "focus": "先看现有本科成绩能否提供证据。",
+      "slots": [
+        {
+          "topic": "定量推理证明",
+          "required": "skills",
+          "match": [
+            "statistics",
+            "calc1",
+            "calc2",
+            "linear",
+            "multicalc"
+          ],
+          "partial": [],
+          "exclude": [],
+          "ask_en": "Would this grade provide evidence of quantitative reasoning?"
+        },
+        {
+          "topic": "编程经历",
+          "required": "recommended",
+          "match": [
+            "java",
+            "python",
+            "cpp"
+          ],
+          "partial": [
+            "coding",
+            "logic",
+            "oop"
+          ],
+          "exclude": [],
+          "ask_en": "Could the assignments demonstrate my programming experience?"
+        }
+      ]
+    },
+    {
+      "id": "JHU-BI",
+      "track": "BIOINF",
+      "school": "Johns Hopkins University · AAP",
+      "name": "MS in Bioinformatics",
+      "sources": [
+        "https://advanced.jhu.edu/academics/graduate/ms-bioinformatics/admission-application-requirements/"
+      ],
+      "evidence": "Program-Specific Prerequisite Courses",
+      "credit": "六门各一学期，未给等效学分换算或替代说明。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "未明确认可平台证书。",
+      "policy": "review",
+      "rule": "要求生物科学或工程四年制学士或国际等效及 GPA 3.0。六类先修各一学期。国际成绩另看逐课评估。",
+      "focus": "仅有一门合并概论不可算两门，Java 数据结构也不自动双计为入门。",
+      "slots": [
+        {
+          "topic": "一学期有机化学",
+          "required": "required",
+          "match": [
+            "organic"
+          ],
+          "partial": [
+            "survey"
+          ],
+          "exclude": [
+            "chem"
+          ],
+          "ask_en": "Would this cover the one-semester organic chemistry prerequisite?"
+        },
+        {
+          "topic": "一学期生物化学",
+          "required": "required",
+          "match": [
+            "biochem"
+          ],
+          "partial": [
+            "survey"
+          ],
+          "exclude": [
+            "chem"
+          ],
+          "ask_en": "Would this cover the one-semester biochemistry prerequisite?"
+        },
+        {
+          "topic": "一学期 Java / C++ / C / Python 入门",
+          "required": "required",
+          "match": [
+            "java",
+            "cpp",
+            "python"
+          ],
+          "partial": [
+            "oop"
+          ],
+          "exclude": [
+            "csharp",
+            "database"
+          ],
+          "ask_en": "Would this meet the introductory programming prerequisite for one semester?"
+        },
+        {
+          "topic": "一学期数据结构",
+          "required": "required",
+          "match": [
+            "structures",
+            "python_structures"
+          ],
+          "partial": [],
+          "exclude": [
+            "records"
+          ],
+          "ask_en": "Does the material meet the one-semester data structures requirement?"
+        },
+        {
+          "topic": "一学期概率或统计",
+          "required": "required",
+          "match": [
+            "statistics",
+            "probability"
+          ],
+          "partial": [
+            "business_stats",
+            "health_stats"
+          ],
+          "exclude": [],
+          "ask_en": "Would this meet one semester of probability or statistics?"
+        },
+        {
+          "topic": "一学期微积分",
+          "required": "required",
+          "match": [
+            "calc1"
+          ],
+          "partial": [
+            "calc2",
+            "multicalc",
+            "business_calc"
+          ],
+          "exclude": [
+            "precalc"
+          ],
+          "ask_en": "Would this meet one semester of calculus?"
+        }
+      ]
+    },
+    {
+      "id": "NYU-BI",
+      "track": "BIOINF",
+      "school": "NYU Tandon",
+      "name": "Online MS in Bioinformatics",
+      "sources": [
+        "https://engineering.nyu.edu/academics/programs/bioinformatics-ms-online"
+      ],
+      "evidence": "Prerequisites · Tandon Bridge",
+      "credit": "该页未列统一的最低先修学分。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "官网提及自家非学分 Bridge，未承诺 Coursera 可抵必修。",
+      "policy": "prep",
+      "rule": "要求受认可院校的学士学位。生命科学或计算机、定量工程背景为推荐。Bridge 为非学分准备路径，不能等同社区大学成绩单。",
+      "focus": "招生人员的个别答复须保留对应学院、学位、轮次及原文，不能推成 NYU 全校政策。",
+      "slots": [
+        {
+          "topic": "生命科学或定量背景准备",
+          "required": "recommended",
+          "match": [
+            "bio",
+            "bio2",
+            "statistics",
+            "calc1",
+            "linear",
+            "python",
+            "structures",
+            "python_structures"
+          ],
+          "partial": [],
+          "exclude": [],
+          "ask_en": "Would this be useful preparation given my background in [field] and your guidance on life sciences and quantitative skills?"
+        }
+      ]
+    },
+    {
+      "id": "SLU-BI",
+      "track": "BIOINF",
+      "school": "Saint Louis University",
+      "name": "MS in Bioinformatics and Computational Biology",
+      "sources": [
+        "https://biib.slu.edu/science-and-engineering/academics/graduate-programs/bioinformatics-and-computational-biology-ms.php"
+      ],
+      "evidence": "Prerequisite Courses",
+      "credit": "缺项可能须补，允许入学后修，补课不计入硕士 30 学分。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "未明确认可平台证书。",
+      "policy": "review",
+      "rule": "需相关理工学士，审核既往遗传、生物和编程背景。视背景可能补普通生物与普通化学各两段含实验、生化分子或细胞、遗传、面向对象、数据结构、微积分 I 及统计。",
+      "focus": "先请项目给缺课清单和实验等效意见，可能无需提前付费。",
+      "slots": [
+        {
+          "topic": "普通生物 I、II 及配套实验",
+          "required": "conditional",
+          "match": [],
+          "partial": [
+            "bio",
+            "bio2"
+          ],
+          "exclude": [],
+          "ask_en": "If I need the two-course general biology sequence, which part could this cover, including the laboratory component?"
+        },
+        {
+          "topic": "普通化学 I、II 及配套实验",
+          "required": "conditional",
+          "match": [],
+          "partial": [
+            "chem"
+          ],
+          "exclude": [],
+          "ask_en": "If I need the two-course general chemistry sequence, which part could this cover, including the laboratory component?"
+        },
+        {
+          "topic": "生化分子或细胞，另有遗传",
+          "required": "conditional",
+          "match": [
+            "molecular",
+            "genetics"
+          ],
+          "partial": [
+            "survey",
+            "bio"
+          ],
+          "exclude": [],
+          "ask_en": "Which part of the biology background could this cover, and what separate genetics work is needed?"
+        },
+        {
+          "topic": "面向对象",
+          "required": "conditional",
+          "match": [
+            "oop"
+          ],
+          "partial": [
+            "cpp",
+            "java",
+            "python"
+          ],
+          "exclude": [],
+          "ask_en": "Would this demonstrate object-oriented programming?"
+        },
+        {
+          "topic": "数据结构",
+          "required": "conditional",
+          "match": [
+            "structures",
+            "python_structures"
+          ],
+          "partial": [],
+          "exclude": [
+            "records"
+          ],
+          "ask_en": "Would this cover data structures?"
+        },
+        {
+          "topic": "微积分 I",
+          "required": "conditional",
+          "match": [
+            "calc1"
+          ],
+          "partial": [],
+          "exclude": [],
+          "ask_en": "Would this be equivalent to Calculus I?"
+        },
+        {
+          "topic": "统计三选一",
+          "required": "conditional",
+          "match": [
+            "math_stats"
+          ],
+          "partial": [
+            "statistics"
+          ],
+          "exclude": [],
+          "ask_en": "Would this qualify for one of the acceptable statistics options?"
+        }
+      ]
+    },
+    {
+      "id": "HU-CB",
+      "track": "COMPBIO",
+      "school": "Harvard T.H. Chan",
+      "name": "SM in Computational Biology and Quantitative Genetics",
+      "sources": [
+        "https://hsph.harvard.edu/program/sm-computational-biology-quantitative-genetics/"
+      ],
+      "evidence": "Eligibility Criteria",
+      "credit": "线代和生物各一学期等量，未明示线上学分规则。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "未明确认可平台证书。",
+      "policy": "review",
+      "rule": "微积分到多重积分，线性代数或矩阵，至少一学期生物且熟悉分子与遗传，会编程。非数学专业的替代路径还要看数学辅修或额外统计课。",
+      "focus": "同时检查本科背景、分子和遗传覆盖度。",
+      "slots": [
+        {
+          "topic": "微积分须覆盖多重积分",
+          "required": "required",
+          "match": [
+            "multicalc"
+          ],
+          "partial": [
+            "calc1",
+            "calc2",
+            "multi_partial"
+          ],
+          "exclude": [
+            "business_calc",
+            "precalc"
+          ],
+          "scope": "须核微积分完整基础，尤其是多重积分。",
+          "ask_en": "Does the calculus material provide sufficient coverage through multiple integration, or are more courses needed?"
+        },
+        {
+          "topic": "线性代数或矩阵方法（一学期）",
+          "required": "required",
+          "match": [
+            "linear"
+          ],
+          "partial": [
+            "finite"
+          ],
+          "exclude": [
+            "algebra",
+            "discrete",
+            "ode"
+          ],
+          "ask_en": "Would this cover the required linear algebra or matrix methods?"
+        },
+        {
+          "topic": "一学期生物及分子、遗传基础",
+          "required": "required",
+          "match": [
+            "bio"
+          ],
+          "partial": [
+            "bio2",
+            "bio_sub",
+            "survey"
+          ],
+          "exclude": [
+            "terms"
+          ],
+          "ask_en": "How much of the biology requirement could this cover, and what further molecular biology or genetics evidence would be needed?"
+        },
+        {
+          "topic": "实际编程能力",
+          "required": "skills",
+          "match": [
+            "python",
+            "cpp",
+            "java"
+          ],
+          "partial": [
+            "coding",
+            "structures",
+            "python_structures"
+          ],
+          "exclude": [],
+          "ask_en": "Could assessed work demonstrate the expected programming ability?"
+        },
+        {
+          "topic": "替代路径至少一学期统计",
+          "required": "conditional",
+          "match": [
+            "statistics"
+          ],
+          "partial": [
+            "business_stats",
+            "health_stats"
+          ],
+          "exclude": [],
+          "ask_en": "For the alternative preparation pathway, would this meet the additional semester of statistics?"
+        }
+      ]
+    },
+    {
+      "id": "UMN-CB",
+      "track": "COMPBIO",
+      "school": "University of Minnesota · BICB",
+      "name": "MS in Bioinformatics and Computational Biology",
+      "sources": [
+        "https://r.umn.edu/admissions/graduate-admissions/bicb-graduate-admissions"
+      ],
+      "evidence": "How to Prepare Yourself",
+      "credit": "此处是准备建议，未承诺可免课或转学分。",
+      "cc": "明确提到作为准备路径",
+      "online": "明确提到在线学习",
+      "mooc": "列为准备资源，非学分承诺。",
+      "policy": "prep",
+      "rule": "可利用在线资源或社区大学补计算机、生物能力。申请需提交全部院校非正式成绩单。",
+      "focus": "核对具体校区和录取要求，不能等同于正式学分批准。",
+      "slots": [
+        {
+          "topic": "生物、程序设计和算法能力",
+          "required": "recommended",
+          "match": [
+            "bio",
+            "bio2",
+            "python",
+            "cpp",
+            "structures",
+            "python_structures"
+          ],
+          "partial": [
+            "coding",
+            "oop"
+          ],
+          "exclude": [],
+          "ask_en": "How would this course contribute to the expected preparation in biology, programming and algorithms?"
+        }
+      ]
+    },
+    {
+      "id": "CMU-CB",
+      "track": "COMPBIO",
+      "school": "Carnegie Mellon University",
+      "name": "MS in Computational Biology",
+      "sources": [
+        "https://www.cmu.edu/bio/graduate/index.html"
+      ],
+      "evidence": "M.S. in Computational Biology · Ideal background",
+      "credit": "此页为理想背景，未列单课硬性学分。",
+      "cc": "未明确",
+      "online": "未明确",
+      "mooc": "未明确认可平台证书。",
+      "policy": "prep",
+      "rule": "典型背景在生物、计算机、数学、统计四类中至少两类有优势，对四类都有兴趣。这一描述不是硬性课程数量。",
+      "focus": "优先考虑现有项目或科研能否证明能力。",
+      "slots": [
+        {
+          "topic": "增强较弱的学科能力",
+          "required": "recommended",
+          "match": [
+            "bio",
+            "python",
+            "cpp",
+            "java",
+            "structures",
+            "calc1",
+            "linear",
+            "statistics",
+            "python_structures"
+          ],
+          "partial": [],
+          "exclude": [],
+          "ask_en": "Would this be useful preparation to strengthen a weaker area of my background?"
+        }
+      ]
+    }
+  ]
+}

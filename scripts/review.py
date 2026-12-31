@@ -1,14 +1,17 @@
 """Offline helpers for reviewed evidence. No crawling, transcript OCR or tracker writes."""
 from datetime import date, timedelta
 from math import isfinite
+from decimal import Decimal
 import re
 
 
 if __package__:
-    from .evidence import grade, cues, preference
+    from . import credit as academic
+    from .evidence import grade, cues, preference, valid
     from .analyze import analyze, known, SOURCES, STRATA, FIELDS
 else:
-    from evidence import grade, cues, preference
+    import credit as academic
+    from evidence import grade, cues, preference, valid
     from analyze import analyze, known, SOURCES, STRATA, FIELDS
 
 
@@ -55,6 +58,21 @@ def requirement_columns(rule):
             "程度": None if level in ("未明确", "待核实") else level}
 
 
+def ready_for_course_review(rule):
+    """Shared gate for topic and credit checks on one mandatory pathway."""
+    if requirement_columns(rule)["是否必须"] != "必须":
+        return False
+    if cues(rule["quote"]) and rule.get("qualifiers_reviewed") is not True:
+        return False
+    for key in ("topics", "accepted_types"):
+        values = rule.get(key)
+        if not isinstance(values, list) or not values or not all(known(v) and valid(v) for v in values):
+            return False
+    minimum = rule.get("minimum")
+    return minimum is None or (type(minimum) in (int, float) and isfinite(minimum)
+                               and minimum > 0 and known(rule.get("unit")) and valid(rule.get("unit")))
+
+
 def prerequisite(rule, records, *, exhaustive=False):
     """One official pathway, one reviewed credit unit. Uncertain equivalence stays open."""
     if not usable(rule) or rule.get("kind") not in ("required", "recommended", "optional"):
@@ -66,21 +84,10 @@ def prerequisite(rule, records, *, exhaustive=False):
         if level != "未明确":
             return "非必须，程度" + level
         return "仅建议" if rule["kind"] == "recommended" else "可选"
-    flags = cues(rule["quote"])
-    if requirement_columns(rule)["是否必须"] != "必须":
-        return "待核实"
-    if flags and rule.get("qualifiers_reviewed") is not True:
-        return "待核实"
-    if not isinstance(rule.get("topics"), list) or not all(map(known, rule["topics"])):
+    if not ready_for_course_review(rule):
         return "待核实"
     topics = set(rule["topics"])
     minimum = rule.get("minimum")
-    if (not topics or not isinstance(rule.get("accepted_types"), list)
-            or not rule["accepted_types"] or not all(map(known, rule["accepted_types"]))):
-        return "待核实"
-    if minimum is not None and (type(minimum) not in (int, float) or
-                                not isfinite(minimum) or minimum <= 0 or not known(rule.get("unit"))):
-        return "待核实"
     unique = {}
     uncertain = pending = False
     for row in records:
@@ -103,6 +110,15 @@ def prerequisite(rule, records, *, exhaustive=False):
             continue
         if not topics.intersection(row["topics"]):
             continue
+        if row["type"] in ("course", "certificate") or minimum is not None or rule.get("credit_required") is True:
+            if academic.issue(rule, row, row.get("recognition")):
+                uncertain = True
+                continue
+            if row.get("status") == "completed" and academic.requirement(rule):
+                if (academic.credit_status(row) != "earned"
+                        or (minimum is not None and row.get("amount") != row.get("credits"))):
+                    uncertain = True
+                    continue
         if row.get("status") == "in_progress":
             pending = True
             continue
@@ -117,7 +133,7 @@ def prerequisite(rule, records, *, exhaustive=False):
         eligible.append(row)
     def covers(group):
         return topics <= set().union(*(r["topics"] for r in group)) and (
-            minimum is None or sum(r["amount"] for r in group) >= minimum)
+            minimum is None or sum(Decimal(str(r["amount"])) for r in group) >= Decimal(str(minimum)))
     if any(covers([r]) for r in eligible):
         return "证据匹配"
     if covers(eligible) and rule.get("combine") is True:

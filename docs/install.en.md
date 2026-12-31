@@ -1,5 +1,7 @@
 # Install
 
+**For a versioned ZIP, extract the entire masters-application-manager folder.** Keep SKILL.md, skill.yaml, references, resources, scripts and all other bundled files together in the client directory below. Keep personal data outside it. Online installation reads GitHub main, which may differ from your local release. Patches target clean Git checkouts at the named base revision. When switching operating systems, replace an old ZIP installation with a freshly extracted copy.
+
 For a single client, [download the ZIP](https://github.com/shitingzhang/masters-application-manager/archive/refs/heads/main.zip). Extract it, rename the folder containing `SKILL.md` to `masters-application-manager`, and place the whole folder in the directory below. Keep `references/` intact. Restart your client and open a private workspace.
 
 | Client | Parent directory | Start a conversation |

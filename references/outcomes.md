@@ -1,4 +1,8 @@
-# 毕业去向 · HDS / HI / BMI
+# 毕业去向 · 六个方向
+
+明确要核对六方向、全美综合大学前百、逐月任职和跨方向每校上限时，转到[私人履历池](alumni.md)。该研究单独计算，既不改变下文历史试点的样本标准，也不共用配额。
+
+支持 HDS、HI、BMI、BIOINF、BIOSTAT、COMPBIO。后三项分别使用 Bioinformatics、Biostatistics、Computational Biology。用[方向诊断](directions.md)核对培养和目标岗位，按实际授位专业分组。新增方向可按原规则核实个人去向，尚无试点数据或采集配额，remaining 为 null，不纳入旧配额抽样。下方历史试点仅覆盖原三方向。
 
 `/去向 [专业或项目]`，也接受自然语言。没有指定时按当前名单分方向。默认只呈现最相关的三条发现及来源，按需展开。选校时只在用户关心就业或读博时追加去向对照，不默认增加页签。申请画像和毕业去向使用独立证据库，不把校友档案用于录取推断。
 
@@ -48,5 +52,5 @@
 1. 遵守 [LinkedIn 自动访问规则](https://www.linkedin.com/robots.txt) 和[用户协议](https://www.linkedin.com/legal/user-agreement)。仅用明确授权的可分析记录，禁止绕过访问限制。未经许可不自动采集。校方就业报告、培养目标与机构校友故事分栏保存。私人档案外另存随机代码对应的来源定位和核验记录，不提交、公开或放进跨 AI 摘要。
 2. 每人只进入一个方向。核实正式硕士学位、毕业时间、院校和项目原名。仅有关键词、在读、证书、相邻专业、硕博混合无法拆分均不计。多学位冲突先隔离。实习、项目、科研只编码有材料支持且发生在毕业前的经历。未提及记 unknown，明确没有才记 none。
 3. 本版个人目标使用已确认的毕业后 12 个月内首站（含读博和原单位留任），另存当前岗位，不用当前职位倒推首职。私人证据索引保留学位、经历、首职起止、地区及公司或博士项目的对应定位。分别记录行业、岗位、地区、培养方向、排名版次及来源。匿名编码不保证无法复识别。
-4. 将 [空白 CSV](../templates/outcomes.csv) 复制到仓库外。执行 `python3 scripts/outcomes.py /path/to/private/outcomes.csv`。school_country 与 market 分别填授位国家和首站所在国家的两位大写代码，未知填 unknown。默认仅美国院校，另加 `--market US` 只看美国首站，`--school-country ALL` 查看各国分组。脚本仅校验已核字段，不连接 LinkedIn。person、ref 分别用 P-、L- 加 8 至 32 位随机字母数字。四项核验均完成才填 yes。field 选 HDS、HI、BMI，degree 对应填英文专业全称。graduation 和 first_start 用 YYYY-MM，checked_on 用 YYYY-MM-DD。留任以毕业当月为观察起点，原入职时间留在索引。prior_work 用 yes/no/unknown。destination 选 job、phd、retained 或 other_study。rank_band 填 1-50、51-100、101-200、201+ 或 unknown，已知分档需 2026 版排名 URL。经历栏填规范化的主要类别。学校用一致的代号。专名与详细原文仅留在私人索引。
+4. 将 [空白 CSV](../templates/outcomes.csv) 复制到仓库外。执行 `python3 scripts/outcomes.py /path/to/private/outcomes.csv`。school_country 与 market 分别填授位国家和首站所在国家的两位大写代码，未知填 unknown。默认仅美国院校，另加 `--market US` 只看美国首站，`--school-country ALL` 查看各国分组。脚本仅校验已核字段，不连接 LinkedIn。person、ref 分别用 P-、L- 加 8 至 32 位随机字母数字。四项核验均完成才填 yes。field 选 HDS、HI、BMI、BIOINF、BIOSTAT、COMPBIO，degree 对应填英文专业全称。graduation 和 first_start 用 YYYY-MM，checked_on 用 YYYY-MM-DD。留任以毕业当月为观察起点，原入职时间留在索引。prior_work 用 yes/no/unknown。destination 选 job、phd、retained 或 other_study。rank_band 填 1-50、51-100、101-200、201+ 或 unknown，已知分档需 2026 版排名 URL。经历栏填规范化的主要类别。学校用一致的代号。专名与详细原文仅留在私人索引。
 5. 输出目标进度、各组去向及经历交叉结果。只在各同口径组内报告达到 10 人的单元，细分不足不展示数值和个人，进度单独核算。按专业、学校分档、院校所在国、就业地、毕业届别和入学前工作状态分组。查看覆盖学校数和是否单校，必要时在私人索引核对各校贡献。达到 300 后继续保留全量，不能挑选成功案例填满名额。

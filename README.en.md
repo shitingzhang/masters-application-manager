@@ -1,10 +1,22 @@
 # Master's Application Manager
 
-[简体中文](README.md) · v2.1.0 · [Install](docs/install.en.md) · [Try the demo](examples/README.md)
+[简体中文](README.md) · v2.3.0 · [Install](docs/install.en.md) · [Try the demo](examples/README.md)
 
 **Do you need another course, or just the paperwork?** Share a redacted transcript and a target program. The skill compares the admissions wording with your evidence and suggests up to three next steps.
 
-Designed for US Health Data Science (HDS), Biomedical Informatics (BMI) and Health Informatics (HI) programs. You can reuse the file, shortlist, writing and planning workflows elsewhere. Check local rules for each program.
+Covers US Health Data Science (HDS), Biomedical Informatics (BMI), Health Informatics (HI), Bioinformatics (BIOINF), Biostatistics (BIOSTAT) and Computational Biology (COMPBIO).
+
+**Choosing a field?** Try “/方向诊断 I studied biology and used Python for a class. Compare bioinformatics and computational biology for a data analysis career.” Get a comparison based on your goals, evidence and what to check next. [Try the examples](examples/README.md).
+
+**Unable to take an elective at home?** Check whether formal academic credit is required, who issued it and whether your program recognizes the course. A platform certificate alone does not document college credit. [Community college checklist and email](references/prerequisites.md)
+
+**Have a program in mind?** Share redacted course records and current requirements. The skill checks documented content, units, grades, timing and permission to combine or reuse credits.
+
+You can reuse the file, shortlist, writing and planning workflows elsewhere. Check local rules for each program.
+
+**Taking a US course from China?** Try `/补课库 BU-BS multivariable calculus` or `/补课库 UW-BHI Python`. Compare 76 courses and 132 sections or date windows from five community college providers with published rules for 19 representative programs. Verify academic credit, overseas enrollment, exam access and program approval separately. [Offline catalog and inquiries](references/bridge.md)
+
+**Reviewing career paths?** Use `/履历池` to audit privately supplied CVs with dates for each position. The target is 30 graduates per field, with at most two per awarding institution across all six fields. The repository contains no personal profiles. [Criteria and schema](references/alumni.md)
 
 ## Start in 30 seconds
 
@@ -54,7 +66,7 @@ flowchart LR
 
 ## Evaluation and development
 
-[20 scenarios](tests/scenarios.tsv) have offline component checks. All 20 offline scenarios passed locally on v2.1.0. Conversation trials are evaluated separately.
+[20 scenarios](tests/scenarios.tsv) have offline component checks. All 20 offline scenarios passed locally on v2.3.0. Conversation trials are evaluated separately.
 
 | Model | Two-round conversation pass rate |
 |---|---|

@@ -1,7 +1,7 @@
 # 供 SKILL.md 读取的配置和数据字典。这个文件不存放真实申请记录。
 name: masters-application-manager
-description: 硕士申请管家，主打美国健康数据科学（HDS）、生物医学信息学（BMI）和健康信息学（HI）。用于按证据核对成绩单与先修课、选校、文书、去向、排期及终审。其他地区和专业可复用申请流程。
-version: "2.1.0"
+description: 硕士申请管家，覆盖美国健康数据科学（HDS）、生物医学信息学（BMI）、健康信息学（HI）、生物信息学（Bioinformatics）、生物统计学（Biostatistics）和计算生物学（Computational Biology）。用于跨专业方向诊断、按证据核对成绩单与先修课、查询社区大学线上学分课和学费、选校、文书、去向、私人履历核验、排期及终审。其他地区和专业可复用申请流程。
+version: "2.3.0"
 # 对话约定，由 SKILL.md 执行，不注册系统命令。
 grill_me:
   default_on_session_start: false
@@ -17,6 +17,9 @@ grill_me:
   affirmative_status: 已确认
 
 commands:
+  bridge: "/补课库 [项目] [主题]"
+  alumni: "/履历池 [方向]"
+  diagnose: "/方向诊断 [方向…]"
   transcript: "/成绩单 P01"
   curriculum: "/课程对比 P01 P02"
   employment: "/国际生就业 P01"
@@ -27,7 +30,7 @@ commands:
   plan: "/规划"
   program_review: "/项目审查 P01"
   connections: "/联系人 P01"
-  outcomes: "/去向 [HDS|HI|BMI|P01]"
+  outcomes: "/去向 [HDS|HI|BMI|BIOINF|BIOSTAT|COMPBIO|P01]"
   portfolio: "/选校体检"
   advanced: "/帮助 高级"
   help: "/帮助"
@@ -58,7 +61,7 @@ commands:
   roi: "/ROI P01 P02"
   follow_up: "/催办 [状态|延后|关闭|恢复] [编号] [时间]"
 workflow:
-  primary: [/开始, /选校, /缺口, /规划, /同步]  # 旧版快捷入口
+  primary: [/开始, /方向诊断, /选校, /缺口, /规划, /同步]  # 旧版快捷入口
   menu:
     open: [菜单, 主菜单, 帮助, /帮助, menu, help]
     start: [开始, 开始申请, /开始, start]
@@ -77,12 +80,13 @@ workflow:
   preference_levels: [强, 中强, 中, 中弱, 弱]
   evidence_grades: {A: 当季原文与适用性已核, B: 原文在但范围或上下文待核, C: 间接线索, D: 不可核或冲突}
   eligibility_requires: A
+  # Historical anonymous outcomes study only. See alumni for the opt-in CV audit.
   outcomes_school_country: US
-  outcomes_target: {HDS: 300, HI: 300, BMI: 300}
+  outcomes_target: {HDS: 300, HI: 300, BMI: 300, BIOINF: null, BIOSTAT: null, COMPBIO: null}
   first_destination_months: 12
-  default_focus: [HDS, BMI, HI]
+  default_focus: [HDS, BMI, HI, BIOINF, BIOSTAT, COMPBIO]
   default_findings: 3
-  evidence_checks: [课程大纲, 学分单位, 最低成绩, 完成时点, 合并许可, 等效路径, 豁免]
+  evidence_checks: [正式学分要求, 必修或选修, 授课方式, 授分院校, 学分凭证, 目标项目认定及依据, 课程大纲, 学分单位, 最低成绩, 完成时点, 合并许可, 等效路径, 豁免]
   shortlist_requires_preference: true
   preference_path: preferences.shortlist
   preference_fields: [intake, mode, named_programs, constraints, confirmed_at, source]
@@ -90,7 +94,7 @@ workflow:
   transfer: application-sync.md
   workbook:
     选校结论: [编号, 项目与方向, 来源名单, 申请季, 结论, 关键缺口, 组合风险, 下一步, 最近截止与时区, 目标适配, 成本及口径, 资源限制]
-    要求核对: [编号, 条件, 是否必须, 程度, 录取案例支持, 证据等级, 官网原文, 直达链接, 段落, 适用季, 核验日, 个人证据与位置, 已覆盖及待核主题, 替代路径, 状态, 补救与时限]
+    要求核对: [编号, 条件, 是否必须, 是否要求正式学分, 课程性质, 授课方式, 开课单位或平台, 正式学分状态, 授分院校与学分, 目标项目认可状态, 认可依据与核验日, 程度, 录取案例支持, 证据等级, 官网原文, 直达链接, 段落, 适用季, 核验日, 个人证据与位置, 已覆盖及待核主题, 替代路径, 状态, 补救与时限]
     同背景参考: [编号, 平台, 季与分层, 指标及口径, 本人, 同层参考, 差距, 帖子索引或来源, 抓取日, 局限与建议]
   source_grades: {A: 官方直接披露, B: 本人公开履历或访谈, C: 论坛或间接线索, D: 分析推断}
   optional_workbook:
@@ -200,14 +204,14 @@ fields:
   tasks: [id, program_id, related_id, action, owner, due_on, timezone, status, reminder_key, external_id, notes, deadline_id, depends_on, material_ids, hours, start_at, finish_at, blocked_by, priority]
   # program_id 为空代表申请人层面的确认，依赖和替代字段引用 Q 编号。
   confirmations: [id, program_id, intake, topic, field, question, options, answer, status, source, updated_at, confirmed_at, blocked_actions, depends_on, supersedes, valid_until, evidence_version]
-  benchmarks: [official_preference, preference_clause, grade, grade_reason, page_ref, qualifiers, scope, previous_id, check_status, impact, raw_quote, intake, requirement_type, id, program_id, metric, requirement, minimum, comparison, statistic, population, scale, n, year, source, locator, checked_on]
-  gaps: [case_support, topics_met, topics_pending, alternative, id, program_id, metric, benchmark_ids, applicant_value, evidence, comparable, level, reason, remedy, duration, due_on, status]
+  benchmarks: [credit_required, official_preference, preference_clause, grade, grade_reason, page_ref, qualifiers, scope, previous_id, check_status, impact, raw_quote, intake, requirement_type, id, program_id, metric, requirement, minimum, comparison, statistic, population, scale, n, year, source, locator, checked_on]
+  gaps: [recognition, case_support, topics_met, topics_pending, alternative, id, program_id, metric, benchmark_ids, applicant_value, evidence, comparable, level, reason, remedy, duration, due_on, status]
   outcomes: [school_country, market, source_type, field, school, rank_band, rank_edition, internship, project, research, id, program_id, cohort, denominator, n, response_rate, window, industry, role, region, phd_destination, measure, source, checked_on, inference, alternatives, confidence, fit]
   experiences: [contribution_id, tags, question, id, type, title, organization, start, end, role, methods, skills, contribution, outcome, metric, baseline, sample, evidence_links, verified]
   features: [id, program_id, type, title, details, eligibility, available_to_masters, year, source, locator, checked_on]
   mappings: [id, program_id, experience_id, feature_id, connection, why_program, strength, evidence_refs, risk, next_step]
   interviews: [id, program_id, intake, persona, rationale, topic, question, options, follow_up_rule, status, answer_excerpt, scores, feedback, next_step, updated_at]
-  claims: [credit_id, topics, unit, study_status, id, program_id, entity, field, basis, value, raw, document_id, version, locator, evidence]
+  claims: [course_role, delivery, provider, platform, issuer, credit_source, credit_document, credit_basis, credit_id, topics, unit, study_status, id, program_id, entity, field, basis, value, raw, document_id, version, locator, evidence]
   audits: [id, program_id, claim_ids, severity, conflict, impact, suggestion, pending_fact, question_id, status]
   costs: [id, program_id, item, amount, currency, unit, periods, year, source, checked_on, confidence, fx_rate, fx_date, fx_source, category, base_currency, converted_amount, low, high, international, awarded, effective_period]
   roi_cases: [id, program_id, scenario, currency, months, cost_ids, cohort, employment_rate, salary, basis, source, checked_on, baseline, annual_gain, years, net, investment, roi, payback, uncertainty]
@@ -249,7 +253,26 @@ review_prompts:
   materials: [成绩单及认证, 先修课证明, CV, SOP, PS, 短答, 推荐信数量, 语言成绩及豁免, GRE 政策, 作品集, 申请费及减免]
   HDS: [概率统计, 微积分与线性代数, Python 或 R, SQL, 流行病学, 研究设计, 模型评价]
   BMI: [编程与数据库, 临床流程, 电子健康记录, 互操作性, 临床自然语言处理, 生物信息学, 数据治理]
+  BIOINF: [生物学基础, 编程, 生物数据分析, 概率统计, 实践项目]
+  BIOSTAT: [微积分, 线性代数, 概率, 统计推断, 研究设计]
+  COMPBIO: [生物学基础, 数学建模, 算法, 概率统计, 研究项目]
   HI: [临床工作流, 医疗系统实施, 互操作性, 数据治理, 项目评估]
+
+alumni:
+  reference: references/alumni.md
+  cli: scripts/alumni.py
+  opt_in: true
+  private_file_only: true
+  ranking: "U.S. News 2027 National Universities"
+  ranks_inclusive: [1, 100]
+  ties_included: true
+  per_school_across_fields: 2
+  per_track: 30
+  tracks: [HDS, BMI, HI, BIOINF, BIOSTAT, COMPBIO]
+  filter_after_full_audit: true
+  enrollment_and_graduation_months: true
+  all_position_months: true
+  source_types: [cv, personal, linkedin]
 
 pathways:
   reference: references/pathways.md
@@ -257,6 +280,7 @@ pathways:
   recent_terms: 4
   evidence_only: true
   private_sidecar_only: true
+  # For the historical sampling command only.
   national_targets: {"21-50": 60, "51-100": 105, "101-150": 90, specialty: 45}
   per_school_across_fields: 2
   preserve_private_history: true

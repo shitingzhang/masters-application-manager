@@ -1,0 +1,142 @@
+{
+  "terms": [
+    "T1",
+    "T2"
+  ],
+  "scale": 4,
+  "requirements": {
+    "P01": [
+      "linear algebra"
+    ]
+  },
+  "courses": [
+    {
+      "id": "C1",
+      "credit_id": "CR1",
+      "term": "T1",
+      "title": "线性代数",
+      "topics": [
+        "线性代数"
+      ],
+      "source": "D01 p1",
+      "syllabus": "S01 p2",
+      "unit": "ECTS",
+      "credits": 3,
+      "completed": true,
+      "completed_on": "2025-07-01",
+      "passed": true,
+      "include": true,
+      "scale": 4,
+      "points": 3.5,
+      "course_role": "elective",
+      "delivery": "online",
+      "provider": "home",
+      "credit_basis": "institutional",
+      "issuer": "模拟大学",
+      "credit_source": "D01 p1",
+      "credit_document": "transcript"
+    },
+    {
+      "id": "C2",
+      "credit_id": "CR2",
+      "term": "T2",
+      "title": "Matrix Methods",
+      "topics": [
+        "linear algebra"
+      ],
+      "source": "D01 p2",
+      "syllabus": "S02 p1",
+      "unit": "ECTS",
+      "credits": 2,
+      "completed": false,
+      "in_progress": true,
+      "expected_on": "2027-05-01",
+      "course_role": "required",
+      "delivery": "in_person",
+      "provider": "home",
+      "credit_basis": "institutional",
+      "issuer": "模拟大学",
+      "credit_source": "模拟大学课程目录 C2",
+      "credit_document": "catalog"
+    }
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "rule": {
+        "program_id": "P01",
+        "scope": "MS",
+        "intake": "Fall 2028",
+        "field": "math",
+        "checked_on": "2026-01-10",
+        "url": "https://example.org/demo",
+        "locator": "Math",
+        "quote": "At least 5 ECTS of linear algebra with a grade of 3.0/4 or better must be completed by 2027-06-01. Multiple courses may be combined.",
+        "verified": true,
+        "kind": "required",
+        "topics": [
+          "linear algebra"
+        ],
+        "accepted_types": [
+          "course"
+        ],
+        "minimum": 5,
+        "unit": "ECTS",
+        "min_points": 3,
+        "scale": 4,
+        "by": "2027-06-01",
+        "combine": true,
+        "qualifiers_reviewed": true,
+        "page": {
+          "program_id": "P01",
+          "scope": "MS",
+          "intake": "Fall 2028",
+          "field": "math",
+          "checked_on": "2026-01-10",
+          "url": "https://example.org/demo",
+          "official_host": "example.org",
+          "source_type": "official",
+          "authority_checked": true,
+          "conflict": false,
+          "accessible": true,
+          "applicability_checked": true,
+          "context_checked": true,
+          "blocks": {
+            "Math": "At least 5 ECTS of linear algebra with a grade of 3.0/4 or better must be completed by 2027-06-01. Multiple courses may be combined."
+          }
+        },
+        "credit_required": true
+      },
+      "approved": [
+        "C1",
+        "C2"
+      ],
+      "recognition": {
+        "C1": {
+          "program_id": "P01",
+          "intake": "Fall 2028",
+          "scope": "MS",
+          "field": "math",
+          "checked_on": "2026-01-10",
+          "status": "policy_match",
+          "source": "模拟当季课程认定表 §1",
+          "verified": true,
+          "conflict": false,
+          "course_id": "C1"
+        },
+        "C2": {
+          "program_id": "P01",
+          "intake": "Fall 2028",
+          "scope": "MS",
+          "field": "math",
+          "checked_on": "2026-01-10",
+          "status": "policy_match",
+          "source": "模拟当季课程认定表 §2",
+          "verified": true,
+          "conflict": false,
+          "course_id": "C2"
+        }
+      }
+    }
+  ]
+}

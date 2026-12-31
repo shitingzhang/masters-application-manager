@@ -42,4 +42,10 @@ application-sync*.md
 # Only the synthetic fixtures are public.
 !examples/tracker.yaml
 !examples/shortlist.json
+!examples/directions.json
+!examples/prerequisites.json
 !examples/shortlist.xlsx
+
+# Public course facts and offline HTML template only.
+!resources/bridge.json
+!resources/bridge.html
