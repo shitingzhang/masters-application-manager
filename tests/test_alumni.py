@@ -34,6 +34,24 @@ def fixture(*rows):
 
 
 class Cohort(unittest.TestCase):
+    def test_cvlac_uses_the_profile_number_without_tracking_parameters(self):
+        base = "https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do"
+        one = base + "?cod_rh=9999999991"
+        two = base + "?cod_rh=9999999992"
+        self.assertNotEqual(alumni.identity(one), alumni.identity(two))
+        self.assertEqual(alumni.identity(one), alumni.identity(
+            base + "?id=other&cod_rh=9999999991&src=archive#experience"))
+        for extra in ("", "?cod_rh=", "?cod_rh=not-a-number",
+                      "?cod_rh=9999999991&cod_rh=9999999992"):
+            self.assertFalse(alumni.identity(base + extra))
+        other = "https://example.org/profile"
+        self.assertEqual(alumni.identity(other), alumni.identity(other + "?cod_rh=9999999991"))
+        a, b = person(1), person(2, 2, 1)
+        a["supplement"], b["url"] = one, two
+        self.assertEqual(alumni.audit(fixture(a, b))[0]["people"], 2)
+        b["url"] = one + "&lang=en"
+        self.assertEqual(alumni.audit(fixture(a, b))[0]["held"], {"identity_conflict": 2})
+
     def test_complete_90(self):
         rows = [person(i, i // 2 + 1, i % 6) for i in range(180)]
         s, selected, dropped = alumni.audit(fixture(*rows))

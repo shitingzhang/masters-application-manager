@@ -113,6 +113,13 @@ def identity(link):
         if host == "linkedin.com" or host.endswith(".linkedin.com"):
             match = re.match(r"^/in/([^/]+)", path)
             return "linkedin.com/in/" + match[1].casefold() if match else ""
+        if (host == "scienti.minciencias.gov.co"
+                and path == "/cvlac/visualizador/generarCurriculoCv.do"):
+            # All CvLAC profiles share one route. Keep the ID's leading zeros.
+            codes = [v for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k == "cod_rh"]
+            if len(codes) != 1 or not re.fullmatch(r"[0-9]+", codes[0]):
+                return ""
+            return host + path + "?cod_rh=" + codes[0]
         keys = [(k, v) for k, v in parse_qsl(parsed.query) if k.lower() in ("id", "user", "pid", "profile")]
         return host + path + ("?" + urlencode(sorted(keys)) if keys else "")
     except ValueError:
